@@ -1,0 +1,74 @@
+---
+title: Final Project EDA
+subtitle: CSC 110 - Data Science & Society
+author: Jonathan Arenas, Diana Lazaro
+format:
+    pdf:
+        fig-width: 8
+        fig-height: 5
+        geometry:
+            - top=20mm
+            - left=20mm
+            - right=20mm
+            - heightrounded
+---
+## Table of contents
+
+#Setup
+``` {r}
+library(readxl)
+library(dplyr)
+library(skimr)
+library(ggplot2)
+
+data <- read_excel("merged_dataset.xlsx")
+``` 
+{r} 
+social_data <- socialcapital::social_capital_county
+```
+glimpse(labor_data)
+summary(labor_data$estimate)
+
+## How have major immigration policy actions under Trump’s first and second terms influenced social capital and labor-market outcomes in U.S. metropolitan areas with the largest immigrant populations?
+IV (Independent Variable): Immigration policy actions under Trump’s presidency
+DV (Dependent Variables):Social capital & Labor-market outcomes 
+## Labor data 
+```{r}
+labor_data <- get_acs(
+geography = "metropolitan statistical area",
+variables = c(
+median_income = "B19013_001",
+unemployment = "B23025_005",
+employed = "B23025_004"
+),
+year = 2019,
+survey = "acs5"
+)
+
+## What type of variation occurs within my variables?
+```{r}
+eda_data <- labor_data %>%
+select(NAME, variable, estimate) %>%
+pivot_wider(names_from = variable, values_from = estimate) %>%
+left_join(social_data, by = c("NAME" = "county_name"))
+```
+## What type of covariation occurs between my variables?
+```{r}
+ggplot(eda_data, aes(x = social_capital_index, y = median_income)) +
+geom_point(alpha = 0.7) +
+geom_smooth(method = "lm", se = FALSE, color = "red") +
+labs(title = "Relationship Between Social Capital and Income",
+x = "Social Capital Index", y = "Median Income")
+```
+## Time or Policy Effects (Trump-era indicator)
+```{r}
+eda_data <- eda_data %>%
+mutate(trump_era = if_else(year >= 2017 & year <= 2020, "Trump", "Pre-Trump"))
+
+
+##immigrant share histogram
+```{r}
+ggplot(data, aes(x = immigrant_share)) +
+  geom_histogram(bins = 20, fill = "skyblue") +
+  labs(title = "Distribution of Immigrant Share Across States")
+  ```
