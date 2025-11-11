@@ -1,0 +1,56 @@
+project:
+  type: website
+  render:
+    - "*.qmd"
+  output-dir: docs
+
+website:
+  title: "CSC-110 Final Project"
+navbar:
+  title: My Website
+  logo: /images/logo.png
+  left:
+    - text: "Home"
+      href: /
+    - text: "About"
+      href: /
+    - text: "Research Question"
+      href: /
+    - text: EDA
+      href: /
+    - text: "Presentation"
+      href: /
+    - text: "Report"
+      href: /
+  right: 
+    - text: "Contact Us"
+      href: /contact/
+
+format:
+  html:
+    theme: materia
+    linkcolor: "#d42121"
+    fig-width: 8
+    fig-height: 5
+    html-table-processing: none
+    callout-appearance: simple
+    page-layout: full
+    lightbox: true
+    toc: true
+    toc-depth: 3
+    code-link: true
+    code-copy: true
+    code-overflow: wrap
+    code-block-bg: true
+    code-block-border-left: "#3da3f5"
+  revealjs:
+    callout-appearance: simple
+    html-table-processing: none
+    code-block-bg: true
+    code-block-border-left: "#3da3f5"
+
+execute:
+  freeze: auto
+  cache: true
+
+editor: source
