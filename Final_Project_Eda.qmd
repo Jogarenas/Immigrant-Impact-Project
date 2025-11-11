@@ -112,20 +112,6 @@ labs(title = "Relationship Between Social Capital and Income",
 x = "Social Capital Index", y = "Median Income")
 ```
 
-## Time or Policy Effects (Trump-era indicator)
-
-```{r}
-eda_data <- eda_data %>%
-mutate(trump_era = if_else(year >= 2017 & year <= 2020, "Trump", "Pre-Trump"))
-
-
-##immigrant share histogram
-ggplot(data, aes(x = immigrant_share)) +
-  geom_histogram(bins = 20, fill = "skyblue") +
-  labs(title = "Distribution of Immigrant Share Across States")
-  
-cor(data$Education_Quality, data$Workforce_Participation, use = "complete.obs")
-```
 
 ## Visualization with top 10 Metros
 
@@ -146,4 +132,13 @@ ggplot(top10,
   coord_flip() +
   labs(title = "Top 10 Metros by Immigrant Share", x = "Metro Area", y = "Immigrant Share (%)") +
   theme_minimal()
+```
+
+## Covariation between net migration and % foreign born employement rate.  to show the rate migrants are reproducing at?
+```{r}
+ggplot(data = county_benchmarks, aes(x = net_migration, y = %_foreign_born)) +
+  geom_point(alpha = 0.7) +
+  geom_smooth(method = "lm", se = FALSE, color = "purple") +
+  labs(title = "Relationship Between Net Migration and % Foreign Born",
+    x = "Net Migration", y = "% Foreign Born")
 ```
