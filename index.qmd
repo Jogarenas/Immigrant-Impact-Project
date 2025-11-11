@@ -1,0 +1,12 @@
+---
+title: Final Project EDA
+description: 
+author: Jonathan Arenas, Diana Lazaro
+format: html
+  contents:
+    - "about/*.qmd"
+    - "report/*reports.qmd"
+    - "rq/*reports.qmd"
+    - "presentation/*reports.qmd"
+type: grid
+---

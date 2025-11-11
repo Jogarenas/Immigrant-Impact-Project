@@ -1,0 +1,12 @@
+---
+title: "Overview of the project and its processes"
+description: "About the project authors"
+format: html
+image: profile.jpg
+about:
+  template: jolla
+---
+
+Diana Lazaro is a freshman at Davidson College expecting to major in Economics. Diana is from Outer Banks, North Carolina. When not 
+
+Jonathan Arwnas is a freshman at Davidson Collee expeccting to major in Computer Science. Jonathan is from Sparta, North Carolina. 

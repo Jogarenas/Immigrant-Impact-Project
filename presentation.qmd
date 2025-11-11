@@ -1,0 +1,5 @@
+---
+title: "Presentation of our final project"
+description: "About the project authors"
+format: revealjs
+---

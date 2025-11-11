@@ -116,8 +116,16 @@ x = "Social Capital Index", y = "Median Income")
 ## Visualization with top 10 Metros
 
 ```{r}
+ggplot(data = social_capital_join,
+ aes(x = `Poverty rate`,
+     y = `% foreign born`)) +
+  geom_point(color = "dodgerblue") 
+```
+
+```{r}
 top10 <- social_capital_join |>
   arrange(desc(`% foreign born`)) |>
+<<<<<<< HEAD
   slice(1:10)
 
 ggplot(top10,
@@ -142,3 +150,6 @@ ggplot(data = county_benchmarks, aes(x = net_migration, y = %_foreign_born)) +
   labs(title = "Relationship Between Net Migration and % Foreign Born",
     x = "Net Migration", y = "% Foreign Born")
 ```
+=======
+  slice(1:10)
+>>>>>>> 80f0dc617eff63fac6b2a389116565c9a00e597e
