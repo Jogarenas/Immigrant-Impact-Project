@@ -1,3 +1,5 @@
+labs(title = "Socioeconomic Characteristics (Top 10 Immigrant Counties)",
+scale_fill_gradient(low = "white", high = "darkblue") +
 ---
 title: Final Project EDA
 subtitle: CSC 110 - Data Science & Society
@@ -28,6 +30,24 @@ library(skimr)
 social_capital <- read_excel("data/Social Capital Project Social Capital Index Data.xlsx", sheet = "County Index", skip = 2)
 
 county_benchmarks <- read_excel("data/Social Capital Project Social Capital Index Data.xlsx", sheet = "County Benchmarks", skip = 2)
+
+extra_vars <- get_acs(
+  geography = "metropolitan statistical area/micropolitan statistical area",
+  variables = c(
+    "median_income"      = "B19013_001",
+    "bachelor_plus"      = "B15003_022",
+    "poverty_pop"        = "B17001_002",
+    "total_poverty_base" = "B17001_001"
+  ),
+  year = 2022,
+  survey = "acs1"
+)
+extra_data <- extra_vars |>
+  pivot_wider(id_cols = c("NAME", "GEOID"),
+              names_from  = "variable",
+              values_from = "estimate") |>
+  mutate(poverty_rate = (poverty_pop / total_poverty_base) * 100)
+
 ```
 
 ```{r}
@@ -63,7 +83,8 @@ acs_data_final <- acs_data_final |>
     immigrant_share = (foreign_born / total_pop) * 100,
     employment_rate = (employed / labor_force) * 100
   )
-
+acs_final <- acs_data_final |>
+  left_join(extra_data, by = "GEOID")
 ```
 
 ```{r}
@@ -76,16 +97,22 @@ rename_with(~ gsub("\\.y$", "", .), ends_with(c(".x",".y")))
 ## How do U.S. Metropolitan areas with high immigrant populations differ from those with low immigrant populations in terms of social capital and labor-market participation?
 
 ## What type of variation occurs within my variables?
+```{r}
+ggplot(data  = acs_final,
+       aes(x = poverty_rate)) +
+       geom_histogram(bins = 25, ifll = "skyblue", color = "white")
+```
+
 
 ```{r}
-ggplot(data  = acs_data_final,
+ggplot(data  = acs_fina,
        aes(x = immigrant_share)) +
        geom_histogram(bins = 25, ifll = "skyblue", color = "white") 
 
 ```
 
 ```{r}
-ggplot(data = acs_data_final,
+ggplot(data = acs_final,
       aes(x = employment_rate)) +
       geom_histogram(bins = 25, fill = "seagreen", color = "white")
 ```
@@ -106,8 +133,8 @@ ggplot(data = social_capital,
 
 ```{r}
 ggplot(data = social_capital_join, aes(x = `County-Level Index`, y = `Median household income`)) +
-geom_point(alpha = 0.7) +
-geom_smooth(method = "lm", se = FALSE, color = "red") +
+geom_point(alpha = 0.4) +
+geom_density2d()
 labs(title = "Relationship Between Social Capital and Income",
 x = "Social Capital Index", y = "Median Income")
 ```
@@ -121,8 +148,95 @@ ggplot(data = social_capital_join,
      y = `% foreign born`)) +
   geom_point(color = "dodgerblue") 
 ```
+top 10 MAs with highest foreign born populations
+```{r}
+top10 <- acs_final |>
+  arrange(desc(foreign_born)) |>
+  slice(1:10)
+```
 
 ```{r}
-top10 <- social_capital_join |>
-  arrange(desc(`% foreign born`)) |>
+top10 <- acs_final %>%
+  mutate(immigrant_share = (foreign_born / total_pop) * 100) %>%
+  arrange(desc(immigrant_share)) %>%
   slice(1:10)
+```
+
+```{r}
+
+ggplot(top10, aes
+       (x = reorder(substr(NAME.x,1,10), foreign_born),
+        y = foreign_born)) +
+  geom_col(fill = "steelblue") +
+  coord_flip() +
+  labs(title = "Top 10 U.S. MAs by Immigrants",
+       x = "MA", y = "Foreign-Born Population")
+       
+```
+
+```{r}
+top10_long <- top10 |>
+  select(NAME.x, total_pop, foreign_born) |>
+  pivot_longer(
+    cols      = c(total_pop, foreign_born),
+    names_to  = "type",
+    values_to = "population")
+
+ggplot(data = top10_long, aes(
+  x = reorder(substr(NAME.x,1,10), population),
+  y = population, fill = type)) +
+  geom_col(position = "dodge") +
+  coord_flip() +
+  labs(title = "Total vs. Foreign-Born Population",
+       x = "MA", y = "Population") +
+  scale_fill_manual(values = c("steelblue", "gray70"), labels = c("Foreign-Born", "Total"))
+```
+
+```{r}
+ggplot(data = top10, aes(
+  x = reorder(substr(NAME.x,1,10), immigrant_share),
+  y = immigrant_share)) +
+  geom_col(fill = "lightseagreen") +
+  coord_flip() +
+  labs(title = "Immigrant Share of Population",
+       x = "County", y = "Immigrant Share (%)")
+
+```
+
+```{r}
+ggplot(data = top10, aes(
+  x = foreign_born,
+  y = employment_rate,
+  size = total_pop)) +
+  geom_point(alpha = 0.7, color = "darkred") +
+  geom_smooth(se = FALSE) +
+  scale_size(range = c(3, 10)) +
+  labs(title = "Foreign-Born Population vs. Employment Rate",
+       x = "Foreign-Born Population",
+       y = "Employment Rate (%)")
+```
+
+```{r}
+library(reshape2)
+
+heat_data <- top10 |>
+  select(NAME.x, immigrant_share, employment_rate, median_income, poverty_rate) |>
+  melt(id.vars = "NAME.x") |>
+  group_by(variable) |>
+  mutate(scaled_value = scale(value))
+
+ggplot(heat_data,
+       aes(
+         x = variable,
+         y = reorder(substr(NAME.x,1,10), scaled_value),
+         fill = scaled_value)) +
+  geom_tile(color = "white") +
+  scale_fill_gradient(low = "white",
+                      high = "darkblue") +
+  labs(title = "Socioeconomic Characteristics of Top 10 MAs",
+       x = "Variable",
+       y = "MA")
+
+```
+
+]
