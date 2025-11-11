@@ -1,0 +1,112 @@
+---
+title: Final Project EDA
+subtitle: CSC 110 - Data Science & Society
+author: Jonathan Arenas, Diana Lazaro
+format:
+    pdf:
+        fig-width: 8
+        fig-height: 5
+        geometry:
+            - top=20mm
+            - left=20mm
+            - right=20mm
+            - heightrounded
+---
+
+
+
+
+#Setup
+
+
+
+```{r}
+library(readxl)
+library(tidyverse)
+library(tidycensus)
+library(ggplot2)
+```
+
+```{r}
+social_capital <- read_excel("data/Social Capital Project Social Capital Index Data.xlsx", sheet = "County Index", skip = 2)
+```
+
+```{r}
+#| message: false
+acs_data <- get_acs(
+  geography = "metropolitan statistical area/micropolitan statistical area",
+  variables = c("foreign_born" = "B05002_013E",
+                "total_pop"    = "B01003_001E",
+                "employed"     = "B23025_004E",
+                "labor_force"  =  "B23025_002E"
+                ), 
+  year      = 2022, 
+  survey    = "acs1"
+) 
+
+
+acs_data_final <- acs_data |> 
+  pivot_wider(  
+    id_cols = c(NAME, GEOID), 
+    names_from = variable,
+    values_from = estimate
+  ) |>
+  distinct(NAME, .keep_all = TRUE)  
+
+acs_data_final <- acs_data_final |>
+  mutate(
+    immigrant_share = (foreign_born / total_pop) * 100,
+    employment_rate = (employed / labor_force) * 100
+  )
+
+```
+
+
+
+## How have major immigration policy actions under Trump’s first and second terms influenced social capital and labor-market outcomes in U.S. metropolitan areas with the largest immigrant populations?
+
+IV (Independent Variable): Immigration policy actions under Trump’s presidency DV (Dependent Variables):Social capital & Labor-market outcomes
+
+
+## What type of variation occurs within my variables?
+
+
+
+```{r}
+eda_data <- acs_data %>%
+select(NAME, variable, estimate) %>%
+pivot_wider(names_from = variable, values_from = estimate) %>%
+left_join(social_data, by = c("NAME" = "county_name"))
+```
+
+
+
+## What type of covariation occurs between my variables?
+
+
+
+```{r}
+ggplot(eda_data, aes(x = social_capital_index, y = median_income)) +
+geom_point(alpha = 0.7) +
+geom_smooth(method = "lm", se = FALSE, color = "red") +
+labs(title = "Relationship Between Social Capital and Income",
+x = "Social Capital Index", y = "Median Income")
+```
+
+
+
+## Time or Policy Effects (Trump-era indicator)
+
+
+
+```{r}
+eda_data <- eda_data %>%
+mutate(trump_era = if_else(year >= 2017 & year <= 2020, "Trump", "Pre-Trump"))
+
+
+##immigrant share histogram
+ggplot(data, aes(x = immigrant_share)) +
+  geom_histogram(bins = 20, fill = "skyblue") +
+  labs(title = "Distribution of Immigrant Share Across States")
+```
+
