@@ -1,5 +1,118 @@
 ---
-title: "Report of our findings"
-description: "About the project authors"
+title: "The Immigrant Impact"
+description: "By: Jonathan Arenas and Diana Lazaro"
 format: html
 ---
+
+# Introduction
+
+## Research Question
+    - How do U.S. metropolitan areas with high immigrant populations differ from those with low immigrant populations in terms of labor-market participation, economic outcomes, and urban quality-of-life.
+
+### WHY?
+- Due to current political climate, the topic of immigration has been a concept present in the day-to-day lives of many of us. We used this research project to prove that immigrant populations benefit communities.
+- It was very hard to find data for changes that have been caused under Trump’s administration, as it has been under a year since he has been in office. This question allows us to focus on communities that have been building up data for decades, instead of simply focusing on a very small amount of data for changes that have not even seen their full dramatic change just yet.
+
+### CONTEXT?
+
+### SUMMARY OF RESULTS:
+
+
+# Data Description - JA
+
+### DATA SOURCES
+
+### PROCESSING OF DATA
+
+# Analysis - JA
+
+### VISUALIZATIONS AND TABLES, AND WRITTEN ANALYSIS (4-7 Table or Visualizations MAX) (HIDE CODE BUT INCLUDE IT)
+
+- High immigrant-share metro areas
+
+CREATE A VISUALIZATION THAT SHOWS WHAT SECTORS OF THE WORKFORCE IMMIGRANTS WORK IN WHEN COMPARED TO NATIVE BORN CITIZENS, THIS IS TO SHOW THAT IMMIGRANTS MAKE UP MOST OF THE POPULATION THAT WORKS ON BLUE COLLAR JOBS AND THAT WITHOUT THEM, SOCIETY IS LACKING A HUGE PART OF THE LABOR FORCE
+
+```{r}
+load_variables(
+  year = 2024,
+  dataset = "acs1",
+  cache = TRUE
+)
+```
+```{r}
+
+acs_data <- get_acs(
+  geography = "cbsa",
+  variables = c("foreign_born" = "B05002_013E",
+                "total_pop"    = "B01003_001E",
+                "employed"     = "B23025_004E",
+                "labor_force"  = "B23025_002E",
+                "unemployed"   = "DP03_0005E",
+                "nat_bornLFP"  = "S0501_C04_022E",
+                "for_bornLFP"  = "S0501_C05_022E"
+                ), 
+  year      = 2024, 
+  survey    = "acs1"
+) 
+
+
+acs_data_final <- acs_data |> 
+  pivot_wider(  
+    id_cols = c(NAME, GEOID), 
+    names_from = variable,
+    values_from = estimate
+  ) |>
+  distinct(NAME, .keep_all = TRUE)  |>
+  rename(c(     "foreign_born" = "B05002_013",
+                "total_pop"    = "B01003_001",
+                "employed"     = "B23025_004",
+                "labor_force"  = "B23025_002",
+                "unemployed"   = "DP03_0005",
+                "nat_bornLFP"  = "S0501_C04_022",
+                "for_bornLFP"  = "S0501_C05_022"
+                ))
+
+acs_data_final <- acs_data_final |>
+  mutate(
+    immigrant_share   = (foreign_born / total_pop) * 100,
+    employment_rate   = (employed / labor_force) * 100,
+    unemployment_rate = (unemployed / labor_force * 100)
+  ) |>
+  filter(!str_detect(NAME,"PR")) |>
+  filter(!str_detect(NAME,"Micro"))
+acs_final <- acs_data_final |>
+  left_join(extra_data, by = "GEOID")
+
+top10 <- acs_final |>
+  mutate(immigrant_share = (foreign_born / total_pop) * 100) |>
+  arrange(desc(immigrant_share)) |>
+  slice(1:10)
+bottom10 <- acs_final |>
+  mutate(immigrant_share = (foreign_born / total_pop) * 100) |>
+  arrange(immigrant_share) |>
+  slice(1:10) |>
+  select(-NAME.y)
+(top_and_bottom10 <- bind_rows(top10, bottom10))
+
+
+```
+
+- Low immigrant-share metro areas
+### 
+
+# Interpretation and Conclusions - JA
+
+### WHAT DID WE FIND
+
+### CONFIDENCE LEVELS
+
+### RESULTS IN THE CONTEXT OF REAL LLIFE APPLICATIONS
+
+# Limitations
+
+### LIMITATIONS TO OUR RESEARCH
+
+### BIAS
+
+# Acknowledgements
+### RECOGNITIONS OF PEOPLE AND SOURCES, QUOTING
