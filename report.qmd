@@ -7,22 +7,22 @@ format: html
 # Introduction
 
 ## Research Question
-    - How do U.S. metropolitan areas with high immigrant populations differ from those with low immigrant populations in terms of labor-market participation, economic outcomes, and urban quality-of-life.
-
+- How do U.S. metropolitan areas with high immigrant populations differ from those with low immigrant populations in terms of labor-market participation, economic outcomes, and urban quality-of-life.
+### CONTEXT
+- Immigration has become one of the defining demographic forces shaping the social and economic landscape of the United States. Over the past several decades, many major metropolitan areas have recieveed the vast majority of new immigrant arrivals, leading to a significant change in the composition of the local community. Nowadays, foreign-born residents account for nearly one in seven people in the United States, and in certain metro areas, they make up more than a third of the total population. These shifts in demographics have raised questions on the effects that high immigrantion levels may have in these areas, affecting factors such as local labor markets, neighborhood characteristics, and other measures of urban well-being
 ### WHY?
-- Due to current political climate, the topic of immigration has been a concept present in the day-to-day lives of many of us. We used this research project to prove that immigrant populations benefit communities.
-- It was very hard to find data for changes that have been caused under Trump’s administration, as it has been under a year since he has been in office. This question allows us to focus on communities that have been building up data for decades, instead of simply focusing on a very small amount of data for changes that have not even seen their full dramatic change just yet.
-
+- Labor-force participation is one of the most important indicators of a region's economic well-being, specially when it comes to jobs that support the foundations of society. Immigrants often settle in large metropolitan areas, yet these are the same areas that face challenges such as labor shortages, uneven wage growth, and demografic aging. Understanding whether areas with high immigrant populations differ in labor-market outcomes can help policymakers determine wheter immigration contributes to economic growth, or if the differences are instead driven by factors completely unassociated to immigration.
 ### CONTEXT?
 
 ### SUMMARY OF RESULTS:
 
-
 # Data Description - JA
-
+- We utilized Census data for most of our research, as it has extensive information on wages, labor-force participation, birth place, profession, job sectors, and etc. Some of our research used social capital atlas to analyze whether high immigrant populations also had an effect on a city's quality of life.
 ### DATA SOURCES
-
+- Census Data
+- Soial Capital Index
 ### PROCESSING OF DATA
+- The process of understanding and finding the correct data for our research was most definitely the hardest part about the project, as information on immigrants is not as readily available as we had hoped, and the only reliable data source that we could find was census data, which we found somewhat confusing and hard to work with.
 
 # Analysis - JA
 
@@ -32,27 +32,33 @@ format: html
 
 CREATE A VISUALIZATION THAT SHOWS WHAT SECTORS OF THE WORKFORCE IMMIGRANTS WORK IN WHEN COMPARED TO NATIVE BORN CITIZENS, THIS IS TO SHOW THAT IMMIGRANTS MAKE UP MOST OF THE POPULATION THAT WORKS ON BLUE COLLAR JOBS AND THAT WITHOUT THEM, SOCIETY IS LACKING A HUGE PART OF THE LABOR FORCE
 
+
+So now that I have written down a lot more ideas have come to my head, we should show how immigrants have a significantly higher lfp than native born citizens, and that most of the jobs they work are those essential, low-wage jobs that nobody else wants to do, and lastly I would also like to show the income desparity between immigrants and native-born citizens. 
+
+All this goes to show that immigrant populations are essential to the economic well-being of a community, and that even though they take some of the most unecessary and least-seeked jobs, they are still paid much less and are currently experiencing a terrible time.
+
 ```{r}
-load_variables(
+vars2024 <- load_variables(
   year = 2024,
-  dataset = "acs1",
-  cache = TRUE
+  dataset = "acs1"
 )
 ```
+
 ```{r}
 
 acs_data <- get_acs(
   geography = "cbsa",
-  variables = c("foreign_born" = "B05002_013E",
-                "total_pop"    = "B01003_001E",
-                "employed"     = "B23025_004E",
-                "labor_force"  = "B23025_002E",
-                "unemployed"   = "DP03_0005E",
-                "nat_bornLFP"  = "S0501_C04_022E",
-                "for_bornLFP"  = "S0501_C05_022E"
+  variables = c("foreign_born"  = "B05002_013E",
+                "total_pop"     = "B01003_001E",
+                "employed"      = "B23025_004E",
+                "labor_force"   = "B23025_002E",
+                "unemployed"    = "DP03_0005E",
+                "nat_bornLFP"   = "S0501_C04_022E",
+                "for_bornLFP"   = "S0501_C05_022E",
+                "median_income" = "S1901_C01_001E"
                 ), 
-  year      = 2024, 
-  survey    = "acs1"
+  year      = 2023, 
+  survey    = "acs5"
 ) 
 
 
@@ -69,7 +75,8 @@ acs_data_final <- acs_data |>
                 "labor_force"  = "B23025_002",
                 "unemployed"   = "DP03_0005",
                 "nat_bornLFP"  = "S0501_C04_022",
-                "for_bornLFP"  = "S0501_C05_022"
+                "for_bornLFP"  = "S0501_C05_022",
+                "median_income" = "S1901_C01_001"
                 ))
 
 acs_data_final <- acs_data_final |>
@@ -79,7 +86,11 @@ acs_data_final <- acs_data_final |>
     unemployment_rate = (unemployed / labor_force * 100)
   ) |>
   filter(!str_detect(NAME,"PR")) |>
-  filter(!str_detect(NAME,"Micro"))
+  filter(!str_detect(NAME,"Micro")) |>
+  filter(nat_bornLFP > 45) |>
+  filter(for_bornLFP > 45) |>
+  rename("Foreign Born LFP" = for_bornLFP,
+         "Native Born LFP"  = nat_bornLFP)
 acs_final <- acs_data_final |>
   left_join(extra_data, by = "GEOID")
 
@@ -94,11 +105,231 @@ bottom10 <- acs_final |>
   select(-NAME.y)
 (top_and_bottom10 <- bind_rows(top10, bottom10))
 
+```
+```{r}
+top10_long <- top10  |>
+  pivot_longer(cols      = c(`Native Born LFP`, `Foreign Born LFP`),
+               names_to  = "variable",
+               values_to = "value") 
+top10_long$NAME.x <- gsub("Metro Area", "", top10_long$NAME.x)
+
+
+ggplot(data = top10_long,
+       aes(
+         x = NAME.x,
+         y = value,
+         fill = variable
+       )) +
+  geom_bar(stat = "identity", position = "dodge") +
+  coord_flip() + 
+  labs(title = "Labor Force Participation in the Top 10\nMetro Areas With the Most Immigrants",
+       x = "Metro Name",
+       y = "PCT %",
+       fill = "Variables")
+         
+```
+FIRST TABLE HAS A LOT OF INFORMATION, MOST IMPORTANT BEING THE FACT THAT IMMIGRANTS HAVE A MUCH HIGHER LFP RATE THAN NATIVE BORN CITIZENS
+
+NEXT TABLE SHOULD FOCUS ON THE SECTOR SPLIT FOR IMMIGRANTS VS THOSE BORN IN THE US
+
+NEXT TABLE AND VISUALIZATION SHOULD FOCUS ON AVERAGE INCOME/WAGES IN RELATION TO THE BIRTHPLACE FRACTIONALIZATION OF A CITY.
+
+```{r}
+library(tidyverse)
+library(tidycensus)
+
+# Recommendation: Run load_variables to confirm exact codes for 2023
+# vars <- load_variables(2023, "acs1/profile", cache = TRUE)
+
+birthplace_fract <- get_acs(
+  geography = "metropolitan statistical area/micropolitan statistical area", # More precise than 'cbsa'
+  variables = c(
+    total           = "DP02_0001E",  # Total Population
+    median_income   = "S1901_C01_012E", # Check this code! (Likely Median HH Income)
+    native          = "DP02_0087E",  # Native Born (Verify code)
+    foreign         = "DP02_0092E",  # Foreign Born (Verify code)
+    
+  
+    europe          = "DP02_0093E",
+    asia            = "DP02_0094E",
+    africa          = "DP02_0095E",
+    oceania         = "DP02_0096E",
+    latam           = "DP02_0097E",
+    northern_amer   = "DP02_0098E"   # Crucial missing piece (Canada, etc.)
+  ), 
+  year      = 2023, 
+  survey    = "acs1",
+  output    = "wide"
+) %>%
+  filter(!str_detect(NAME, "PR")) %>%
+  filter(str_detect(NAME, "Metro")) # Keep only Metros
+
+# Calculation
+birthplace_fract <- birthplace_fract %>%
+  mutate(
+
+    s_native    = native / total,
+    s_europe    = europe / total,
+    s_asia      = asia / total,
+    s_africa    = africa / total,
+    s_oceania   = oceania / total,
+    s_latam     = latam / total,
+    s_northamer = northern_amer / total,
+    
+    frac_index = 1 - (
+      s_native^2 + 
+      s_europe^2 + 
+      s_asia^2 + 
+      s_africa^2 + 
+      s_oceania^2 + 
+      s_latam^2 + 
+      s_northamer^2
+    )
+  )
+```
+
+```{r}
+ggplot(data = birthplace_fract,
+       aes(x = frac_index, y = median_income)) +
+  geom_point() +
+  labs(
+    title = "Relationship Between Birthplace Fractionalization and Median Income"
+  )
 
 ```
 
-- Low immigrant-share metro areas
-### 
+```{r}
+
+df_demographics <- get_acs(
+  geography      = "cbsa",
+  variables = c(
+    total_pop     = "B05012_001", 
+    foreign_pop   = "B05012_003",
+    median_income = "B19013_001"
+  ),
+  year = 2023,
+  survey = "acs5"
+) %>%
+  select(GEOID, NAME, variable, estimate) %>%
+  pivot_wider(names_from = variable, values_from = estimate) %>%
+  mutate(
+    foreign_born_pct = foreign_pop / total_pop,
+    immigration_level = ifelse(foreign_born_pct > 0.15, "High Immigrant Pop", "Low Immigrant Pop")
+  ) |>
+  filter(!str_detect(NAME,"PR")) |>
+  filter(!str_detect(NAME,"Micro")) 
+
+
+df_labor <- get_acs(
+  geography = "metropolitan statistical area/micropolitan statistical area",
+  variables = c(
+    native_lfp = "S0501_C02_046",  
+    foreign_lfp = "S0501_C03_046"  
+  ),
+  year = 2023,
+  survey = "acs5"
+) %>%
+  select(GEOID, variable, estimate) %>%
+  pivot_wider(names_from = variable, values_from = estimate)
+
+final_census_data <- left_join(df_demographics, df_labor, by = "GEOID") %>%
+  filter(!is.na(median_income)) 
+
+head(final_census_data)
+```
+
+```{r}
+ggplot(data = final_census_data,
+       aes(x = immigration_level, 
+           y = median_income, 
+           fill = immigration_level)) +
+  geom_violin(alpha = 0.6,
+              trim = FALSE) +
+  geom_boxplot(width = 0.1,
+               fill = "white",
+               color = "black") +
+  scale_y_continuous(labels = scales::dollar_format()) +
+  scale_fill_manual(values = c("#FF6B6B", "#4ECDC4")) +
+  theme_minimal() +
+  labs(
+    title = "Income Distribution by Immigration Density",
+    subtitle = "High-immigrant metros tend to have higher median incomes\nbut greater variance",
+    y = "Median Household Income",
+    x = ""
+  ) +
+  theme(legend.position = "none")
+
+```
+```{r}
+install.packages("Hmisc")
+```
+```{r}
+pums_data <- get_pums(
+  variables = c("OCCP", "NATIVITY", "WAGP", "WKHP"),
+  state = "all",  # Change to specific state (e.g., "NY") if "all" is too slow
+  year = 2023,
+  survey = "acs1",
+  recode = TRUE,
+  cache = TRUE# This automatically adds labels (e.g., "Construction" instead of code 6200)
+)
+```
+
+```{r}
+
+# --- STEP 2: CLEAN & CATEGORIZE ---
+cleaned_df <- pums_data %>%
+  filter(
+    WAGP > 0,              # Must have income
+    WKHP >= 35,            # Filter for Full-Time (35+ hours) to make wages comparable
+    !is.na(OCCP_label)     # Remove empty occupations
+  ) %>%
+  mutate(
+    # 1. Simplify Nativity
+    status = ifelse(NATIVITY == "Native", "Native Born", "Foreign Born"),
+    
+    # 2. Define "Foundational/Hard Jobs" based on Occupation Keywords
+    # We search for key terms in the occupation label using regex
+    is_foundational = case_when(
+      str_detect(OCCP_label, "Construction|Extraction|Carpenters|Laborers") ~ "Construction",
+      str_detect(OCCP_label, "Cleaning|Janitors|Maids|Housekeeping") ~ "Cleaning & Maint.",
+      str_detect(OCCP_label, "Driver|Truck|Bus|Taxi|Material Moving") ~ "Transport",
+      str_detect(OCCP_label, "Food|Cooks|Waiters|Dishwashers") ~ "Food Service",
+      str_detect(OCCP_label, "Agricultural|Farm") ~ "Agriculture",
+      TRUE ~ "Other"
+    )
+  ) %>%
+  # Filter to keep only our foundational categories for the chart
+  filter(is_foundational != "Other")
+
+# --- STEP 3: CALCULATE THE WAGE GAP ---
+wage_summary <- cleaned_df %>%
+  group_by(is_foundational, status) %>%
+  dplyr::summarize(
+    median_wage = Hmisc::wtd.quantile(WAGP, weights = PWGTP, probs = 0.5), 
+    total_workers = sum(PWGTP)
+  ) %>%
+  pivot_wider(names_from = status, values_from = median_wage) %>%
+  mutate(
+    gap_dollars = `Native Born` - `Foreign Born`,
+    gap_percent = (`Native Born` - `Foreign Born`) / `Native Born`
+  )
+
+# --- STEP 4: VISUALIZE ---
+# A "Dumbbell Plot" is perfect for showing the gap between two groups
+ggplot(wage_summary) +
+  geom_segment(aes(x = `Foreign Born`, xend = `Native Born`, y = is_foundational, yend = is_foundational), 
+               color = "grey") +
+  geom_point(aes(x = `Foreign Born`, y = is_foundational), color = "#FF6B6B", size = 4) +
+  geom_point(aes(x = `Native Born`, y = is_foundational), color = "#4ECDC4", size = 4) +
+  scale_x_continuous(labels = scales::dollar_format()) +
+  theme_minimal() +
+  labs(
+    title = "The Price of Foundation: Wage Gaps in Essential Sectors",
+    subtitle = "Red = Foreign Born | Teal = Native Born (Full-Time Workers Only)",
+    x = "Median Annual Wage",
+    y = ""
+  )
+```
 
 # Interpretation and Conclusions - JA
 
