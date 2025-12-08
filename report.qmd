@@ -53,6 +53,23 @@ vars2024 <- load_variables(
 ```
 
 ```{r}
+extra_vars <- get_acs(
+  geography = "metropolitan statistical area/micropolitan statistical area",
+  variables = c(
+    "median_income"      = "B19013_001",
+    "bachelor_plus"      = "B15003_022",
+    "poverty_pop"        = "B17001_002",
+    "total_poverty_base" = "B17001_001"
+  ),
+  year = 2022,
+  survey = "acs1"
+)
+extra_data <- extra_vars |>
+  pivot_wider(id_cols = c("NAME", "GEOID"),
+              names_from  = "variable",
+              values_from = "estimate") |>
+  mutate(poverty_rate = (
+    poverty_pop / total_poverty_base) * 100)
 
 acs_data <- get_acs(
   geography = "cbsa",
@@ -99,6 +116,7 @@ acs_data_final <- acs_data_final |>
   filter(for_bornLFP > 45) |>
   rename("Foreign Born LFP" = for_bornLFP,
          "Native Born LFP"  = nat_bornLFP)
+
 acs_final <- acs_data_final |>
   left_join(extra_data, by = "GEOID")
 
@@ -121,6 +139,7 @@ top10_long <- top10  |>
                values_to = "value") 
 top10_long$NAME.x <- gsub("Metro Area", "", top10_long$NAME.x)
 
+saveRDS(top10_long, "data/acs_final.rds")
 
 ggplot(data = top10_long,
        aes(
@@ -148,7 +167,7 @@ birthplace_fract <- get_acs(
   geography = "metropolitan statistical area/micropolitan statistical area",
   variables = c(
     total           = "B05002_001",  # Total Population
-    median_income   = "B19013_001", # Check this code! (Likely Median HH Income)
+    median_income   = "B19013_001", 
     native          = "DP02_0087E",  # Native Born (Verify code)
     foreign         = "DP02_0092E",  # Foreign Born (Verify code)
     
@@ -248,6 +267,8 @@ final_census_data <- left_join(df_demographics,
 ```
 
 ```{r}
+saveRDS(final_census_data, "data/final_census_data.rds")
+
 ggplot(data     = final_census_data,
        aes(x    = immigration_level, 
            y    = median_income, 
@@ -315,6 +336,8 @@ wage_summary <- cleaned_df %>%
               names_from = status,
               values_from = median_wage)
 
+saveRDS(wage_summary, "data/wage_summary.rds")
+
 ggplot(data = wage_summary) +
   geom_segment(aes(x         = `Foreign Born`, 
                    xend      = `Native Born`, 
@@ -323,12 +346,14 @@ ggplot(data = wage_summary) +
                    color     = "grey", 
                    linewidth = 1.5) + 
   geom_point(aes(x = `Foreign Born`, 
-                 y = is_foundational), 
-             color = "#FF6B6B", 
+                 y = is_foundational
+                 ), 
+             color = "#FF6B6B",
               size = 6) +
   geom_point(aes(x = `Native Born`, 
-                 y = is_foundational), 
-             color = "#4ECDC4", 
+                 y = is_foundational,
+                 ), 
+             color = "#4ECDC4",
               size = 5) +
   theme_minimal() +
   labs(
@@ -336,11 +361,33 @@ ggplot(data = wage_summary) +
     subtitle = "Red = Foreign Born | Teal = Native Born (Full-Time Workers Only)",
     x        = "Median Annual Wage",
     y        = ""
-  )
+  ) 
 ```
 
 ```{r}
-sector_concentration <- cleaned_df |>
+full_pums <- pums_data %>%
+  filter(
+    WAGP > 0,              
+    WKHP >= 35,            
+   !is.na(OCCP_label)     
+  ) %>%
+  mutate(
+      status = case_when(
+      str_detect(as.character(NATIVITY), "Native") ~ "Native Born",
+      as.character(NATIVITY) == "1" ~ "Native Born", 
+      TRUE ~ "Foreign Born"
+    ),
+    is_foundational = case_when(
+      str_detect(OCCP_label, "Construction|Extraction|Carpenters|Laborers") ~ "Construction",
+      str_detect(OCCP_label, "Cleaning|Janitors|Maids|Housekeeping") ~ "Cleaning & Maint.",
+      str_detect(OCCP_label, "Driver|Truck|Bus|Taxi|Material Moving") ~ "Transport",
+      str_detect(OCCP_label, "Food|Cooks|Waiters|Dishwashers") ~ "Food Service",
+      str_detect(OCCP_label, "Agricultural|Farm") ~ "Agriculture",
+      TRUE ~ "Other"
+    )
+  )
+
+sector_concentration <- full_pums |>
   group_by(status) |>
   mutate(total_group_workforce = sum(PWGTP)) |>
   ungroup() |>
@@ -355,6 +402,7 @@ sector_concentration <- cleaned_df |>
   ) |>
   filter(is_foundational != "Other")
 
+saveRDS(sector_concentration, "data/sector_concentration.rds")
 
 ggplot(sector_concentration, aes(x    = participation_rate,
                                  y    = is_foundational,
@@ -415,6 +463,7 @@ final_social <- left_join(
 ```
 
 ```{r}
+saveRDS(final_social, "data/final_social.rds")
 ggplot(data = final_social, 
        aes(
          x = foreign_share,
@@ -436,25 +485,50 @@ ggplot(data = final_social,
 ```{r}
 ggplot(final_social, aes(x = ec_county,
                          y = median_incomeE)) +
-  geom_point(aes(color     = foreign_share), alpha = 0.8) +
+  geom_point(aes(color     = foreign_share), 
+             alpha         = 0.8) +
   scale_color_viridis_c(option    = "magma",
                         direction = -1,
                         labels    =   scales::percent_format(),
                         name      = "Immigrant %") +
   scale_y_continuous(labels = scales::dollar_format()) +
-  geom_vline(xintercept = 0.8,
-             linetype   = "dashed") + 
-  geom_hline(yintercept = median(final_social$median_income,
+  geom_vline(xintercept     = 0.8,
+             linetype       = "dashed") + 
+  geom_hline(yintercept     = median(final_social$median_income,
                                  na.rm = TRUE),
                               linetype = "dashed") +
   
   theme_minimal() +
   labs(
-    title = "The Opportunity Trap",
+    title = "Correlation Between Economic Connectedness and Median\nHousehold Income",
     subtitle = "Immigrants (Dark Purple/Black) cluster in High-Income but Low-Connection areas",
     x = "Social Capital (Economic Connectedness)",
     y = "Median Household Income"
   )
+```
+Map Visualization showing that Immigrants tend to revolve around "hubs" instead of 
+```{r}
+df_demographics <- get_acs(
+  geography      = "cbsa",
+  variables = c(
+    total_pop     = "B05012_001", 
+    foreign_pop   = "B05012_003",
+    median_income = "B19013_001"
+  ),
+  geometry = TRUE,
+  year = 2023,
+  survey = "acs5",
+  cache = TRUE
+) %>%
+  select(GEOID, NAME, variable, estimate) %>%
+  pivot_wider(names_from  = variable,
+              values_from = estimate) %>%
+  mutate(
+    foreign_born_pct  = foreign_pop / total_pop,
+    immigration_level = ifelse(foreign_born_pct > 0.15, "High Immigrant Pop", "Low Immigrant Pop")
+  ) |>
+  filter(!str_detect(NAME,"PR")) |>
+  filter(!str_detect(NAME,"Micro")) 
 ```
 Talk about ethnic neighbourhood concentration and why this correlation could be occurring, why places with higher immigrant populations are more segregated than those who are not 
 # Interpretation and Conclusions - JA

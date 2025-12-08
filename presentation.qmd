@@ -1,5 +1,270 @@
 ---
 title: "Presentation of our final project"
-description: "About the project authors"
-format: revealjs
+subtitle: "About the project authors"
+author:
+  - "Jonathan Arenas"
+  - "Diana Lazaro"
+date: "Dec 9, 2025"
+format:
+  revealjs:
+    theme: moon
+    slide-number: true
+    incremental: true
+    scrollable: true
+    transition: slide
+execute:
+  echo: false
+  warning: false
+  message: false
+editor:
+  markdown:
+    wrap: 72
+
 ---
+
+```{r}
+library(tidyverse)
+library(gt)
+library(Hmisc)
+theme_set(theme_minimal())
+```
+
+## How Immigrant Populations Shape U.S. Metropolitan Outcomes 
+
+Diana Lazaro & Jonathan Arenas CSC 110- Davidson College w image
+
+## Why Research Immigration Right Now? (SLIDE 1, INTRO TO TOPIC AND INFORMATION)
+
+- Current Primary Driver of U.S. population change
+- Geographic Concentration
+- Foreign-born residents now account for 1 in 7 people in the U.S.
+- The societal impact of immigration as a whole
+
+## Our Motivation (THIS SLIDE NEEDS TO BE COMBINED WITH THE FIRST SLIDE)
+-We wanted to evaluate: Do places with more immigrants actually struggle more, or do they perform just as well—or better?
+-Instead of focusing on recent Trump-era policy changes (too little
+data), we study long-term patterns using decades of ACS and economic
+data.
+
+Goal: Use data to challenge misconceptions and show immigrants can
+strengthen communities.
+
+Source: Visual Capitalist, “What Share of Each State’s Population Is
+Foreign Born,” 2024.
+https://www.visualcapitalist.com/cp/share-of-state-populations-foreign-born/
+
+## Data Sources(SLIDE 2, FOCUSES ON THE DATA THAT WE HAVe)
+
+- ACS 2023 and ACS 2024: immigrant share, employment, income, poverty BLS labor-force trends 
+- Social Capital Project Long-term metro trends (10–20 years)
+- Social Capital Atlas:
+Grouping method: High immigrant metros: top 25% Low immigrant metros:
+bottom 25%
+
+
+## EDA (SLIDE 3, HIGHLIGHTS FROM EDA)
+
+- Immigrant Share vs Median Income
+
+```{r}
+top10_long <- readRDS("acs_final.rds")
+
+ggplot(data = top10_long,
+       aes(
+         x    = NAME.x,
+         y    = value,
+         fill = variable
+       )) +
+  geom_bar(stat     = "identity",
+           position = "dodge") +
+  coord_flip() + 
+  labs(title = "Labor Force Participation in the Top 10\nMetro Areas With the Most Immigrants",
+       x     = "Metro Name",
+       y     = "PCT %",
+       fill  = "Variables")
+```
+
+Interpretation: -This visualization shows a clear positive relationship
+between the share of immigrants in a metropolitan area and the area's
+median household income. Rather than reducing wages, a common political
+claim, the data suggests that metros with larger immigrant populations
+actually experience higher overall income levels.
+
+Immigrant Share and Median Wages
+
+```{r}
+final_census_data <- readRDS("data/final_census_data.rds")
+
+ggplot(data     = final_census_data,
+       aes(x    = immigration_level, 
+           y    = median_income, 
+           fill = immigration_level)) +
+  geom_violin(alpha  = 0.6,
+              trim   = FALSE) +
+  geom_boxplot(width = 0.1,
+               fill  = "white",
+               color = "black") +
+  scale_y_continuous(labels = scales::dollar_format()) +
+  scale_fill_manual(values  = c("#FF6B6B", "#4ECDC4")) +
+  theme_minimal() +
+  labs(
+    title    = "Income Distribution by Immigration Density",
+    subtitle = "High-immigrant metros tend to have higher median incomes\nbut greater variance",
+    y        = "Median Household Income",
+    x        = ""
+  ) +
+  theme(legend.position = "none")
+
+```
+
+This visualization reveals that metropolitan areas with higher immigrant populations have, on average, higher median household incomes, but with a greater variance.
+
+Wage Gaps Visualization, (PUMS DATA)
+
+```{r}
+wage_summary <- readRDS("data/wage_summary.rds")
+
+ggplot(data = wage_summary) +
+  geom_segment(aes(x         = `Foreign Born`, 
+                   xend      = `Native Born`, 
+                   y         = is_foundational, 
+                   yend      = is_foundational), 
+                   color     = "grey", 
+                   linewidth = 1.5) + 
+  geom_point(aes(x = `Foreign Born`, 
+                 y = is_foundational), 
+             color = "#FF6B6B", 
+              size = 6) +
+  geom_point(aes(x = `Native Born`, 
+                 y = is_foundational), 
+             color = "#4ECDC4", 
+              size = 5) +
+  theme_minimal() +
+  labs(
+    title    = "Wage Gaps in Essential Sectors",
+    subtitle = "Red = Foreign Born | Teal = Native Born (Full-Time Workers Only)",
+    x        = "Median Annual Wage",
+    y        = ""
+  )
+```
+
+## Analysis + Interpretation (SLIDES 4,5)
+```{r}
+acs_final <- acs_final |>
+  mutate(
+    immigrant_group = case_when(
+      immigrant_share >= quantile(immigrant_share, 0.75, na.rm = TRUE) ~ "High immigrant",
+      immigrant_share <= quantile(immigrant_share, 0.25, na.rm = TRUE) ~ "Low immigrant",
+      TRUE ~ "Middle"
+    )
+  )
+```
+
+Sector concentration, foreign-born vs native-born
+```{r}
+sector_concentration  <- readRDS("data/sector_concentration.rds")
+
+ggplot(sector_concentration, aes(x    = participation_rate,
+                                 y    = is_foundational,
+                                 fill = status)) +
+  geom_col(position = "dodge",
+           width    = 0.7) +
+  scale_x_continuous(labels = scales::percent_format(accuracy = 1)) +
+  
+  scale_fill_manual(values = c(
+    "Native Born"  = "#4ECDC4",
+    "Foreign Born" = "#FF6B6B")) +
+  
+  theme_minimal() +
+  guides(fill = guide_legend(reverse = TRUE)) +
+  labs(
+    title = "Workforce Concentration",
+    subtitle = "Percentage of each group's total workforce\nemployed in these sectors",
+    x = "Share of Workforce (%)",
+    y = "",
+    fill = "Status"
+  )
+
+```
+High vs Low Immigrant Metros: Median Income
+```{r}
+metro_hilo <- acs_final |>
+filter(immigrant_group %in% c("High immigrant", "Low immigrant"))
+ggplot(metro_hilo, aes(x = immigrant_group, y = median_income, fill = immigrant_group)) +
+geom_boxplot()
+```
+
+When we isolate just the top 25% (high-immigrant metros) and the bottom
+25% (low-immigrant metros), we see that high-immigrant metros
+consistently earn higher median incomes as they produce a higher
+population density.
+
+Immigrant Share vs Social Capital
+
+```{r}
+readRDS("data/final_social.rds")
+ggplot(data = final_social, 
+       aes(
+         x = foreign_share,
+         y = ec_county
+       )) +
+  geom_smooth(method = "lm",
+              se =  FALSE,
+              color  = "#e74c3c",
+              fill   = "#fab1a0") +
+  theme_minimal() +
+  labs(
+    title = "Correlation between Immigrant Population and Economic Connectedness",
+    x     = "Share of Population that is Foreign Born",
+    y     = "Economic Connectedness"
+  )
+
+```
+
+```{r}
+ggplot(final_social, aes(x = ec_county,
+                         y = median_incomeE)) +
+  geom_point(aes(color     = foreign_share), 
+             alpha         = 0.8) +
+  scale_color_viridis_c(option    = "magma",
+                        direction = -1,
+                        labels    =   scales::percent_format(),
+                        name      = "Immigrant %") +
+  scale_y_continuous(labels = scales::dollar_format()) +
+  geom_vline(xintercept     = 0.9,
+             linetype       = "dashed") + 
+  geom_hline(yintercept     = median(final_social$median_income,
+                                 na.rm = TRUE),
+                              linetype = "dashed") +
+  
+  theme_minimal() +
+  labs(
+    title = "Correlation Between Economic Connectedness and Median\nHousehold Income",
+    subtitle = "Immigrants (Dark Purple/Black) cluster in High-Income but Low-Connection areas",
+    x = "Social Capital (Economic Connectedness)",
+    y = "Median Household Income"
+  )
+```
+
+Interpretation: Social capital remains stable across immigrant levels,
+not providing any evidence that immigrants weaken community cohesion
+rather through the mostly flat line, it shows that it stabilizes it.
+When thinking about society we can see that immigrants rather build
+community through participation in schools, churches, and community
+organizations creating and supporting businesses.
+
+## Conclusion (SLIDE 6, CONCLUSION AND FUTURE WORK)
+
+-Our data shows: U.S. metropolitan areas with larger immigrant
+populations consistently demonstrate stronger economic outcomes,
+including higher median incomes and comparable or higher employment
+rates. Long-term ACS data shows no evidence that immigrants increase
+poverty When we isolate just the top 25% (high-immigrant metros) and the
+bottom 25% (low-immigrant metros), we see that high-immigrant metros
+consistently earn higher median incomes.
+
+-Future work: 
+-Examine full ACS 2024–2025 when released
+- Explore how immigration may affect educational systems
+- Analyze long-term effects of
+Trump-era policy changes
