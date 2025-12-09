@@ -1,0 +1,44 @@
+[
+  {
+    "objectID": "presentation.html#how-immigrant-populations-shape-u.s.-metropolitan-outcomes",
+    "href": "presentation.html#how-immigrant-populations-shape-u.s.-metropolitan-outcomes",
+    "title": "Presentation of our final project",
+    "section": "How Immigrant Populations Shape U.S. Metropolitan Outcomes",
+    "text": "How Immigrant Populations Shape U.S. Metropolitan Outcomes\nDiana Lazaro & Jonathan Arenas CSC 110- Davidson College w image\nRQ- How do U.S Metropolitan areas with high immigrant populations differ from those with low immigrant populations in terms of labor market participation, economic outcomes, and urban quality of life?\nRQ - How do U.S. Metropolitan areas with high immigrant areas"
+  },
+  {
+    "objectID": "presentation.html#why-research-immigration-right-now-slide-1-intro-to-topic-and-information",
+    "href": "presentation.html#why-research-immigration-right-now-slide-1-intro-to-topic-and-information",
+    "title": "Presentation of our final project",
+    "section": "Why Research Immigration Right Now? (SLIDE 1, INTRO TO TOPIC AND INFORMATION)",
+    "text": "Why Research Immigration Right Now? (SLIDE 1, INTRO TO TOPIC AND INFORMATION)\n\nCurrent Primary Driver of U.S. population change\nGeographic Concentration\nForeign-born residents now account for 1 in 7 people in the U.S.\nThe societal impact of immigration as a whole\n\nOur Motivation\n-We wanted to evaluate: Do places with more immigrants actually struggle more, or do they perform just as well—or better?\n-Instead of focusing on recent Trump-era policy changes (too little data), we study long-term patterns using decades of ACS and economic data.\nGoal: Use data to challenge misconceptions and show immigrants can strengthen communities.\nSource: Visual Capitalist, “What Share of Each State’s Population Is Foreign Born,” 2024. https://www.visualcapitalist.com/cp/share-of-state-populations-foreign-born/"
+  },
+  {
+    "objectID": "presentation.html#data-sourcesslide-2-focuses-on-the-data-that-we-have",
+    "href": "presentation.html#data-sourcesslide-2-focuses-on-the-data-that-we-have",
+    "title": "Presentation of our final project",
+    "section": "Data Sources(SLIDE 2, FOCUSES ON THE DATA THAT WE HAVe)",
+    "text": "Data Sources(SLIDE 2, FOCUSES ON THE DATA THAT WE HAVe)\n\nACS 2023 and ACS 2024: immigrant share, employment, income, poverty BLS labor-force trends\nSocial Capital Project Long-term metro trends (10–20 years)\nSocial Capital Atlas: Grouping method: High immigrant metros: top 25% Low immigrant metros: bottom 25%"
+  },
+  {
+    "objectID": "presentation.html#eda",
+    "href": "presentation.html#eda",
+    "title": "Presentation of our final project",
+    "section": "EDA",
+    "text": "EDA\n\nImmigrant Share and Employment Rate\n\n\n\n\n\n\n\n\n\n\n\nImmigrant Share vs Median Income\n\n\n\n\n\n\n\n\n\n\nInterpretation: -This visualization shows a clear positive relationship between the share of immigrants in a metropolitan area and the area’s median household income. Rather than reducing wages, a common political claim, the data suggests that metros with larger immigrant populations actually experience higher overall income levels.\nImmigrant Share and Median Wages\n\n\n\n\n\n\n\n\n\nThis visualization reveals that metropolitan areas with higher immigrant populations have, on average, higher median household incomes, but with a greater variance.\nWage Gaps Visualization"
+  },
+  {
+    "objectID": "presentation.html#analysis-interpretation",
+    "href": "presentation.html#analysis-interpretation",
+    "title": "Presentation of our final project",
+    "section": "Analysis + Interpretation",
+    "text": "Analysis + Interpretation\nSector concentration, foreign-born vs native-born\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nInterpretation: Social capital remains stable across immigrant levels, not providing any evidence that immigrants weaken community cohesion rather through the mostly flat line, it shows that it stabilizes it. When thinking about society we can see that immigrants rather build community through participation in schools, churches, and community organizations creating and supporting businesses."
+  },
+  {
+    "objectID": "presentation.html#conclusion",
+    "href": "presentation.html#conclusion",
+    "title": "Presentation of our final project",
+    "section": "Conclusion",
+    "text": "Conclusion\n\nWe observe a strong correlation between high immigrant populations and high-income metropolitan areas. Suggesting a relationship of economic complementarity. Immigrant concentrate in essential sectors, which may allow the native-born workforce to specialize in higher-wage industries. Thus, the data suggests that high-immigration cities are able to sustain complex, high-income economies even though they take a much smaller share of the money.\nAreas with high immigrant populations have higher median incomes but are more segregated, immigrants take a higher percentage of essential jobs in society, which are sectors that are currently facing workforce shortages , but are paid much signifcantly less than the native-born population.\n\n-Our data shows: U.S. metropolitan areas with larger immigrant populations consistently demonstrate stronger economic outcomes, including higher median incomes and comparable or higher employment rates. Long-term ACS data shows no evidence that immigrants increase poverty When we isolate just the top 25% (high-immigrant metros) and the bottom 25% (low-immigrant metros), we see that high-immigrant metros consistently earn higher median incomes.\n\nFuture work: -Examine full ACS 2024–2025 when released\nExplore how immigration may affect educational systems\nAnalyze long-term effects of Trump-era policy changes"
+  }
+]

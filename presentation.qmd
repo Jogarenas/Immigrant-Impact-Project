@@ -26,6 +26,7 @@ editor:
 library(tidyverse)
 library(gt)
 library(Hmisc)
+library(tmap)
 theme_set(theme_minimal())
 ```
 
@@ -34,6 +35,8 @@ theme_set(theme_minimal())
 Diana Lazaro & Jonathan Arenas CSC 110- Davidson College w image
 
 RQ- How do U.S Metropolitan areas with high immigrant populations differ from those with low immigrant populations in terms of labor market participation, economic outcomes, and urban quality of life?
+
+RQ - How do U.S. Metropolitan areas with high immigrant areas
 
 ## Why Research Immigration Right Now? (SLIDE 1, INTRO TO TOPIC AND INFORMATION)
 
@@ -64,12 +67,14 @@ Grouping method: High immigrant metros: top 25% Low immigrant metros:
 bottom 25%
 
 
-## EDA (SLIDE 3, HIGHLIGHTS FROM EDA)
+## EDA
 
 - Immigrant Share and Employment Rate
 
 
 ```{r}
+acs_data_final <- readRDS("data/acs_data_final.rds")
+
 ggplot(acs_data_final, aes(x = immigrant_share, y = employment_rate)) +
 geom_point(alpha = 0.5) +
 geom_smooth(method = "lm", se = FALSE)
@@ -126,7 +131,7 @@ ggplot(data     = final_census_data,
 
 This visualization reveals that metropolitan areas with higher immigrant populations have, on average, higher median household incomes, but with a greater variance.
 
-Wage Gaps Visualization, (PUMS DATA)
+Wage Gaps Visualization
 
 ```{r}
 wage_summary <- readRDS("data/wage_summary.rds")
@@ -145,7 +150,7 @@ ggplot(data = wage_summary) +
   geom_point(aes(x = `Native Born`, 
                  y = is_foundational), 
              color = "#4ECDC4", 
-              size = 5) +
+              size = 4) +
   theme_minimal() +
   labs(
     title    = "Wage Gaps in Essential Sectors",
@@ -155,17 +160,7 @@ ggplot(data = wage_summary) +
   )
 ```
 
-## Analysis + Interpretation (SLIDES 4,5)
-```{r}
-acs_final <- acs_final |>
-  mutate(
-    immigrant_group = case_when(
-      immigrant_share >= quantile(immigrant_share, 0.75, na.rm = TRUE) ~ "High immigrant",
-      immigrant_share <= quantile(immigrant_share, 0.25, na.rm = TRUE) ~ "Low immigrant",
-      TRUE ~ "Middle"
-    )
-  )
-```
+## Analysis + Interpretation
 
 Sector concentration, foreign-born vs native-born
 
@@ -194,21 +189,10 @@ ggplot(sector_concentration, aes(x    = participation_rate,
   )
 
 ```
-High vs Low Immigrant Metros: Median Income
-```{r}
-metro_hilo <- acs_final |>
-filter(immigrant_group %in% c("High immigrant", "Low immigrant"))
-ggplot(metro_hilo, aes(x = immigrant_group, y = median_income, fill = immigrant_group)) +
-geom_boxplot()
-```
-
-When we isolate just the top 25% (high-immigrant metros) and the bottom
-25% (low-immigrant metros), we see that high-immigrant metros
-consistently earn higher median incomes as they produce a higher
-population density.
 
 
 ```{r}
+final_social <- readRDS("data/final_social.rds")
 ggplot(final_social, aes(x = ec_county,
                          y = median_incomeE)) +
   geom_point(aes(color     = foreign_share), 
@@ -260,7 +244,10 @@ When thinking about society we can see that immigrants rather build
 community through participation in schools, churches, and community
 organizations creating and supporting businesses.
 
-## Conclusion (SLIDE 6, CONCLUSION AND FUTURE WORK)
+## Conclusion
+
+- We observe a strong correlation between high immigrant populations and high-income metropolitan areas. Suggesting a relationship of economic complementarity. Immigrant concentrate in essential sectors, which may allow the native-born workforce to specialize in higher-wage industries. Thus, the data suggests that high-immigration cities are able to sustain complex, high-income economies even though they take a much smaller share of the money.
+- Areas with high immigrant populations have higher median incomes but are more segregated, immigrants take a higher percentage of essential jobs in society, which are sectors that are currently facing workforce shortages , but are paid much signifcantly less than the native-born population.
 
 -Our data shows: U.S. metropolitan areas with larger immigrant populations consistently demonstrate stronger economic outcomes, including higher median incomes and comparable or higher employment rates. Long-term ACS data shows no evidence that immigrants increase poverty When we isolate just the top 25% (high-immigrant metros) and the bottom 25% (low-immigrant metros), we see that high-immigrant metros consistently earn higher median incomes.
 

@@ -10,3 +10,6 @@ forcats
 lubridate
 gt
 Hmisc
+NLP
+tm
+tmap
