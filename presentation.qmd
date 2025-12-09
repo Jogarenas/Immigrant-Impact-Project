@@ -46,8 +46,8 @@ We Analyzed:
     population change.
 -   **The Scale:** Foreign-born residents are **1 in 7** people in the
     U.S.
--   **The Goal:** Move beyond political rhetoric to analyze long-term
-    economic data.
+-   **The Goal:** To analyze wheter foreign-born populations take away
+    from native opportunities or wages
 :::
 
 ::: {.column width="40%"}
@@ -55,15 +55,17 @@ We Analyzed:
 ## Key Stat
 
 Immigrants make up **14%** of the US population
+
+![](thumbnail-US-ImmNumberShare.webp)
 :::
 :::
 :::
 
 ## Data Sources
+
 ::: columns
 ::: {.column width="60%"}
--   **ACS 2023 and ACS 2024:** immigrant share, employment, income,
-    total population.
+-   **ACS 2023:** immigrant share, employment, income, total population.
 -   **PUMS data:** Micro data; the individual survey responses to the
     ACS
 -   **Social Capital Atlas:** Social capital (economic connectedness)
@@ -73,10 +75,11 @@ Immigrants make up **14%** of the US population
 ::: {.callout-note appearance="minimal"}
 ## Libraries Used
 
-tidyverse, tidycensus, Hmisc, gt
+tidyverse, tidycensus, tmap, gt
 :::
 :::
 :::
+
 ## Immigrant Share and Median Wages
 
 ::: columns
@@ -271,8 +274,8 @@ flowchart LR
 
 ## Conclusion
 
--   High-immigrant metropolitan areas lead to higher median incomes and
-    a strong labor market
+-   High-immigrant metropolitan populations correlate to higher median
+    incomes and a strong labor market
 -   Social capital stability
 -   Geographic concentration shows economic opportunity
 
@@ -282,7 +285,8 @@ flowchart LR
 
 -   Examine full ACS 2024–2025 when released
 -   Explore how immigration may affect educational systems
--   Analyze long-term effects of Trump-era policy changes
+-   Analyze how recent policy changes may affect high immigrant
+    population metro areas
 
 ```{=html}
 <style>
