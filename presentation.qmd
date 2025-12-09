@@ -60,6 +60,7 @@ Immigrants make up **14%** of the US population
 ## Data Sources
 
 -   ACS 2023 and ACS 2024: immigrant share, employment, income, total population.
+  - PUMS data: Micro data; the individual survey responses to the ACS
 -   Social Capital Atlas:  Social capital (economic connectedness)
 
 ## Immigrant "Hubs"
@@ -152,8 +153,7 @@ ggplot(data = wage_summary) +
 :: {.notes} We see a persistent wage gap. Even though immigrants work at a higher % in these sectors when compared to native-born workers. ::
 
 ## Sector concentration, foreign-born vs native-born
-::: {.columns}
-::{.column width = "65%"}
+
 ```{r}
 sector_concentration  <- readRDS("data/sector_concentration.rds")
 
@@ -179,11 +179,14 @@ ggplot(sector_concentration, aes(x    = participation_rate,
   )
 
 ```
-::
-::{.column width = "35%"}
-- Do the same essential work for less pay
-- Immigrants are disproportionately represented in these sectors ::
-:::
+
+-   Immigrants fill up labor shortages in the fundamental manual labor
+    jobs that support society
+-   Native-born workers are more concentrated in higher wage,
+    professional industries
+-   Creating balance and fueling the economy of societies by filling in
+    the gaps
+
 ## Economic Connectedness and Median Household Income
 ```{r}
 final_social <- readRDS("data/final_social.rds")
@@ -211,6 +214,9 @@ ggplot(final_social, aes(x = ec_county,
   )
 ```
 
+- Higher immigrant share linked to higher household incomes
+- Foreign-born communities concentrated in high-income but low-connected areas
+- Social capital does not decline as immigrant share rises
 
 
 ## The Concept of Complementarity
@@ -225,9 +231,10 @@ ggplot(final_social, aes(x = ec_county,
 
 ## Conclusion
 
--  Strong correlation between high-immigrant metropolitan areas with higher median incomes and strong labor-market performance, as immigrants fill essential sectors facing shortages, enabling native-born specialization.
-- Social capital remains stable, offering no evidence of weakened community cohesion
-- Geographic concentration reflects economic opportunity, not strain, showing immigrants strengthen economic systems rather than burden them.
+- High-immigrant metropolitan areas lead to higher median incomes and a strong labor market 
+- Social capital stability
+- Geographic concentration shows economic opportunity
+
 
 ## Future Work
 
