@@ -1,17 +1,18 @@
 ---
-title: "Presentation of our final project"
-subtitle: "About the project authors"
+title: "Immigrant Impact on the US"
 author:
   - "Jonathan Arenas"
   - "Diana Lazaro"
 date: "Dec 9, 2025"
 format:
   revealjs:
-    theme: moon
+    footer: "Data Science & Society"
+    theme: dark
     slide-number: true
     incremental: true
     scrollable: true
     transition: slide
+    logo: "Davidson_Wildcats_logo.png"
 execute:
   echo: false
   warning: false
@@ -19,7 +20,6 @@ execute:
 editor:
   markdown:
     wrap: 72
-
 ---
 
 ```{r}
@@ -30,80 +30,64 @@ library(tmap)
 theme_set(theme_minimal())
 ```
 
-## How Immigrant Populations Shape U.S. Metropolitan Outcomes 
+## RQ: How do U.S. Metropolitan areas with high immigrant populations differ from those with low immigrant populations
 
-Diana Lazaro & Jonathan Arenas CSC 110- Davidson College w image
+We Analyzed:
 
-RQ- How do U.S Metropolitan areas with high immigrant populations differ from those with low immigrant populations in terms of labor market participation, economic outcomes, and urban quality of life?
+1.  Labor Market Participation
+2.  Economic Outcomes
+3.  Urban Quality of Life
 
-RQ - How do U.S. Metropolitan areas with high immigrant areas
+## Why Research Immigration Now?
 
-## Why Research Immigration Right Now? (SLIDE 1, INTRO TO TOPIC AND INFORMATION)
+:::: {.columns}
 
-- Current Primary Driver of U.S. population change
-- Geographic Concentration
-- Foreign-born residents now account for 1 in 7 people in the U.S.
-- The societal impact of immigration as a whole
+::: {.column width="60%"}
+* **Primary Driver:** Immigration is the leading factor of U.S. population change.
+* **The Scale:** Foreign-born residents are **1 in 7** people in the U.S.
+* **The Goal:** Move beyond political rhetoric to analyze long-term economic data.
+:::
 
-**Our Motivation** 
-
--We wanted to evaluate: Do places with more immigrants actually struggle more, or do they perform just as well—or better?
-
--Instead of focusing on recent Trump-era policy changes (too little data), we study long-term patterns using decades of ACS and economic data.
-
-Goal: Use data to challenge misconceptions and show immigrants can
-strengthen communities.
-
-Source: Visual Capitalist, “What Share of Each State’s Population Is
-Foreign Born,” 2024.
-https://www.visualcapitalist.com/cp/share-of-state-populations-foreign-born/
-
-## Data Sources(SLIDE 2, FOCUSES ON THE DATA THAT WE HAVe)
-
-- ACS 2023 and ACS 2024: immigrant share, employment, income, poverty BLS labor-force trends 
-- Social Capital Project Long-term metro trends (10–20 years)
-- Social Capital Atlas:
-Grouping method: High immigrant metros: top 25% Low immigrant metros:
-bottom 25%
+::: {.column width="40%"}
+:::{.callout-note appearance="minimal"}
+## Key Stat
+Immigrants make up **14%** of the US population
+:::
+:::
+::::
 
 
-## EDA
+## Data Sources
 
-- Immigrant Share and Employment Rate
+-   ACS 2023 and ACS 2024: immigrant share, employment, income, total population.
+-   Social Capital Atlas:  Social capital (economic connectedness)
 
+## Immigrant "Hubs"
 
 ```{r}
-acs_data_final <- readRDS("data/acs_data_final.rds")
+df_demographics_map <- readRDS("data/df_demographics_map.rds")
 
-ggplot(acs_data_final, aes(x = immigrant_share, y = employment_rate)) +
-geom_point(alpha = 0.5) +
-geom_smooth(method = "lm", se = FALSE)
+tm_shape(df_demographics_map) +
+  tm_polygons(col = "foreign_born_pct",         
+    style = "fixed",                    
+    palette = "viridis",                 
+    border.col = NA,   
+    breaks = c(0, 0.1, 0.2, 0.3, Inf),
+    title = "Foreign Born %",
+    labels = c("<10%", "10% - 20%", "20% - 30%","30%+")
+  ) +
+  tm_layout(
+    main.title = "Immigrant Concentration by County",
+    main.title.position = "center",
+    legend.outside = TRUE,
+    legend.outside.position = c("right", "bottom")
+  )
 ```
 
-- Immigrant Share vs Median Income
+## Immigrant Share and Median Wages
 
-```{r}
-top10_long <- readRDS("acs_final.rds")
-
-ggplot(data = top10_long,
-       aes(
-         x    = NAME.x,
-         y    = value,
-         fill = variable
-       )) +
-  geom_bar(stat     = "identity",
-           position = "dodge") +
-  coord_flip() + 
-  labs(title = "Labor Force Participation in the Top 10\nMetro Areas With the Most Immigrants",
-       x     = "Metro Name",
-       y     = "PCT %",
-       fill  = "Variables")
-```
-
-Interpretation: -This visualization shows a clear positive relationship between the share of immigrants in a metropolitan area and the area's median household income. Rather than reducing wages, a common political claim, the data suggests that metros with larger immigrant populations actually experience higher overall income levels.
-
-Immigrant Share and Median Wages
-
+::::{.columns}
+:::{.column width="60%"}
 ```{r}
 final_census_data <- readRDS("data/final_census_data.rds")
 
@@ -128,10 +112,16 @@ ggplot(data     = final_census_data,
   theme(legend.position = "none")
 
 ```
+:::
+:::{.column width="40%"}
 
-This visualization reveals that metropolitan areas with higher immigrant populations have, on average, higher median household incomes, but with a greater variance.
+- Positive Correlation 
+- Greater Variance
+- Higher Median Household Income 
+:::
 
-Wage Gaps Visualization
+::::
+## Wage Gaps Visualization
 
 ```{r}
 wage_summary <- readRDS("data/wage_summary.rds")
@@ -159,11 +149,11 @@ ggplot(data = wage_summary) +
     y        = ""
   )
 ```
+:: {.notes} We see a persistent wage gap. Even though immigrants work at a higher % in these sectors when compared to native-born workers. ::
 
-## Analysis + Interpretation
-
-Sector concentration, foreign-born vs native-born
-
+## Sector concentration, foreign-born vs native-born
+::: {.columns}
+::{.column width = "65%"}
 ```{r}
 sector_concentration  <- readRDS("data/sector_concentration.rds")
 
@@ -189,8 +179,12 @@ ggplot(sector_concentration, aes(x    = participation_rate,
   )
 
 ```
-
-
+::
+::{.column width = "35%"}
+- Do the same essential work for less pay
+- Immigrants are disproportionately represented in these sectors ::
+:::
+## Economic Connectedness and Median Household Income
 ```{r}
 final_social <- readRDS("data/final_social.rds")
 ggplot(final_social, aes(x = ec_county,
@@ -217,42 +211,39 @@ ggplot(final_social, aes(x = ec_county,
   )
 ```
 
-```{r}
-df_demographics_map <- readRDS("data/df_demographics_map.rds")
 
-tm_shape(df_demographics_map) +
-  tm_polygons(col = "foreign_born_pct",         
-    style = "fixed",                    
-    palette = "viridis",                 
-    border.col = NA,   
-    breaks = c(0, 0.1, 0.2, 0.3, Inf),
-    title = "Foreign Born %",
-    labels = c("<10%", "10% - 20%", "20% - 30%","30%+")
-  ) +
-  tm_layout(
-    main.title = "Immigrant Concentration by County",
-    main.title.position = "center",
-    legend.outside = TRUE,
-    legend.outside.position = c("right", "bottom")
-  )
-```
 
-Interpretation: Social capital remains stable across immigrant levels,
-not providing any evidence that immigrants weaken community cohesion
-rather through the mostly flat line, it shows that it stabilizes it.
-When thinking about society we can see that immigrants rather build
-community through participation in schools, churches, and community
-organizations creating and supporting businesses.
+## The Concept of Complementarity
+
+- Economic Strength
+
+- Non-competing Skills
+
+- Diversified Specializations that complement each other
+
+- Similar wages at higher education levels
 
 ## Conclusion
 
-- We observe a strong correlation between high immigrant populations and high-income metropolitan areas. Suggesting a relationship of economic complementarity. Immigrant concentrate in essential sectors, which may allow the native-born workforce to specialize in higher-wage industries. Thus, the data suggests that high-immigration cities are able to sustain complex, high-income economies even though they take a much smaller share of the money.
-- Areas with high immigrant populations have higher median incomes but are more segregated, immigrants take a higher percentage of essential jobs in society, which are sectors that are currently facing workforce shortages , but are paid much signifcantly less than the native-born population.
+-  Strong correlation between high-immigrant metropolitan areas with higher median incomes and strong labor-market performance, as immigrants fill essential sectors facing shortages, enabling native-born specialization.
+- Social capital remains stable, offering no evidence of weakened community cohesion
+- Geographic concentration reflects economic opportunity, not strain, showing immigrants strengthen economic systems rather than burden them.
 
--Our data shows: U.S. metropolitan areas with larger immigrant populations consistently demonstrate stronger economic outcomes, including higher median incomes and comparable or higher employment rates. Long-term ACS data shows no evidence that immigrants increase poverty When we isolate just the top 25% (high-immigrant metros) and the bottom 25% (low-immigrant metros), we see that high-immigrant metros consistently earn higher median incomes.
+## Future Work
 
-- Future work: 
--Examine full ACS 2024–2025 when released
+- Examine full ACS 2024–2025 when released
 - Explore how immigration may affect educational systems
-- Analyze long-term effects of
-Trump-era policy changes
+- Analyze long-term effects of Trump-era policy changes
+
+
+<style>
+
+.reveal {
+  font-family: "Times New Roman", Times, serif !important;
+}
+
+.reveal h1, .reveal h2, .reveal h3, .reveal h4, .reveal h5, .reveal h6 {
+  font-family: "Times New Roman", Times, serif !important;
+  text-transform: none !important; /* Removes the "ALL CAPS" default of the Moon theme */
+}
+</style>
