@@ -508,8 +508,8 @@ ggplot(final_social, aes(x = ec_county,
 ```
 Map Visualization showing that Immigrants tend to revolve around "hubs" instead of 
 ```{r}
-df_demographics <- get_acs(
-  geography      = "cbsa",
+df_demographics_map <- get_acs(
+  geography      = "county",
   variables = c(
     total_pop     = "B05012_001", 
     foreign_pop   = "B05012_003",
@@ -518,17 +518,25 @@ df_demographics <- get_acs(
   geometry = TRUE,
   year = 2023,
   survey = "acs5",
-  cache = TRUE
+  cache = TRUE,
+  output = "wide"
 ) %>%
-  select(GEOID, NAME, variable, estimate) %>%
-  pivot_wider(names_from  = variable,
-              values_from = estimate) %>%
   mutate(
-    foreign_born_pct  = foreign_pop / total_pop,
+    foreign_born_pct  = foreign_popE / total_popE,
     immigration_level = ifelse(foreign_born_pct > 0.15, "High Immigrant Pop", "Low Immigrant Pop")
-  ) |>
-  filter(!str_detect(NAME,"PR")) |>
-  filter(!str_detect(NAME,"Micro")) 
+  )  
+
+ggplot(data = df_demographics_map) +
+  geom_sf(aes(fill = foreign_born_pct, color = foreign_born_pct)) +
+  scale_fill_viridis_c(option = "magma", labels = scales::percent, name = "Foreign Born %") +
+  scale_color_viridis_c(option = "magma", guide = "none") +
+  
+  labs(
+    title = "Immigrant Concentration in US Metro Areas",
+    subtitle = "2023 ACS 5-Year Estimates"
+  ) +
+  theme_void() +
+  theme(legend.position = "right")
 ```
 Talk about ethnic neighbourhood concentration and why this correlation could be occurring, why places with higher immigrant populations are more segregated than those who are not 
 # Interpretation and Conclusions - JA
