@@ -323,6 +323,9 @@
       margin-right: 0; 
     }
   </style>
+  <script src="site_libs/quarto-diagram/mermaid.min.js"></script>
+  <script src="site_libs/quarto-diagram/mermaid-init.js"></script>
+  <link href="site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
 </head>
 <body class="quarto-dark">
   <div class="reveal">
@@ -347,7 +350,7 @@ Diana Lazaro
   <p class="date">2025-12-09</p>
 </section>
 <section id="rq-how-do-u.s.-metropolitan-areas-with-high-immigrant-populations-differ-from-those-with-low-immigrant-populations" class="slide level2 scrollable">
-<h2>RQ: How do U.S. Metropolitan areas with high immigrant populations differ from those with low immigrant populations</h2>
+<h2>RQ: How do U.S. Metropolitan areas with high immigrant populations differ from those with low immigrant populations?</h2>
 <p>We Analyzed:</p>
 <ol type="1">
 <li class="fragment">Labor Market Participation</li>
@@ -379,62 +382,117 @@ Diana Lazaro
 </section>
 <section id="data-sources" class="slide level2">
 <h2>Data Sources</h2>
+<div class="columns">
+<div class="column" style="width:60%;">
 <ul>
-<li class="fragment">ACS 2023 and ACS 2024: immigrant share, employment, income, total population.</li>
-<li class="fragment">PUMS data: Micro data; the individual survey responses to the ACS</li>
-<li class="fragment">Social Capital Atlas: Social capital (economic connectedness)</li>
+<li class="fragment"><strong>ACS 2023 and ACS 2024:</strong> immigrant share, employment, income, total population.</li>
+<li class="fragment"><strong>PUMS data:</strong> Micro data; the individual survey responses to the ACS</li>
+<li class="fragment"><strong>Social Capital Atlas:</strong> Social capital (economic connectedness)</li>
 </ul>
+</div><div class="column" style="width:40%;">
+<div class="callout callout-note no-icon callout-titled callout-style-simple">
+<div class="callout-body">
+<div class="callout-title">
+<p><strong>Libraries Used</strong></p>
+</div>
+<div class="callout-content">
+<p>tidyverse, tidycensus, Hmisc, gt</p>
+</div>
+</div>
+</div>
+</div></div>
 </section>
-<section id="immigrant-hubs" class="slide level2">
-<h2>Immigrant “Hubs”</h2>
-
-<img data-src="presentation_files/figure-revealjs/unnamed-chunk-2-1.png" width="960" class="r-stretch"></section>
 <section id="immigrant-share-and-median-wages" class="slide level2">
 <h2>Immigrant Share and Median Wages</h2>
 <div class="columns">
-<div class="column" style="width:60%;">
+<div class="column" style="width:70%;">
 <div class="cell">
 <div class="cell-output-display">
 <div>
 <figure>
-<p><img data-src="presentation_files/figure-revealjs/unnamed-chunk-3-1.png" width="960"></p>
+<p><img data-src="presentation_files/figure-revealjs/unnamed-chunk-2-1.png" style="width:100.0%"></p>
 </figure>
 </div>
 </div>
 </div>
-</div><div class="column" style="width:40%;">
+</div><div class="column" style="width:30%;">
 <ul>
-<li class="fragment">Positive Correlation</li>
-<li class="fragment">Greater Variance</li>
-<li class="fragment">Higher Median Household Income</li>
+<li class="fragment"><p>Positive Correlation</p></li>
+<li class="fragment"><p>Greater Variance</p></li>
+<li class="fragment"><p>Higher Median Household Income</p></li>
 </ul>
 </div></div>
 </section>
 <section id="wage-gaps-visualization" class="slide level2">
 <h2>Wage Gaps Visualization</h2>
 
-<img data-src="presentation_files/figure-revealjs/unnamed-chunk-4-1.png" width="960" class="r-stretch"><p>:: {.notes} We see a persistent wage gap. Even though immigrants work at a higher % in these sectors when compared to native-born workers. ::</p>
+<img data-src="presentation_files/figure-revealjs/unnamed-chunk-3-1.png" width="960" class="r-stretch"><ul>
+<li class="fragment">We see a persistent <strong>wage gap</strong>, even though immigrants work at a higher % in these sectors when compared to native-born workers.</li>
+</ul>
 </section>
 <section id="sector-concentration-foreign-born-vs-native-born" class="slide level2">
 <h2>Sector concentration, foreign-born vs native-born</h2>
-
-<img data-src="presentation_files/figure-revealjs/unnamed-chunk-5-1.png" width="960" class="r-stretch"><ul>
-<li class="fragment">Immigrants fill up labor shortages in the fundamental manual labor jobs that support society</li>
-<li class="fragment">Native-born workers are more concentrated in higher wage, professional industries</li>
-<li class="fragment">Creating balance and fueling the economy of societies by filling in the gaps</li>
+<div class="columns">
+<div class="column" style="width:65%;">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="presentation_files/figure-revealjs/unnamed-chunk-4-1.png" width="960"></p>
+</figure>
+</div>
+</div>
+</div>
+</div><div class="column" style="width:35%;">
+<ul>
+<li class="fragment"><p><strong>Filling the Gap:</strong> Immigrants fill labor shortages in fundamental manual labor jobs.</p></li>
+<li class="fragment"><p><strong>Specialization:</strong> Native-born workers concentrate in higher-wage, professional industries.</p></li>
+<li class="fragment"><p><strong>Balance:</strong> This creates a complementary economy rather than a competitive one.</p></li>
 </ul>
+</div></div>
 </section>
 <section id="economic-connectedness-and-median-household-income" class="slide level2">
 <h2>Economic Connectedness and Median Household Income</h2>
-
-<img data-src="presentation_files/figure-revealjs/unnamed-chunk-6-1.png" width="960" class="r-stretch"><ul>
-<li class="fragment">Higher immigrant share linked to higher household incomes</li>
-<li class="fragment">Foreign-born communities concentrated in high-income but low-connected areas</li>
-<li class="fragment">Social capital does not decline as immigrant share rises</li>
+<div class="columns">
+<div class="column" style="width:65%;">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="presentation_files/figure-revealjs/unnamed-chunk-5-1.png" width="960"></p>
+</figure>
+</div>
+</div>
+</div>
+</div><div class="column" style="width:35%;">
+<ul>
+<li class="fragment"><strong>Higher immigrant share</strong> linked to higher household incomes</li>
+<li class="fragment"><strong>Foreign-born communities</strong> concentrated in high-income but low-connected areas</li>
+<li class="fragment"><strong>Social capital</strong> does not decline as immigrant share rises</li>
 </ul>
+</div></div>
 </section>
 <section id="the-concept-of-complementarity" class="slide level2">
 <h2>The Concept of Complementarity</h2>
+<div class="cell" data-reveal="true" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class=""><p></p>
+<div>
+<pre class="mermaid mermaid-js">flowchart LR
+  A[Immigrants] --&gt;|Fill Foundational Roles| B(Construction / Service)
+  C[Native Born] --&gt;|Specialize| D(Management / Tech)
+  B --&gt; E{Economic Growth}
+  D --&gt; E
+  style A fill:#FF6B6B,stroke:#333,stroke-width:2px,color:black
+  style C fill:#4ECDC4,stroke:#333,stroke-width:2px,color:black
+  style E fill:#ffffff,stroke:#333,stroke-width:4px,color:black
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
 <ul>
 <li class="fragment"><p>Economic Strength</p></li>
 <li class="fragment"><p>Non-competing Skills</p></li>
@@ -449,7 +507,8 @@ Diana Lazaro
 <li class="fragment">Social capital stability</li>
 <li class="fragment">Geographic concentration shows economic opportunity</li>
 </ul>
-</section>
+
+<img data-src="shutterstock_234370600-600x392.jpg" class="r-stretch"></section>
 <section id="future-work" class="slide level2">
 <h2>Future Work</h2>
 <ul>

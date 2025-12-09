@@ -74,7 +74,7 @@
     "href": "presentation.html#data-sources",
     "title": "Immigrant Impact on the US",
     "section": "Data Sources",
-    "text": "Data Sources\n\nACS 2023 and ACS 2024: immigrant share, employment, income, total population.\nPUMS data: Micro data; the individual survey responses to the ACS\nSocial Capital Atlas: Social capital (economic connectedness)"
+    "text": "Data Sources\n\n\n\nACS 2023 and ACS 2024: immigrant share, employment, income, total population.\nPUMS data: Micro data; the individual survey responses to the ACS\nSocial Capital Atlas: Social capital (economic connectedness)\n\n\n\n\n\nLibraries Used\n\n\ntidyverse, tidycensus, Hmisc, gt"
   },
   {
     "objectID": "presentation.html#immigrant-share-and-median-wages",
@@ -88,21 +88,21 @@
     "href": "presentation.html#wage-gaps-visualization",
     "title": "Immigrant Impact on the US",
     "section": "Wage Gaps Visualization",
-    "text": "Wage Gaps Visualization\n\n:: {.notes} We see a persistent wage gap. Even though immigrants work at a higher % in these sectors when compared to native-born workers. ::"
+    "text": "Wage Gaps Visualization\n\n\nWe see a persistent wage gap, even though immigrants work at a higher % in these sectors when compared to native-born workers."
   },
   {
     "objectID": "presentation.html#sector-concentration-foreign-born-vs-native-born",
     "href": "presentation.html#sector-concentration-foreign-born-vs-native-born",
     "title": "Immigrant Impact on the US",
     "section": "Sector concentration, foreign-born vs native-born",
-    "text": "Sector concentration, foreign-born vs native-born\n\n\nImmigrants fill up labor shortages in the fundamental manual labor jobs that support society\nNative-born workers are more concentrated in higher wage, professional industries\nCreating balance and fueling the economy of societies by filling in the gaps"
+    "text": "Sector concentration, foreign-born vs native-born\n\n\n\n\n\n\n\n\n\n\n\n\n\nFilling the Gap: Immigrants fill labor shortages in fundamental manual labor jobs.\nSpecialization: Native-born workers concentrate in higher-wage, professional industries.\nBalance: This creates a complementary economy rather than a competitive one."
   },
   {
     "objectID": "presentation.html#economic-connectedness-and-median-household-income",
     "href": "presentation.html#economic-connectedness-and-median-household-income",
     "title": "Immigrant Impact on the US",
     "section": "Economic Connectedness and Median Household Income",
-    "text": "Economic Connectedness and Median Household Income\n\n\nHigher immigrant share linked to higher household incomes\nForeign-born communities concentrated in high-income but low-connected areas\nSocial capital does not decline as immigrant share rises"
+    "text": "Economic Connectedness and Median Household Income\n\n\n\n\n\n\n\n\n\n\n\n\n\nHigher immigrant share linked to higher household incomes\nForeign-born communities concentrated in high-income but low-connected areas\nSocial capital does not decline as immigrant share rises"
   },
   {
     "objectID": "presentation.html#immigrant-hubs",
@@ -115,8 +115,8 @@
     "objectID": "presentation.html#rq-how-do-u.s.-metropolitan-areas-with-high-immigrant-populations-differ-from-those-with-low-immigrant-populations",
     "href": "presentation.html#rq-how-do-u.s.-metropolitan-areas-with-high-immigrant-populations-differ-from-those-with-low-immigrant-populations",
     "title": "Immigrant Impact on the US",
-    "section": "RQ: How do U.S. Metropolitan areas with high immigrant populations differ from those with low immigrant populations",
-    "text": "RQ: How do U.S. Metropolitan areas with high immigrant populations differ from those with low immigrant populations\nWe Analyzed:\n\nLabor Market Participation\nEconomic Outcomes\nUrban Quality of Life"
+    "section": "RQ: How do U.S. Metropolitan areas with high immigrant populations differ from those with low immigrant populations?",
+    "text": "RQ: How do U.S. Metropolitan areas with high immigrant populations differ from those with low immigrant populations?\nWe Analyzed:\n\nLabor Market Participation\nEconomic Outcomes\nUrban Quality of Life"
   },
   {
     "objectID": "presentation.html#future-work",
@@ -130,6 +130,13 @@
     "href": "presentation.html#the-concept-of-complementarity",
     "title": "Immigrant Impact on the US",
     "section": "The Concept of Complementarity",
-    "text": "The Concept of Complementarity\n\nEconomic Strength\nNon-competing Skills\nDiversified Specializations that complement each other\nSimilar wages at higher education levels"
+    "text": "The Concept of Complementarity\n\n\n\n\n\nflowchart LR\n  A[Immigrants] --&gt;|Fill Foundational Roles| B(Construction / Service)\n  C[Native Born] --&gt;|Specialize| D(Management / Tech)\n  B --&gt; E{Economic Growth}\n  D --&gt; E\n  style A fill:#FF6B6B,stroke:#333,stroke-width:2px,color:black\n  style C fill:#4ECDC4,stroke:#333,stroke-width:2px,color:black\n  style E fill:#ffffff,stroke:#333,stroke-width:4px,color:black\n\n\n\n\n\n\n\nEconomic Strength\nNon-competing Skills\nDiversified Specializations that complement each other\nSimilar wages at higher education levels"
+  },
+  {
+    "objectID": "presentation.html#immigrant-share-and-median-wages-1",
+    "href": "presentation.html#immigrant-share-and-median-wages-1",
+    "title": "Immigrant Impact on the US",
+    "section": "Immigrant Share and Median Wages",
+    "text": "Immigrant Share and Median Wages\n\n\n\n\n\n\n\n\n\n\n\n\n\nPositive Correlation\nGreater Variance\nHigher Median Household Income"
   }
 ]

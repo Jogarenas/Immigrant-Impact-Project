@@ -30,7 +30,7 @@ library(tmap)
 theme_set(theme_minimal())
 ```
 
-## RQ: How do U.S. Metropolitan areas with high immigrant populations differ from those with low immigrant populations
+## RQ: How do U.S. Metropolitan areas with high immigrant populations differ from those with low immigrant populations?
 
 We Analyzed:
 
@@ -40,120 +40,136 @@ We Analyzed:
 
 ## Why Research Immigration Now?
 
-:::: {.columns}
-
+::: columns
 ::: {.column width="60%"}
-* **Primary Driver:** Immigration is the leading factor of U.S. population change.
-* **The Scale:** Foreign-born residents are **1 in 7** people in the U.S.
-* **The Goal:** Move beyond political rhetoric to analyze long-term economic data.
+-   **Primary Driver:** Immigration is the leading factor of U.S.
+    population change.
+-   **The Scale:** Foreign-born residents are **1 in 7** people in the
+    U.S.
+-   **The Goal:** Move beyond political rhetoric to analyze long-term
+    economic data.
 :::
 
 ::: {.column width="40%"}
-:::{.callout-note appearance="minimal"}
+::: {.callout-note appearance="minimal"}
 ## Key Stat
+
 Immigrants make up **14%** of the US population
 :::
 :::
-::::
-
+:::
 
 ## Data Sources
+::: columns
+::: {.column width="60%"}
+-   **ACS 2023 and ACS 2024:** immigrant share, employment, income,
+    total population.
+-   **PUMS data:** Micro data; the individual survey responses to the
+    ACS
+-   **Social Capital Atlas:** Social capital (economic connectedness)
+:::
 
--   ACS 2023 and ACS 2024: immigrant share, employment, income, total population.
-  - PUMS data: Micro data; the individual survey responses to the ACS
--   Social Capital Atlas:  Social capital (economic connectedness)
+::: {.column width="40%"}
+::: {.callout-note appearance="minimal"}
+## Libraries Used
 
-## Immigrant "Hubs"
-
-```{r}
-df_demographics_map <- readRDS("data/df_demographics_map.rds")
-
-tm_shape(df_demographics_map) +
-  tm_polygons(col = "foreign_born_pct",         
-    style = "fixed",                    
-    palette = "viridis",                 
-    border.col = NA,   
-    breaks = c(0, 0.1, 0.2, 0.3, Inf),
-    title = "Foreign Born %",
-    labels = c("<10%", "10% - 20%", "20% - 30%","30%+")
-  ) +
-  tm_layout(
-    main.title = "Immigrant Concentration by County",
-    main.title.position = "center",
-    legend.outside = TRUE,
-    legend.outside.position = c("right", "bottom")
-  )
-```
-
+tidyverse, tidycensus, Hmisc, gt
+:::
+:::
+:::
 ## Immigrant Share and Median Wages
 
-::::{.columns}
-:::{.column width="60%"}
+::: columns
+::: {.column width="70%"}
 ```{r}
+#| fig-width: 11
+#| fig-height: 7
+#| out-width: "100%"
+
 final_census_data <- readRDS("data/final_census_data.rds")
 
-ggplot(data     = final_census_data,
-       aes(x    = immigration_level, 
-           y    = median_income, 
+ggplot(data = final_census_data,
+       aes(x = immigration_level, 
+           y = median_income, 
            fill = immigration_level)) +
-  geom_violin(alpha  = 0.6,
-              trim   = FALSE) +
-  geom_boxplot(width = 0.1,
-               fill  = "white",
-               color = "black") +
+  geom_violin(alpha = 0.6, trim = FALSE) +
+  geom_boxplot(width = 0.1, fill = "white", color = "black") +
   scale_y_continuous(labels = scales::dollar_format()) +
-  scale_fill_manual(values  = c("#FF6B6B", "#4ECDC4")) +
-  theme_minimal() +
+  scale_fill_manual(values = c("#FF6B6B", "#4ECDC4")) +
+  
+  theme_minimal(base_size = 20) + 
+  
   labs(
-    title    = "Income Distribution by Immigration Density",
-    subtitle = "High-immigrant metros tend to have higher median incomes\nbut greater variance",
-    y        = "Median Household Income",
-    x        = ""
+    title = "Income Distribution by Immigration Density",
+    subtitle = "High-immigrant metros have higher incomes & variance",
+    y = "Median Household Income",
+    x = ""
   ) +
   theme(legend.position = "none")
-
 ```
 :::
-:::{.column width="40%"}
 
-- Positive Correlation 
-- Greater Variance
-- Higher Median Household Income 
+::: {.column width="30%"}
+-   Positive Correlation
+
+-   Greater Variance
+
+-   Higher Median Household Income
+:::
 :::
 
-::::
 ## Wage Gaps Visualization
 
 ```{r}
 wage_summary <- readRDS("data/wage_summary.rds")
 
 ggplot(data = wage_summary) +
-  geom_segment(aes(x         = `Foreign Born`, 
-                   xend      = `Native Born`, 
-                   y         = is_foundational, 
-                   yend      = is_foundational), 
-                   color     = "grey", 
-                   linewidth = 1.5) + 
+  geom_segment(aes(x = `Foreign Born`, 
+                   xend = `Native Born`, 
+                   y = is_foundational, 
+                   yend = is_foundational), 
+               color = "grey", 
+               linewidth = 1.5) + 
+  
+
   geom_point(aes(x = `Foreign Born`, 
-                 y = is_foundational), 
-             color = "#FF6B6B", 
-              size = 6) +
+                 y = is_foundational,
+                 color = "Foreign Born"), 
+             size = 6) +
+  
+ 
   geom_point(aes(x = `Native Born`, 
-                 y = is_foundational), 
-             color = "#4ECDC4", 
-              size = 4) +
-  theme_minimal() +
+                 y = is_foundational,
+                 color = "Native Born"),  
+             size = 4) +
+  
+ 
+  scale_color_manual(
+    name = "", 
+    values = c("Foreign Born" = "#FF6B6B", 
+               "Native Born" = "#4ECDC4")
+  ) +
+  
+  scale_x_continuous(labels = scales::dollar_format()) + 
+  
+  theme_minimal(base_size = 16) + 
+  
   labs(
-    title    = "Wage Gaps in Essential Sectors",
-    subtitle = "Red = Foreign Born | Teal = Native Born (Full-Time Workers Only)",
-    x        = "Median Annual Wage",
-    y        = ""
-  )
+    title = "Wage Gaps in Essential Sectors",
+    subtitle = "Immigrants earn significantly less in the same industries",
+    x = "Median Annual Wage",
+    y = ""
+  ) +
+  theme(legend.position = "top")
 ```
-:: {.notes} We see a persistent wage gap. Even though immigrants work at a higher % in these sectors when compared to native-born workers. ::
+
+-   We see a persistent **wage gap**, even though immigrants work at a
+    higher % in these sectors when compared to native-born workers.
 
 ## Sector concentration, foreign-born vs native-born
 
+::: columns
+::: {.column width="65%"}
 ```{r}
 sector_concentration  <- readRDS("data/sector_concentration.rds")
 
@@ -179,15 +195,24 @@ ggplot(sector_concentration, aes(x    = participation_rate,
   )
 
 ```
+:::
 
--   Immigrants fill up labor shortages in the fundamental manual labor
-    jobs that support society
--   Native-born workers are more concentrated in higher wage,
-    professional industries
--   Creating balance and fueling the economy of societies by filling in
-    the gaps
+::: {.column width="35%"}
+-   **Filling the Gap:** Immigrants fill labor shortages in fundamental
+    manual labor jobs.
+
+-   **Specialization:** Native-born workers concentrate in higher-wage,
+    professional industries.
+
+-   **Balance:** This creates a complementary economy rather than a
+    competitive one.
+:::
+:::
 
 ## Economic Connectedness and Median Household Income
+
+::: columns
+::: {.column width="65%"}
 ```{r}
 final_social <- readRDS("data/final_social.rds")
 ggplot(final_social, aes(x = ec_county,
@@ -213,36 +238,53 @@ ggplot(final_social, aes(x = ec_county,
     y = "Median Household Income"
   )
 ```
+:::
 
-- Higher immigrant share linked to higher household incomes
-- Foreign-born communities concentrated in high-income but low-connected areas
-- Social capital does not decline as immigrant share rises
-
+::: {.column width="35%"}
+-   **Higher immigrant share** linked to higher household incomes
+-   **Foreign-born communities** concentrated in high-income but
+    low-connected areas
+-   **Social capital** does not decline as immigrant share rises
+:::
+:::
 
 ## The Concept of Complementarity
 
-- Economic Strength
+```{mermaid}
+flowchart LR
+  A[Immigrants] -->|Fill Foundational Roles| B(Construction / Service)
+  C[Native Born] -->|Specialize| D(Management / Tech)
+  B --> E{Economic Growth}
+  D --> E
+  style A fill:#FF6B6B,stroke:#333,stroke-width:2px,color:black
+  style C fill:#4ECDC4,stroke:#333,stroke-width:2px,color:black
+  style E fill:#ffffff,stroke:#333,stroke-width:4px,color:black
+```
 
-- Non-competing Skills
+-   Economic Strength
 
-- Diversified Specializations that complement each other
+-   Non-competing Skills
 
-- Similar wages at higher education levels
+-   Diversified Specializations that complement each other
+
+-   Similar wages at higher education levels
 
 ## Conclusion
 
-- High-immigrant metropolitan areas lead to higher median incomes and a strong labor market 
-- Social capital stability
-- Geographic concentration shows economic opportunity
+-   High-immigrant metropolitan areas lead to higher median incomes and
+    a strong labor market
+-   Social capital stability
+-   Geographic concentration shows economic opportunity
 
+![](shutterstock_234370600-600x392.jpg)
 
 ## Future Work
 
-- Examine full ACS 2024–2025 when released
-- Explore how immigration may affect educational systems
-- Analyze long-term effects of Trump-era policy changes
+-   Examine full ACS 2024–2025 when released
+-   Explore how immigration may affect educational systems
+-   Analyze long-term effects of Trump-era policy changes
 
-
+```{=html}
 <style>
 
 .reveal {
@@ -254,3 +296,4 @@ ggplot(final_social, aes(x = ec_county,
   text-transform: none !important; /* Removes the "ALL CAPS" default of the Moon theme */
 }
 </style>
+```
