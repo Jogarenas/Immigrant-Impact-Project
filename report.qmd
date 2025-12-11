@@ -7,10 +7,15 @@ format: html
 # Introduction
 
 ## Setup
+
 ```{r}
 library(tidyverse)
 library(Hmisc)
 library(labelled)
+library(tidycensus)
+library(tmap)
+
+pums_data <- readRDS("data/pums_data.rds")
 ```
 
 ## Research Question
@@ -46,6 +51,7 @@ So now that I have written down a lot more ideas have come to my head, we should
 All this goes to show that immigrant populations are essential to the economic well-being of a community, and that even though they take some of the most unecessary and least-seeked jobs, they are still paid much less and are currently experiencing a terrible time.
 
 ```{r}
+#| echo: false
 vars2024 <- load_variables(
   year    = 2024,
   dataset = "acs1"
@@ -116,6 +122,8 @@ acs_data_final <- acs_data_final |>
   filter(for_bornLFP > 45) |>
   rename("Foreign Born LFP" = for_bornLFP,
          "Native Born LFP"  = nat_bornLFP)
+
+saveRDS(acs_data_final, "data/acs_data_final.rds")
 
 acs_final <- acs_data_final |>
   left_join(extra_data, by = "GEOID")
@@ -209,15 +217,6 @@ birthplace_fract <- birthplace_fract %>%
   )
 ```
 
-```{r}
-ggplot(data = birthplace_fract,
-       aes(x = frac_index, y = median_income)) +
-  geom_point() +
-  labs(
-    title = "Relationship Between Birthplace Fractionalization and Median Income"
-  )
-
-```
 
 ```{r}
 
@@ -267,6 +266,75 @@ final_census_data <- left_join(df_demographics,
 ```
 
 ```{r}
+income_gap_data <- pums_data |>
+  filter(
+    WAGP > 0,
+    WKHP >= 35
+  ) |>
+  mutate(
+    status = if_else(NATIVITY == 1, "Native Born", "Foreign Born"),
+    education_level = case_when(
+      SCHL <= 15 ~ "Less than High School",
+      SCHL %in% 16:20 ~ "High School / GED",
+      SCHL %in% 21:22 ~ "Some College / Assoc.",
+      SCHL == 21 ~ "Bachelor's Degree", # Note: Check specific SCHL codes for your year
+      SCHL >= 22 ~ "Bachelor's or Higher", # Simplified for this example
+      TRUE ~ "Other"
+    )
+    ) |>
+  group_by(education_level, status) |>
+  dplyr::summarize(
+    median_wage = median(WAGP, na.rm = TRUE), .groups = "drop"
+  ) |>
+  pivot_wider(
+    names_from  = status,
+    values_from = median_wage
+  ) |>
+  drop_na(`Native Born`, `Foreign Born`)
+  
+```
+
+```{r}
+ggplot(income_gap_data) +
+  geom_segment(aes(
+    y = reorder(education_level, `Native Born`), # Order by wage
+    yend = education_level,
+    x = `Foreign Born`,
+    xend = `Native Born`
+  ), color = "grey", linewidth = 1.5) +
+  
+  # 2. The Foreign Born Dot
+  geom_point(aes(
+    x = `Foreign Born`, 
+    y = education_level,
+    color = "Foreign Born" # Map to string for Legend
+  ), size = 5) +
+  
+  # 3. The Native Born Dot
+  geom_point(aes(
+    x = `Native Born`, 
+    y = education_level,
+    color = "Native Born"
+  ), size = 5) +
+  
+  # 4. Scales and Formatting
+  scale_x_continuous(labels = scales::dollar_format()) +
+  scale_color_manual(
+    name = "Status",
+    values = c("Native Born" = "#4ECDC4", "Foreign Born" = "#FF6B6B")
+  ) +
+  labs(
+    title = "The Education Wage Gap",
+    subtitle = "Comparing Median Annual Wages by Education Level",
+    x = "Median Annual Wage",
+    y = ""
+  ) +
+  theme_minimal() +
+  theme(legend.position = "top")
+
+```
+
+```{r}
 saveRDS(final_census_data, "data/final_census_data.rds")
 
 ggplot(data     = final_census_data,
@@ -291,14 +359,6 @@ ggplot(data     = final_census_data,
 
 ```
 
-```{r}
-pums_data <- get_pums(
-  variables = c("OCCP", "NATIVITY", "WAGP", "WKHP"),
-  state     = "all", 
-  year      = 2022,
-  survey    = "acs1",
-  recode    = TRUE)
-```
 
 ```{r}
 cleaned_df <- pums_data %>%
@@ -454,6 +514,9 @@ df_social <- read_csv("social_capital_county.csv") |>
            sep = ", ") 
 
 ```
+
+
+
 ```{r}
 final_social <- left_join(
   county_census_data,
@@ -503,15 +566,15 @@ ggplot(final_social, aes(x = ec_county,
     title = "Correlation Between Economic Connectedness and Median\nHousehold Income",
     subtitle = "Immigrants (Dark Purple/Black) cluster in High-Income but Low-Connection areas",
     x = "Social Capital (Economic Connectedness)",
-    y = "Median Household Income"
+    y = "Median Household Income",
   )
 ```
 Map Visualization showing that Immigrants tend to revolve around "hubs" instead of 
 ```{r}
 df_demographics_map <- get_acs(
-  geography      = "county",
+  geography       = "county",
   variables = c(
-    total_pop     = "B05012_001", 
+    total_pop     = "B05002_001", 
     foreign_pop   = "B05012_003",
     median_income = "B19013_001"
   ),
@@ -519,25 +582,35 @@ df_demographics_map <- get_acs(
   year = 2023,
   survey = "acs5",
   cache = TRUE,
-  output = "wide"
+  output = "wide",
+  shift_geo = TRUE
 ) %>%
   mutate(
     foreign_born_pct  = foreign_popE / total_popE,
     immigration_level = ifelse(foreign_born_pct > 0.15, "High Immigrant Pop", "Low Immigrant Pop")
   )  
 
-ggplot(data = df_demographics_map) +
-  geom_sf(aes(fill = foreign_born_pct, color = foreign_born_pct)) +
-  scale_fill_viridis_c(option = "magma", labels = scales::percent, name = "Foreign Born %") +
-  scale_color_viridis_c(option = "magma", guide = "none") +
-  
-  labs(
-    title = "Immigrant Concentration in US Metro Areas",
-    subtitle = "2023 ACS 5-Year Estimates"
+saveRDS(df_demographics_map, "data/df_demographics_map.rds")
+
+tm_shape(df_demographics_map) +
+  tm_polygons(col = "foreign_born_pct",         
+    style = "fixed",                    
+    palette = "viridis",                 
+    border.col = NA,   
+    breaks = c(0, 0.1, 0.2, 0.3, Inf),
+    title = "Foreign Born %",
+    labels = c("<10%", "10% - 20%", "20% - 30%","30%+")
   ) +
-  theme_void() +
-  theme(legend.position = "right")
+  tm_layout(
+    main.title = "Immigrant Concentration by County",
+    main.title.position = "center",
+    legend.title.fontfamily = "timesnewroman",
+    legend.outside = TRUE,
+    legend.outside.position = c("right", "bottom"),
+    main.title.fontfamily = ("timesnewroman")
+  )
 ```
+
 Talk about ethnic neighbourhood concentration and why this correlation could be occurring, why places with higher immigrant populations are more segregated than those who are not 
 # Interpretation and Conclusions - JA
 

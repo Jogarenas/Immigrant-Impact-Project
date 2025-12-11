@@ -90,6 +90,7 @@ acs_final <- acs_data_final |>
 ```{r}
 social_capital_join <- social_capital |>
 left_join(county_benchmarks, by = "FIPS Code") |>
+  
 rename_with(~ gsub("\\.y$", "", .), ends_with(c(".x",".y")))
 ```
 
@@ -105,7 +106,7 @@ ggplot(data  = acs_final,
 
 
 ```{r}
-ggplot(data  = acs_fina,
+ggplot(data  = acs_final,
        aes(x = immigrant_share)) +
        geom_histogram(bins = 25, ifll = "skyblue", color = "white") 
 
@@ -149,26 +150,19 @@ ggplot(data = social_capital_join,
   geom_point(color = "dodgerblue") 
 ```
 top 10 MAs with highest foreign born populations
-```{r}
-top10 <- acs_final |>
-  arrange(desc(foreign_born)) |>
-  slice(1:10)
-```
 
 ```{r}
-<<<<<<< HEAD
 top10 <- social_capital_join |>
   arrange(desc(`% foreign born`)) |>
-<<<<<<< HEAD
   slice(1:10)
 
 ggplot(top10,
- aes(x = reorder(NAME, `% foreign born`),
+ aes(x = reorder(`County, State.x`, `% foreign born`),
   y = `% foreign born`)) +
   geom_segment(aes(
-    xend = NAME,
+    xend = `County, State.x`,
     y = 0,
-    yend = immigrant_share),
+    yend = `% foreign born`),
     color = "gray") +
   geom_point(size = 4, color = "dodgerblue") +
   coord_flip() +
@@ -178,16 +172,14 @@ ggplot(top10,
 
 ## Covariation between net migration and % foreign born employement rate.  to show the rate migrants are reproducing at?
 ```{r}
-ggplot(data = county_benchmarks, aes(x = net_migration, y = %_foreign_born)) +
+ggplot(data = county_benchmarks, aes(x = `Net migration`, y = `% foreign born`)) +
   geom_point(alpha = 0.7) +
   geom_smooth(method = "lm", se = FALSE, color = "purple") +
   labs(title = "Relationship Between Net Migration and % Foreign Born",
     x = "Net Migration", y = "% Foreign Born")
+
 ```
-=======
-  slice(1:10)
->>>>>>> 80f0dc617eff63fac6b2a389116565c9a00e597e
-=======
+```{r}
 top10 <- acs_final %>%
   mutate(immigrant_share = (foreign_born / total_pop) * 100) %>%
   arrange(desc(immigrant_share)) %>%
@@ -195,7 +187,6 @@ top10 <- acs_final %>%
 ```
 
 ```{r}
-
 ggplot(top10, aes
        (x = reorder(substr(NAME.x,1,10), foreign_born),
         y = foreign_born)) +
@@ -271,5 +262,4 @@ ggplot(heat_data,
 
 ```
 
-]
->>>>>>> 9b9d6c2a4fd9aaf9ef22b60c2ea709911e50bc03
+
