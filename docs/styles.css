@@ -1,0 +1,31 @@
+.hero {
+  background: linear-gradient(135deg, #d42121, #8b0000);
+  color: white;
+  padding: 4rem 2rem;
+  text-align: center;
+  border-radius: 14px;
+  margin-bottom: 3rem;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  font-weight: 700;
+}
+
+.hero h3 {
+  font-weight: 300;
+  margin-top: 1rem;
+}
+
+.card {
+  padding: 1.75rem;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.12);
+}

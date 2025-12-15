@@ -1,20 +1,16 @@
-labs(title = "Socioeconomic Characteristics (Top 10 Immigrant Counties)",
-scale_fill_gradient(low = "white", high = "darkblue") +
 ---
 title: Final Project EDA
 subtitle: CSC 110 - Data Science & Society
 author: Jonathan Arenas, Diana Lazaro
-format:
-    pdf:
-        fig-width: 8
-        fig-height: 5
-        geometry:
-            - top=20mm
-            - left=20mm
-            - right=20mm
-            - heightrounded
+execute:
+  warning: false
+  error: false
+  message: false
+format: 
+  html:
+    code-fold: true
+    code-summary: "Show Code"
 ---
-
 
 # Setup
 

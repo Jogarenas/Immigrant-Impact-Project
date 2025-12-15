@@ -6,29 +6,38 @@ project:
 
 website:
   title: "CSC-110 Final Project"
-navbar:
-  title: My Website
-  logo: /images/logo.png
-  left:
-    - text: "Home"
-      href: /
-    - text: "About"
-      href: /
-    - text: "Research Question"
-      href: /
-    - text: EDA
-      href: /
-    - text: "Presentation"
-      href: /
-    - text: "Report"
-      href: /
-  right: 
-    - text: "Contact Us"
-      href: /contact/
-
+  page-footer: 
+    background: "#333"
+    left: "© 2025 Jonathan Arenas & Diana Lazaro"
+    center: "CSC-110 Final Project"
+    right: "Built with [Quarto](https://quarto.org/)"
+    
+  navbar:
+    logo: images/davidson-wordmark-horizontal-lockup-black.png
+    left:
+      - text: "Research Question"
+        icon: question-circle
+        href: rq.qmd
+      - text: "Report"
+        icon: file-text
+        href: report.qmd
+      - text: "Presentation"
+        icon: projector
+        href: presentation.qmd
+      - text: "EDA"
+        icon: bar-chart
+        href: Final_Project_Eda.qmd
+      - text: "About"
+        icon: info-circle
+        href: about.qmd
+    right: 
+      - text: "Contact Us"
+        href: contact.qmd
+    tools:
 format:
   html:
-    theme: materia
+    css: styles.css
+    theme: darkly
     linkcolor: "#d42121"
     fig-width: 8
     fig-height: 5
@@ -37,17 +46,18 @@ format:
     page-layout: full
     lightbox: true
     toc: true
+    toc-float: true
     toc-depth: 3
     code-link: true
     code-copy: true
     code-overflow: wrap
-    code-block-bg: true
-    code-block-border-left: "#3da3f5"
+    code-block-bg: "#f8f8f8"
+    code-block-border-left: "#2ecc71"
   revealjs:
     callout-appearance: simple
     html-table-processing: none
     code-block-bg: true
-    code-block-border-left: "#3da3f5"
+    code-block-border-left: "#2ecc71"
 
 execute:
   freeze: auto

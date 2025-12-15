@@ -1,7 +1,10 @@
 ---
 title: "The Immigrant Impact"
 description: "By: Jonathan Arenas and Diana Lazaro"
-format: html
+format:
+  html:
+    code-fold: true
+    code-summary: "Show Code"
 ---
 
 # Introduction
@@ -19,34 +22,33 @@ pums_data <- readRDS("data/pums_data.rds")
 ```
 
 ## Research Question
-- How do U.S. metropolitan areas with high immigrant populations differ from those with low immigrant populations in terms of labor-market participation, economic outcomes, and urban quality-of-life.
+
+-   How do U.S. metropolitan areas with high immigrant populations differ from those with low immigrant populations in terms of labor-market participation, economic outcomes, and urban quality-of-life.
 
 ### CONTEXT
-- Immigration has become one of the defining demographic forces shaping the social and economic landscape of the United States. Over the past several decades, many major metropolitan areas have recieveed the vast majority of new immigrant arrivals, leading to a significant change in the composition of the local community. Nowadays, foreign-born residents account for nearly one in seven people in the United States, and in certain metro areas, they make up more than a third of the total population. These shifts in demographics have raised questions on the effects that high immigrantion levels may have in these areas, affecting factors such as local labor markets, neighborhood characteristics, and other measures of urban well-being
-### WHY?
-- Labor-force participation is one of the most important indicators of a region's economic well-being, specially when it comes to jobs that support the foundations of society. Immigrants often settle in large metropolitan areas, yet these are the same areas that face challenges such as labor shortages, uneven wage growth, and demografic aging. Understanding whether areas with high immigrant populations differ in labor-market outcomes can help policymakers determine wheter immigration contributes to economic growth, or if the differences are instead driven by factors completely unassociated to immigration.
-### CONTEXT?
+
+-   Immigration has become one of the defining demographic forces shaping the social and economic landscape of the United States. Over the past several decades, many major metropolitan areas have recieveed the vast majority of new immigrant arrivals, leading to a significant change in the composition of the local community. Nowadays, foreign-born residents account for nearly one in seven people in the United States, and in certain metro areas, they make up more than a third of the total population. These shifts in demographics have raised questions on the effects that high immigrantion levels may have in these areas, affecting factors such as local labor markets, neighborhood characteristics, and other measures of urban well-being 
+## WHY?
+
+-   Labor-force participation is one of the most important indicators of a region's economic well-being, specially when it comes to jobs that support the foundations of society. Immigrants often settle in large metropolitan areas, yet these are the same areas that face challenges such as labor shortages, uneven wage growth, and demografic aging. Understanding whether areas with high immigrant populations differ in labor-market outcomes can help policymakers determine whether immigration contributes to economic growth, or if the differences are instead driven by factors completely unassociated to immigration. \### CONTEXT?
 
 ### SUMMARY OF RESULTS:
 
-# Data Description - JA
-- We utilized Census data for most of our research, as it has extensive information on wages, labor-force participation, birth place, profession, job sectors, and etc. Some of our research used social capital atlas to analyze whether high immigrant populations also had an effect on a city's quality of life.
+# Data Description
+
+-   We utilized Census data for most of our research, as it has extensive information on wages, labor-force participation, birth place, profession, job sectors, and etc. Some of our research used social capital atlas to analyze whether high immigrant populations also had an effect on a city's quality of life.
+
 ### DATA SOURCES
-- Census Data
-- Soial Capital Index
+
+-   Census Data
+-   Pums Data
+-   Social Capital Index
+
 ### PROCESSING OF DATA
-- The process of understanding and finding the correct data for our research was most definitely the hardest part about the project, as information on immigrants is not as readily available as we had hoped, and the only reliable data source that we could find was census data, which we found somewhat confusing and hard to work with.
 
-# Analysis - JA
+-   The process of understanding and finding the correct data for our research was most definitely the hardest part about the project, as information on immigrants is not as readily available as we had hoped, and the only reliable data source that we could find was census data, which we found somewhat confusing and hard to work with.
 
-### VISUALIZATIONS AND TABLES, AND WRITTEN ANALYSIS (4-7 Table or Visualizations MAX) (HIDE CODE BUT INCLUDE IT)
-
-- High immigrant-share metro areas
-
-CREATE A VISUALIZATION THAT SHOWS WHAT SECTORS OF THE WORKFORCE IMMIGRANTS WORK IN WHEN COMPARED TO NATIVE BORN CITIZENS, THIS IS TO SHOW THAT IMMIGRANTS MAKE UP MOST OF THE POPULATION THAT WORKS ON BLUE COLLAR JOBS AND THAT WITHOUT THEM, SOCIETY IS LACKING A HUGE PART OF THE LABOR FORCE
-
-
-So now that I have written down a lot more ideas have come to my head, we should show how immigrants have a significantly higher lfp than native born citizens, and that most of the jobs they work are those essential, low-wage jobs that nobody else wants to do, and lastly I would also like to show the income desparity between immigrants and native-born citizens. 
+# Analysis
 
 All this goes to show that immigrant populations are essential to the economic well-being of a community, and that even though they take some of the most unecessary and least-seeked jobs, they are still paid much less and are currently experiencing a terrible time.
 
@@ -140,6 +142,7 @@ bottom10 <- acs_final |>
 (top_and_bottom10 <- bind_rows(top10, bottom10))
 
 ```
+
 ```{r}
 top10_long <- top10  |>
   pivot_longer(cols      = c(`Native Born LFP`, `Foreign Born LFP`),
@@ -164,59 +167,8 @@ ggplot(data = top10_long,
        fill  = "Variables")
          
 ```
-FIRST TABLE HAS A LOT OF INFORMATION, MOST IMPORTANT BEING THE FACT THAT IMMIGRANTS HAVE A MUCH HIGHER LFP RATE THAN NATIVE BORN CITIZENS
 
-
-NEXT TABLE AND VISUALIZATION SHOULD FOCUS ON AVERAGE INCOME/WAGES IN RELATION TO THE BIRTHPLACE FRACTIONALIZATION OF A CITY.
-
-```{r}
-
-birthplace_fract <- get_acs(
-  geography = "metropolitan statistical area/micropolitan statistical area",
-  variables = c(
-    total           = "B05002_001",  # Total Population
-    median_income   = "B19013_001", 
-    native          = "DP02_0087E",  # Native Born (Verify code)
-    foreign         = "DP02_0092E",  # Foreign Born (Verify code)
-    
-  
-    europe          = "DP02_0093E",
-    asia            = "DP02_0094E",
-    africa          = "DP02_0095E",
-    oceania         = "DP02_0096E",
-    latam           = "DP02_0097E",
-    northern_amer   = "DP02_0098E"   
-  ), 
-  year      = 2023, 
-  survey    = "acs1",
-  output    = "wide"
-) %>%
-  filter(!str_detect(NAME, "PR")) |>
-  filter(str_detect(NAME, "Metro")) 
-
-birthplace_fract <- birthplace_fract %>%
-  mutate(
-
-    s_native    = native / totalE,
-    s_europe    = europe / totalE,
-    s_asia      = asia / totalE,
-    s_africa    = africa / totalE,
-    s_oceania   = oceania / totalE,
-    s_latam     = latam / totalE,
-    s_northamer = northern_amer / totalE,
-    
-    frac_index = 1 - (
-      s_native^2 + 
-      s_europe^2 + 
-      s_asia^2 + 
-      s_africa^2 + 
-      s_oceania^2 + 
-      s_latam^2 + 
-      s_northamer^2
-    )
-  )
-```
-
+In high immigrant concentrated areas, they are more likely to be in the labor force than the native born population
 
 ```{r}
 
@@ -229,10 +181,10 @@ df_demographics <- get_acs(
   ),
   year = 2023,
   survey = "acs5"
-) %>%
-  select(GEOID, NAME, variable, estimate) %>%
+) |>
+  select(GEOID, NAME, variable, estimate) |>
   pivot_wider(names_from  = variable,
-              values_from = estimate) %>%
+              values_from = estimate) |>
   mutate(
     foreign_born_pct  = foreign_pop / total_pop,
     immigration_level = ifelse(foreign_born_pct > 0.15, "High Immigrant Pop", "Low Immigrant Pop")
@@ -249,17 +201,17 @@ df_labor <- get_acs(
   ),
   year = 2023,
   survey = "acs5"
-) %>%
-  select(GEOID, variable, estimate) %>%
+) |>
+  select(GEOID, variable, estimate) |>
   pivot_wider(names_from = variable, values_from = estimate)
 
 final_census_data <- left_join(df_demographics,
                                df_labor,
-                               by = "GEOID") %>%
-  filter(!is.na(median_income)) %>%
+                               by = "GEOID") |>
+  filter(!is.na(median_income)) |>
   separate(col = NAME,
            into = c("metro_area", "state"),
-           sep = ", ") %>%
+           sep = ", ") |>
   mutate(state = str_remove(state, " Metro Area$"))
 
 
@@ -277,8 +229,8 @@ income_gap_data <- pums_data |>
       SCHL <= 15 ~ "Less than High School",
       SCHL %in% 16:20 ~ "High School / GED",
       SCHL %in% 21:22 ~ "Some College / Assoc.",
-      SCHL == 21 ~ "Bachelor's Degree", # Note: Check specific SCHL codes for your year
-      SCHL >= 22 ~ "Bachelor's or Higher", # Simplified for this example
+      SCHL == 21 ~ "Bachelor's Degree",
+      SCHL >= 22 ~ "Bachelor's or Higher",
       TRUE ~ "Other"
     )
     ) |>
@@ -297,27 +249,24 @@ income_gap_data <- pums_data |>
 ```{r}
 ggplot(income_gap_data) +
   geom_segment(aes(
-    y = reorder(education_level, `Native Born`), # Order by wage
+    y = reorder(education_level, `Native Born`), 
     yend = education_level,
     x = `Foreign Born`,
     xend = `Native Born`
   ), color = "grey", linewidth = 1.5) +
   
-  # 2. The Foreign Born Dot
   geom_point(aes(
     x = `Foreign Born`, 
     y = education_level,
-    color = "Foreign Born" # Map to string for Legend
+    color = "Foreign Born" 
   ), size = 5) +
   
-  # 3. The Native Born Dot
   geom_point(aes(
     x = `Native Born`, 
     y = education_level,
     color = "Native Born"
   ), size = 5) +
   
-  # 4. Scales and Formatting
   scale_x_continuous(labels = scales::dollar_format()) +
   scale_color_manual(
     name = "Status",
@@ -359,9 +308,10 @@ ggplot(data     = final_census_data,
 
 ```
 
+The high immigrant group tends to have higher median income values and wider ranges. This suggests that immigrant-heavy metros are often economic hubs that include some of the richest metropolitan areas in the country.
 
 ```{r}
-cleaned_df <- pums_data %>%
+cleaned_df <- pums_data |>
   filter(
     WAGP > 0,              
     WKHP >= 35,            
@@ -381,17 +331,17 @@ cleaned_df <- pums_data %>%
       str_detect(OCCP_label, "Agricultural|Farm") ~ "Agriculture",
       TRUE ~ "Other"
     )
-  ) %>%
+  ) |>
   filter(is_foundational != "Other")
 
 
-wage_summary <- cleaned_df %>%
-  group_by(is_foundational, status) %>%
+wage_summary <- cleaned_df |>
+  group_by(is_foundational, status) |>
   dplyr::summarize(
     median_wage   = Hmisc::wtd.quantile(WAGP, weights = PWGTP, probs = 0.5), 
     total_workers = sum(PWGTP),
     .groups       = "drop"
-  ) %>%
+  ) |>
   pivot_wider(id_cols = is_foundational,
               names_from = status,
               values_from = median_wage)
@@ -424,8 +374,10 @@ ggplot(data = wage_summary) +
   ) 
 ```
 
+This graph shows that immigrants earn lower median wages than native born workers in the same broad sector, even when both groups are working full time. 
+
 ```{r}
-full_pums <- pums_data %>%
+full_pums <- pums_data |>
   filter(
     WAGP > 0,              
     WKHP >= 35,            
@@ -485,7 +437,8 @@ ggplot(sector_concentration, aes(x    = participation_rate,
     fill = "Status"
   )
 ```
-Social Capital Visualizations
+
+Foreign-born workers consistently have higher participation rates in essential sectors of society than native workers
 
 ```{r}
 county_census_data <- get_acs(
@@ -515,8 +468,6 @@ df_social <- read_csv("social_capital_county.csv") |>
 
 ```
 
-
-
 ```{r}
 final_social <- left_join(
   county_census_data,
@@ -544,7 +495,7 @@ ggplot(data = final_social,
   )
 
 ```
-
+There's a weak relationship between immigrant share and this measure of social capital at the county level, meaning immigration does not affect economic connectedness
 ```{r}
 ggplot(final_social, aes(x = ec_county,
                          y = median_incomeE)) +
@@ -569,7 +520,11 @@ ggplot(final_social, aes(x = ec_county,
     y = "Median Household Income",
   )
 ```
-Map Visualization showing that Immigrants tend to revolve around "hubs" instead of 
+
+Immigrants often are part of higher income counties even when they have lower levels of economic connectedness, meaning they live in zones economically successful but not socially integrated due to possibly being segregated areas.
+
+Map Visualization showing that Immigrants tend to revolve around "hubs" instead of
+
 ```{r}
 df_demographics_map <- get_acs(
   geography       = "county",
@@ -611,8 +566,9 @@ tm_shape(df_demographics_map) +
   )
 ```
 
-Talk about ethnic neighbourhood concentration and why this correlation could be occurring, why places with higher immigrant populations are more segregated than those who are not 
-# Interpretation and Conclusions - JA
+This map shows that immigrant populations are not evenly distribute due to ethnic neighborhood concentration due to higher job opportunities.
+
+# Interpretation and Conclusions
 
 ### WHAT DID WE FIND
 
@@ -624,7 +580,20 @@ Talk about ethnic neighbourhood concentration and why this correlation could be 
 
 ### LIMITATIONS TO OUR RESEARCH
 
+- We observe correlations from the ACS and social capital measures, but cannot prove that immigrant presence causes particular economic outcomes.
+- Working at the metropolitan level can hide inequalities between neighborhoods, documented and undocumented immigrants.
+- Social capital and economic connectedness are complex concepts summarized by a single index, not being able to capture all aspects of integration like language access or local institution data.
+- There is not a complete use of all data, as some immigrant groups may be undercounted due to fear or exposure or language barriers, so some contributions may be underestimated
+
+
 ### BIAS
 
+- We observed metropolitan areas, which are cities that have higher opportunities in employement, different industries, housing markets, and local policies than other areas of the U.S. 
+
 # Acknowledgements
+
 ### RECOGNITIONS OF PEOPLE AND SOURCES, QUOTING
+
+-   Professor Benbow for guiding us on in our final project by teaching us how to code, being such an understanding teacher and always willing to help!
+-   Thank you to The Social Capital Project, and U.S Census Bureau of Labor Statistics for providing our data and information.
+-   Data Cats students for helping us throughout the process.

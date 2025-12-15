@@ -55,6 +55,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </style>
 
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
 <script src="site_libs/clipboard/clipboard.min.js"></script>
 <script src="site_libs/quarto-search/autocomplete.umd.js"></script>
 <script src="site_libs/quarto-search/fuse.min.js"></script>
@@ -65,18 +66,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="dark">
 <script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet"><script id="quarto-search-options" type="application/json">{
-  "location": "sidebar",
+  "location": "navbar",
   "copy-button": false,
   "collapse-after": 3,
-  "panel-placement": "start",
-  "type": "textbox",
+  "panel-placement": "end",
+  "type": "overlay",
   "limit": 50,
   "keyboard-shortcut": [
     "f",
@@ -97,13 +98,62 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     "search-submit-button-title": "Submit",
     "search-label": "Search"
   }
-}</script>
+}</script><link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="nav-fixed">
 
 <div id="quarto-search-results"></div>
-<!-- content -->
-<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full">
+  <header id="quarto-header" class="headroom fixed-top"><nav class="navbar navbar-expand-lg " data-bs-theme="dark"><div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="./index.html" class="navbar-brand navbar-brand-logo">
+    <img src="./images/davidson-wordmark-horizontal-lockup-black.png" alt="" class="navbar-logo"></a>
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">CSC-110 Final Project</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+<li class="nav-item">
+    <a class="nav-link" href="./rq.html"> <i class="bi bi-question-circle" role="img">
+</i> 
+<span class="menu-text">Research Question</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./Final_Project_Eda.html"> <i class="bi bi-bar-chart" role="img">
+</i> 
+<span class="menu-text">EDA</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="./report.html" aria-current="page"> <i class="bi bi-file-text" role="img">
+</i> 
+<span class="menu-text">Report</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./presentation.html"> <i class="bi bi-projector" role="img">
+</i> 
+<span class="menu-text">Presentation</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./about.html"> <i class="bi bi-info-circle" role="img">
+</i> 
+<span class="menu-text">About</span></a>
+  </li>  
+</ul>
+<ul class="navbar-nav navbar-nav-scroll ms-auto">
+<li class="nav-item">
+    <a class="nav-link" href="./contact.html"> 
+<span class="menu-text">Contact Us</span></a>
+  </li>  
+</ul>
+</div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav></header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
@@ -123,12 +173,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
   </ul>
 </li>
-  <li><a href="#data-description---ja" id="toc-data-description---ja" class="nav-link" data-scroll-target="#data-description---ja">Data Description - JA</a></li>
   <li>
-<a href="#analysis---ja" id="toc-analysis---ja" class="nav-link" data-scroll-target="#analysis---ja">Analysis - JA</a>
+<a href="#data-description" id="toc-data-description" class="nav-link" data-scroll-target="#data-description">Data Description</a>
   <ul class="collapse">
-<li><a href="#visualizations-and-tables-and-written-analysis-4-7-table-or-visualizations-max-hide-code-but-include-it" id="toc-visualizations-and-tables-and-written-analysis-4-7-table-or-visualizations-max-hide-code-but-include-it" class="nav-link" data-scroll-target="#visualizations-and-tables-and-written-analysis-4-7-table-or-visualizations-max-hide-code-but-include-it">VISUALIZATIONS AND TABLES, AND WRITTEN ANALYSIS (4-7 Table or Visualizations MAX) (HIDE CODE BUT INCLUDE IT)</a></li>
-  <li><a href="#what-did-we-find" id="toc-what-did-we-find" class="nav-link" data-scroll-target="#what-did-we-find">WHAT DID WE FIND</a></li>
+<li><a href="#data-sources" id="toc-data-sources" class="nav-link" data-scroll-target="#data-sources">DATA SOURCES</a></li>
+  <li><a href="#processing-of-data" id="toc-processing-of-data" class="nav-link" data-scroll-target="#processing-of-data">PROCESSING OF DATA</a></li>
+  </ul>
+</li>
+  <li><a href="#analysis" id="toc-analysis" class="nav-link" data-scroll-target="#analysis">Analysis</a></li>
+  <li>
+<a href="#interpretation-and-conclusions" id="toc-interpretation-and-conclusions" class="nav-link" data-scroll-target="#interpretation-and-conclusions">Interpretation and Conclusions</a>
+  <ul class="collapse">
+<li><a href="#what-did-we-find" id="toc-what-did-we-find" class="nav-link" data-scroll-target="#what-did-we-find">WHAT DID WE FIND</a></li>
   <li><a href="#confidence-levels" id="toc-confidence-levels" class="nav-link" data-scroll-target="#confidence-levels">CONFIDENCE LEVELS</a></li>
   <li><a href="#results-in-the-context-of-real-llife-applications" id="toc-results-in-the-context-of-real-llife-applications" class="nav-link" data-scroll-target="#results-in-the-context-of-real-llife-applications">RESULTS IN THE CONTEXT OF REAL LLIFE APPLICATIONS</a></li>
   </ul>
@@ -172,13 +228,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header><section id="introduction" class="level1"><h1>Introduction</h1>
 <section id="setup" class="level2"><h2 class="anchored" data-anchor-id="setup">Setup</h2>
 <div class="cell">
-<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span>
+<details class="code-fold"><summary>Show Code</summary><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://hbiostat.org/R/Hmisc/">Hmisc</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://larmarange.github.io/labelled/">labelled</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://walker-data.com/tidycensus/">tidycensus</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://r-tmap.github.io/tmap/">tmap</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">pums_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/readRDS.html">readRDS</a></span><span class="op">(</span><span class="st">"data/pums_data.rds"</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 </div>
 </section><section id="research-question" class="level2"><h2 class="anchored" data-anchor-id="research-question">Research Question</h2>
 <ul>
@@ -186,25 +243,25 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ul>
 <section id="context" class="level3"><h3 class="anchored" data-anchor-id="context">CONTEXT</h3>
 <ul>
-<li>Immigration has become one of the defining demographic forces shaping the social and economic landscape of the United States. Over the past several decades, many major metropolitan areas have recieveed the vast majority of new immigrant arrivals, leading to a significant change in the composition of the local community. Nowadays, foreign-born residents account for nearly one in seven people in the United States, and in certain metro areas, they make up more than a third of the total population. These shifts in demographics have raised questions on the effects that high immigrantion levels may have in these areas, affecting factors such as local labor markets, neighborhood characteristics, and other measures of urban well-being ### WHY?</li>
-<li>Labor-force participation is one of the most important indicators of a region’s economic well-being, specially when it comes to jobs that support the foundations of society. Immigrants often settle in large metropolitan areas, yet these are the same areas that face challenges such as labor shortages, uneven wage growth, and demografic aging. Understanding whether areas with high immigrant populations differ in labor-market outcomes can help policymakers determine wheter immigration contributes to economic growth, or if the differences are instead driven by factors completely unassociated to immigration. ### CONTEXT?</li>
+<li><p>Immigration has become one of the defining demographic forces shaping the social and economic landscape of the United States. Over the past several decades, many major metropolitan areas have recieveed the vast majority of new immigrant arrivals, leading to a significant change in the composition of the local community. Nowadays, foreign-born residents account for nearly one in seven people in the United States, and in certain metro areas, they make up more than a third of the total population. These shifts in demographics have raised questions on the effects that high immigrantion levels may have in these areas, affecting factors such as local labor markets, neighborhood characteristics, and other measures of urban well-being ## WHY?</p></li>
+<li><p>Labor-force participation is one of the most important indicators of a region’s economic well-being, specially when it comes to jobs that support the foundations of society. Immigrants often settle in large metropolitan areas, yet these are the same areas that face challenges such as labor shortages, uneven wage growth, and demografic aging. Understanding whether areas with high immigrant populations differ in labor-market outcomes can help policymakers determine whether immigration contributes to economic growth, or if the differences are instead driven by factors completely unassociated to immigration. ### CONTEXT?</p></li>
 </ul></section><section id="summary-of-results" class="level3"><h3 class="anchored" data-anchor-id="summary-of-results">SUMMARY OF RESULTS:</h3>
-</section></section></section><section id="data-description---ja" class="level1"><h1>Data Description - JA</h1>
+</section></section></section><section id="data-description" class="level1"><h1>Data Description</h1>
 <ul>
-<li>We utilized Census data for most of our research, as it has extensive information on wages, labor-force participation, birth place, profession, job sectors, and etc. Some of our research used social capital atlas to analyze whether high immigrant populations also had an effect on a city’s quality of life. ### DATA SOURCES</li>
-<li>Census Data</li>
-<li>Soial Capital Index ### PROCESSING OF DATA</li>
-<li>The process of understanding and finding the correct data for our research was most definitely the hardest part about the project, as information on immigrants is not as readily available as we had hoped, and the only reliable data source that we could find was census data, which we found somewhat confusing and hard to work with.</li>
-</ul></section><section id="analysis---ja" class="level1"><h1>Analysis - JA</h1>
-<section id="visualizations-and-tables-and-written-analysis-4-7-table-or-visualizations-max-hide-code-but-include-it" class="level3"><h3 class="anchored" data-anchor-id="visualizations-and-tables-and-written-analysis-4-7-table-or-visualizations-max-hide-code-but-include-it">VISUALIZATIONS AND TABLES, AND WRITTEN ANALYSIS (4-7 Table or Visualizations MAX) (HIDE CODE BUT INCLUDE IT)</h3>
-<ul>
-<li>High immigrant-share metro areas</li>
+<li>We utilized Census data for most of our research, as it has extensive information on wages, labor-force participation, birth place, profession, job sectors, and etc. Some of our research used social capital atlas to analyze whether high immigrant populations also had an effect on a city’s quality of life.</li>
 </ul>
-<p>CREATE A VISUALIZATION THAT SHOWS WHAT SECTORS OF THE WORKFORCE IMMIGRANTS WORK IN WHEN COMPARED TO NATIVE BORN CITIZENS, THIS IS TO SHOW THAT IMMIGRANTS MAKE UP MOST OF THE POPULATION THAT WORKS ON BLUE COLLAR JOBS AND THAT WITHOUT THEM, SOCIETY IS LACKING A HUGE PART OF THE LABOR FORCE</p>
-<p>So now that I have written down a lot more ideas have come to my head, we should show how immigrants have a significantly higher lfp than native born citizens, and that most of the jobs they work are those essential, low-wage jobs that nobody else wants to do, and lastly I would also like to show the income desparity between immigrants and native-born citizens.</p>
+<section id="data-sources" class="level3"><h3 class="anchored" data-anchor-id="data-sources">DATA SOURCES</h3>
+<ul>
+<li>Census Data</li>
+<li>Pums Data</li>
+<li>Social Capital Index</li>
+</ul></section><section id="processing-of-data" class="level3"><h3 class="anchored" data-anchor-id="processing-of-data">PROCESSING OF DATA</h3>
+<ul>
+<li>The process of understanding and finding the correct data for our research was most definitely the hardest part about the project, as information on immigrants is not as readily available as we had hoped, and the only reliable data source that we could find was census data, which we found somewhat confusing and hard to work with.</li>
+</ul></section></section><section id="analysis" class="level1"><h1>Analysis</h1>
 <p>All this goes to show that immigrant populations are essential to the economic well-being of a community, and that even though they take some of the most unecessary and least-seeked jobs, they are still paid much less and are currently experiencing a terrible time.</p>
 <div class="cell">
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">extra_vars</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://walker-data.com/tidycensus/reference/get_acs.html">get_acs</a></span><span class="op">(</span></span>
+<details class="code-fold"><summary>Show Code</summary><div class="sourceCode" id="cb2"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">extra_vars</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://walker-data.com/tidycensus/reference/get_acs.html">get_acs</a></span><span class="op">(</span></span>
 <span>  geography <span class="op">=</span> <span class="st">"metropolitan statistical area/micropolitan statistical area"</span>,</span>
 <span>  variables <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span></span>
 <span>    <span class="st">"median_income"</span>      <span class="op">=</span> <span class="st">"B19013_001"</span>,</span>
@@ -215,13 +272,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span>  year <span class="op">=</span> <span class="fl">2022</span>,</span>
 <span>  survey <span class="op">=</span> <span class="st">"acs1"</span></span>
 <span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-stderr">
+</details><div class="cell-output cell-output-stderr">
 <pre><code>Getting data from the 2022 1-year ACS</code></pre>
 </div>
 <div class="cell-output cell-output-stderr">
 <pre><code>The 1-year ACS provides data for geographies with populations of 65,000 and greater.</code></pre>
 </div>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">extra_data</span> <span class="op">&lt;-</span> <span class="va">extra_vars</span> <span class="op">|&gt;</span></span>
+<details class="code-fold"><summary>Show Code</summary><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">extra_data</span> <span class="op">&lt;-</span> <span class="va">extra_vars</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/pivot_wider.html">pivot_wider</a></span><span class="op">(</span>id_cols <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"NAME"</span>, <span class="st">"GEOID"</span><span class="op">)</span>,</span>
 <span>              names_from  <span class="op">=</span> <span class="st">"variable"</span>,</span>
 <span>              values_from <span class="op">=</span> <span class="st">"estimate"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
@@ -242,13 +299,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span>  year      <span class="op">=</span> <span class="fl">2023</span>, </span>
 <span>  survey    <span class="op">=</span> <span class="st">"acs5"</span></span>
 <span><span class="op">)</span> </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-stderr">
+</details><div class="cell-output cell-output-stderr">
 <pre><code>Getting data from the 2019-2023 5-year ACS</code></pre>
 </div>
 <div class="cell-output cell-output-stderr">
 <pre><code>Fetching data by table type ("B/C", "S", "DP") and combining the result.</code></pre>
 </div>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">acs_data_final</span> <span class="op">&lt;-</span> <span class="va">acs_data</span> <span class="op">|&gt;</span> </span>
+<details class="code-fold"><summary>Show Code</summary><div class="sourceCode" id="cb8"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">acs_data_final</span> <span class="op">&lt;-</span> <span class="va">acs_data</span> <span class="op">|&gt;</span> </span>
 <span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/pivot_wider.html">pivot_wider</a></span><span class="op">(</span>  </span>
 <span>    id_cols <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">NAME</span>, <span class="va">GEOID</span><span class="op">)</span>, </span>
 <span>    names_from <span class="op">=</span> <span class="va">variable</span>,</span>
@@ -293,7 +350,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/slice.html">slice</a></span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">10</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html">select</a></span><span class="op">(</span><span class="op">-</span><span class="va">NAME.y</span><span class="op">)</span></span>
 <span><span class="op">(</span><span class="va">top_and_bottom10</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/bind_rows.html">bind_rows</a></span><span class="op">(</span><span class="va">top10</span>, <span class="va">bottom10</span><span class="op">)</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-stdout">
+</details><div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 20 × 19
    NAME.x    GEOID total_pop foreign_born labor_force employed `Native Born LFP`
    &lt;chr&gt;     &lt;chr&gt;     &lt;dbl&gt;        &lt;dbl&gt;       &lt;dbl&gt;    &lt;dbl&gt;             &lt;dbl&gt;
@@ -325,7 +382,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <div class="cell">
-<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">top10_long</span> <span class="op">&lt;-</span> <span class="va">top10</span>  <span class="op">|&gt;</span></span>
+<details class="code-fold"><summary>Show Code</summary><div class="sourceCode" id="cb10"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">top10_long</span> <span class="op">&lt;-</span> <span class="va">top10</span>  <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/pivot_longer.html">pivot_longer</a></span><span class="op">(</span>cols      <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">`Native Born LFP`</span>, <span class="va">`Foreign Born LFP`</span><span class="op">)</span>,</span>
 <span>               names_to  <span class="op">=</span> <span class="st">"variable"</span>,</span>
 <span>               values_to <span class="op">=</span> <span class="st">"value"</span><span class="op">)</span> </span>
@@ -346,71 +403,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span>       x     <span class="op">=</span> <span class="st">"Metro Name"</span>,</span>
 <span>       y     <span class="op">=</span> <span class="st">"PCT %"</span>,</span>
 <span>       fill  <span class="op">=</span> <span class="st">"Variables"</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output-display">
+</details><div class="cell-output-display">
 <div>
 <figure class="figure"><p><a href="report_files/figure-html/unnamed-chunk-4-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img src="report_files/figure-html/unnamed-chunk-4-1.png" class="img-fluid figure-img" width="768"></a></p>
 </figure>
 </div>
 </div>
 </div>
-<p>FIRST TABLE HAS A LOT OF INFORMATION, MOST IMPORTANT BEING THE FACT THAT IMMIGRANTS HAVE A MUCH HIGHER LFP RATE THAN NATIVE BORN CITIZENS</p>
-<p>NEXT TABLE AND VISUALIZATION SHOULD FOCUS ON AVERAGE INCOME/WAGES IN RELATION TO THE BIRTHPLACE FRACTIONALIZATION OF A CITY.</p>
+<p>In high immigrant concentrated areas, they are more likely to be in the labor force than the native born population</p>
 <div class="cell">
-<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">birthplace_fract</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://walker-data.com/tidycensus/reference/get_acs.html">get_acs</a></span><span class="op">(</span></span>
-<span>  geography <span class="op">=</span> <span class="st">"metropolitan statistical area/micropolitan statistical area"</span>,</span>
-<span>  variables <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span></span>
-<span>    total           <span class="op">=</span> <span class="st">"B05002_001"</span>,  <span class="co"># Total Population</span></span>
-<span>    median_income   <span class="op">=</span> <span class="st">"B19013_001"</span>, </span>
-<span>    native          <span class="op">=</span> <span class="st">"DP02_0087E"</span>,  <span class="co"># Native Born (Verify code)</span></span>
-<span>    foreign         <span class="op">=</span> <span class="st">"DP02_0092E"</span>,  <span class="co"># Foreign Born (Verify code)</span></span>
-<span>    </span>
-<span>  </span>
-<span>    europe          <span class="op">=</span> <span class="st">"DP02_0093E"</span>,</span>
-<span>    asia            <span class="op">=</span> <span class="st">"DP02_0094E"</span>,</span>
-<span>    africa          <span class="op">=</span> <span class="st">"DP02_0095E"</span>,</span>
-<span>    oceania         <span class="op">=</span> <span class="st">"DP02_0096E"</span>,</span>
-<span>    latam           <span class="op">=</span> <span class="st">"DP02_0097E"</span>,</span>
-<span>    northern_amer   <span class="op">=</span> <span class="st">"DP02_0098E"</span>   </span>
-<span>  <span class="op">)</span>, </span>
-<span>  year      <span class="op">=</span> <span class="fl">2023</span>, </span>
-<span>  survey    <span class="op">=</span> <span class="st">"acs1"</span>,</span>
-<span>  output    <span class="op">=</span> <span class="st">"wide"</span></span>
-<span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://stringr.tidyverse.org/reference/str_detect.html">str_detect</a></span><span class="op">(</span><span class="va">NAME</span>, <span class="st">"PR"</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="fu"><a href="https://stringr.tidyverse.org/reference/str_detect.html">str_detect</a></span><span class="op">(</span><span class="va">NAME</span>, <span class="st">"Metro"</span><span class="op">)</span><span class="op">)</span> </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Getting data from the 2023 1-year ACS</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>The 1-year ACS provides data for geographies with populations of 65,000 and greater.</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fetching data by table type ("B/C", "S", "DP") and combining the result.</code></pre>
-</div>
-<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">birthplace_fract</span> <span class="op">&lt;-</span> <span class="va">birthplace_fract</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span></span>
-<span></span>
-<span>    s_native    <span class="op">=</span> <span class="va">native</span> <span class="op">/</span> <span class="va">totalE</span>,</span>
-<span>    s_europe    <span class="op">=</span> <span class="va">europe</span> <span class="op">/</span> <span class="va">totalE</span>,</span>
-<span>    s_asia      <span class="op">=</span> <span class="va">asia</span> <span class="op">/</span> <span class="va">totalE</span>,</span>
-<span>    s_africa    <span class="op">=</span> <span class="va">africa</span> <span class="op">/</span> <span class="va">totalE</span>,</span>
-<span>    s_oceania   <span class="op">=</span> <span class="va">oceania</span> <span class="op">/</span> <span class="va">totalE</span>,</span>
-<span>    s_latam     <span class="op">=</span> <span class="va">latam</span> <span class="op">/</span> <span class="va">totalE</span>,</span>
-<span>    s_northamer <span class="op">=</span> <span class="va">northern_amer</span> <span class="op">/</span> <span class="va">totalE</span>,</span>
-<span>    </span>
-<span>    frac_index <span class="op">=</span> <span class="fl">1</span> <span class="op">-</span> <span class="op">(</span></span>
-<span>      <span class="va">s_native</span><span class="op">^</span><span class="fl">2</span> <span class="op">+</span> </span>
-<span>      <span class="va">s_europe</span><span class="op">^</span><span class="fl">2</span> <span class="op">+</span> </span>
-<span>      <span class="va">s_asia</span><span class="op">^</span><span class="fl">2</span> <span class="op">+</span> </span>
-<span>      <span class="va">s_africa</span><span class="op">^</span><span class="fl">2</span> <span class="op">+</span> </span>
-<span>      <span class="va">s_oceania</span><span class="op">^</span><span class="fl">2</span> <span class="op">+</span> </span>
-<span>      <span class="va">s_latam</span><span class="op">^</span><span class="fl">2</span> <span class="op">+</span> </span>
-<span>      <span class="va">s_northamer</span><span class="op">^</span><span class="fl">2</span></span>
-<span>    <span class="op">)</span></span>
-<span>  <span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div>
-<div class="cell">
-<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">df_demographics</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://walker-data.com/tidycensus/reference/get_acs.html">get_acs</a></span><span class="op">(</span></span>
+<details class="code-fold"><summary>Show Code</summary><div class="sourceCode" id="cb11"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">df_demographics</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://walker-data.com/tidycensus/reference/get_acs.html">get_acs</a></span><span class="op">(</span></span>
 <span>  geography      <span class="op">=</span> <span class="st">"cbsa"</span>,</span>
 <span>  variables <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span></span>
 <span>    total_pop     <span class="op">=</span> <span class="st">"B05012_001"</span>, </span>
@@ -419,20 +421,20 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span>  <span class="op">)</span>,</span>
 <span>  year <span class="op">=</span> <span class="fl">2023</span>,</span>
 <span>  survey <span class="op">=</span> <span class="st">"acs5"</span></span>
-<span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html">select</a></span><span class="op">(</span><span class="va">GEOID</span>, <span class="va">NAME</span>, <span class="va">variable</span>, <span class="va">estimate</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span></span>
+<span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html">select</a></span><span class="op">(</span><span class="va">GEOID</span>, <span class="va">NAME</span>, <span class="va">variable</span>, <span class="va">estimate</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/pivot_wider.html">pivot_wider</a></span><span class="op">(</span>names_from  <span class="op">=</span> <span class="va">variable</span>,</span>
-<span>              values_from <span class="op">=</span> <span class="va">estimate</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span></span>
+<span>              values_from <span class="op">=</span> <span class="va">estimate</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span></span>
 <span>    foreign_born_pct  <span class="op">=</span> <span class="va">foreign_pop</span> <span class="op">/</span> <span class="va">total_pop</span>,</span>
 <span>    immigration_level <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html">ifelse</a></span><span class="op">(</span><span class="va">foreign_born_pct</span> <span class="op">&gt;</span> <span class="fl">0.15</span>, <span class="st">"High Immigrant Pop"</span>, <span class="st">"Low Immigrant Pop"</span><span class="op">)</span></span>
 <span>  <span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://stringr.tidyverse.org/reference/str_detect.html">str_detect</a></span><span class="op">(</span><span class="va">NAME</span>,<span class="st">"PR"</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://stringr.tidyverse.org/reference/str_detect.html">str_detect</a></span><span class="op">(</span><span class="va">NAME</span>,<span class="st">"Micro"</span><span class="op">)</span><span class="op">)</span> </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-stderr">
+</details><div class="cell-output cell-output-stderr">
 <pre><code>Getting data from the 2019-2023 5-year ACS</code></pre>
 </div>
-<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">df_labor</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://walker-data.com/tidycensus/reference/get_acs.html">get_acs</a></span><span class="op">(</span></span>
+<details class="code-fold"><summary>Show Code</summary><div class="sourceCode" id="cb13"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">df_labor</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://walker-data.com/tidycensus/reference/get_acs.html">get_acs</a></span><span class="op">(</span></span>
 <span>  geography <span class="op">=</span> <span class="st">"metropolitan statistical area/micropolitan statistical area"</span>,</span>
 <span>  variables <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span></span>
 <span>    native_lfp <span class="op">=</span> <span class="st">"S0501_C02_046"</span>,  </span>
@@ -440,26 +442,27 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span>  <span class="op">)</span>,</span>
 <span>  year <span class="op">=</span> <span class="fl">2023</span>,</span>
 <span>  survey <span class="op">=</span> <span class="st">"acs5"</span></span>
-<span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html">select</a></span><span class="op">(</span><span class="va">GEOID</span>, <span class="va">variable</span>, <span class="va">estimate</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span></span>
+<span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html">select</a></span><span class="op">(</span><span class="va">GEOID</span>, <span class="va">variable</span>, <span class="va">estimate</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/pivot_wider.html">pivot_wider</a></span><span class="op">(</span>names_from <span class="op">=</span> <span class="va">variable</span>, values_from <span class="op">=</span> <span class="va">estimate</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-stderr">
+</details><div class="cell-output cell-output-stderr">
 <pre><code>Getting data from the 2019-2023 5-year ACS</code></pre>
 </div>
 <div class="cell-output cell-output-stderr">
 <pre><code>Using the ACS Subject Tables</code></pre>
 </div>
-<div class="sourceCode" id="cb21"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">final_census_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate-joins.html">left_join</a></span><span class="op">(</span><span class="va">df_demographics</span>,</span>
+<details class="code-fold"><summary>Show Code</summary><div class="sourceCode" id="cb16"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">final_census_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate-joins.html">left_join</a></span><span class="op">(</span><span class="va">df_demographics</span>,</span>
 <span>                               <span class="va">df_labor</span>,</span>
-<span>                               by <span class="op">=</span> <span class="st">"GEOID"</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html">is.na</a></span><span class="op">(</span><span class="va">median_income</span><span class="op">)</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span></span>
+<span>                               by <span class="op">=</span> <span class="st">"GEOID"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html">is.na</a></span><span class="op">(</span><span class="va">median_income</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/separate.html">separate</a></span><span class="op">(</span>col <span class="op">=</span> <span class="va">NAME</span>,</span>
 <span>           into <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"metro_area"</span>, <span class="st">"state"</span><span class="op">)</span>,</span>
-<span>           sep <span class="op">=</span> <span class="st">", "</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span></span>
+<span>           sep <span class="op">=</span> <span class="st">", "</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>state <span class="op">=</span> <span class="fu"><a href="https://stringr.tidyverse.org/reference/str_remove.html">str_remove</a></span><span class="op">(</span><span class="va">state</span>, <span class="st">" Metro Area$"</span><span class="op">)</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 </div>
 <div class="cell">
-<div class="sourceCode" id="cb22"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">income_gap_data</span> <span class="op">&lt;-</span> <span class="va">pums_data</span> <span class="op">|&gt;</span></span>
+<details class="code-fold"><summary>Show Code</summary><div class="sourceCode" id="cb17"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">income_gap_data</span> <span class="op">&lt;-</span> <span class="va">pums_data</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span></span>
 <span>    <span class="va">WAGP</span> <span class="op">&gt;</span> <span class="fl">0</span>,</span>
 <span>    <span class="va">WKHP</span> <span class="op">&gt;=</span> <span class="fl">35</span></span>
@@ -470,8 +473,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span>      <span class="va">SCHL</span> <span class="op">&lt;=</span> <span class="fl">15</span> <span class="op">~</span> <span class="st">"Less than High School"</span>,</span>
 <span>      <span class="va">SCHL</span> <span class="op"><a href="https://rdrr.io/r/base/match.html">%in%</a></span> <span class="fl">16</span><span class="op">:</span><span class="fl">20</span> <span class="op">~</span> <span class="st">"High School / GED"</span>,</span>
 <span>      <span class="va">SCHL</span> <span class="op"><a href="https://rdrr.io/r/base/match.html">%in%</a></span> <span class="fl">21</span><span class="op">:</span><span class="fl">22</span> <span class="op">~</span> <span class="st">"Some College / Assoc."</span>,</span>
-<span>      <span class="va">SCHL</span> <span class="op">==</span> <span class="fl">21</span> <span class="op">~</span> <span class="st">"Bachelor's Degree"</span>, <span class="co"># Note: Check specific SCHL codes for your year</span></span>
-<span>      <span class="va">SCHL</span> <span class="op">&gt;=</span> <span class="fl">22</span> <span class="op">~</span> <span class="st">"Bachelor's or Higher"</span>, <span class="co"># Simplified for this example</span></span>
+<span>      <span class="va">SCHL</span> <span class="op">==</span> <span class="fl">21</span> <span class="op">~</span> <span class="st">"Bachelor's Degree"</span>,</span>
+<span>      <span class="va">SCHL</span> <span class="op">&gt;=</span> <span class="fl">22</span> <span class="op">~</span> <span class="st">"Bachelor's or Higher"</span>,</span>
 <span>      <span class="cn">TRUE</span> <span class="op">~</span> <span class="st">"Other"</span></span>
 <span>    <span class="op">)</span></span>
 <span>    <span class="op">)</span> <span class="op">|&gt;</span></span>
@@ -484,31 +487,29 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span>    values_from <span class="op">=</span> <span class="va">median_wage</span></span>
 <span>  <span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/drop_na.html">drop_na</a></span><span class="op">(</span><span class="va">`Native Born`</span>, <span class="va">`Foreign Born`</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 </div>
 <div class="cell">
-<div class="sourceCode" id="cb23"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">income_gap_data</span><span class="op">)</span> <span class="op">+</span></span>
+<details class="code-fold"><summary>Show Code</summary><div class="sourceCode" id="cb18"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">income_gap_data</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_segment.html">geom_segment</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span></span>
-<span>    y <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/reorder.factor.html">reorder</a></span><span class="op">(</span><span class="va">education_level</span>, <span class="va">`Native Born`</span><span class="op">)</span>, <span class="co"># Order by wage</span></span>
+<span>    y <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/reorder.factor.html">reorder</a></span><span class="op">(</span><span class="va">education_level</span>, <span class="va">`Native Born`</span><span class="op">)</span>, </span>
 <span>    yend <span class="op">=</span> <span class="va">education_level</span>,</span>
 <span>    x <span class="op">=</span> <span class="va">`Foreign Born`</span>,</span>
 <span>    xend <span class="op">=</span> <span class="va">`Native Born`</span></span>
 <span>  <span class="op">)</span>, color <span class="op">=</span> <span class="st">"grey"</span>, linewidth <span class="op">=</span> <span class="fl">1.5</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  </span>
-<span>  <span class="co"># 2. The Foreign Born Dot</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span></span>
 <span>    x <span class="op">=</span> <span class="va">`Foreign Born`</span>, </span>
 <span>    y <span class="op">=</span> <span class="va">education_level</span>,</span>
-<span>    color <span class="op">=</span> <span class="st">"Foreign Born"</span> <span class="co"># Map to string for Legend</span></span>
+<span>    color <span class="op">=</span> <span class="st">"Foreign Born"</span> </span>
 <span>  <span class="op">)</span>, size <span class="op">=</span> <span class="fl">5</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  </span>
-<span>  <span class="co"># 3. The Native Born Dot</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span></span>
 <span>    x <span class="op">=</span> <span class="va">`Native Born`</span>, </span>
 <span>    y <span class="op">=</span> <span class="va">education_level</span>,</span>
 <span>    color <span class="op">=</span> <span class="st">"Native Born"</span></span>
 <span>  <span class="op">)</span>, size <span class="op">=</span> <span class="fl">5</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  </span>
-<span>  <span class="co"># 4. Scales and Formatting</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_continuous.html">scale_x_continuous</a></span><span class="op">(</span>labels <span class="op">=</span> <span class="fu">scales</span><span class="fu">::</span><span class="fu"><a href="https://scales.r-lib.org/reference/dollar_format.html">dollar_format</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_manual.html">scale_color_manual</a></span><span class="op">(</span></span>
 <span>    name <span class="op">=</span> <span class="st">"Status"</span>,</span>
@@ -522,15 +523,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span>  <span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_minimal</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html">theme</a></span><span class="op">(</span>legend.position <span class="op">=</span> <span class="st">"top"</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output-display">
+</details><div class="cell-output-display">
 <div>
-<figure class="figure"><p><a href="report_files/figure-html/unnamed-chunk-8-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2"><img src="report_files/figure-html/unnamed-chunk-8-1.png" class="img-fluid figure-img" width="768"></a></p>
+<figure class="figure"><p><a href="report_files/figure-html/unnamed-chunk-7-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2"><img src="report_files/figure-html/unnamed-chunk-7-1.png" class="img-fluid figure-img" width="768"></a></p>
 </figure>
 </div>
 </div>
 </div>
 <div class="cell">
-<div class="sourceCode" id="cb24"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/readRDS.html">saveRDS</a></span><span class="op">(</span><span class="va">final_census_data</span>, <span class="st">"data/final_census_data.rds"</span><span class="op">)</span></span>
+<details class="code-fold"><summary>Show Code</summary><div class="sourceCode" id="cb19"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/readRDS.html">saveRDS</a></span><span class="op">(</span><span class="va">final_census_data</span>, <span class="st">"data/final_census_data.rds"</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span>data     <span class="op">=</span> <span class="va">final_census_data</span>,</span>
 <span>       <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x    <span class="op">=</span> <span class="va">immigration_level</span>, </span>
@@ -551,15 +552,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span>    x        <span class="op">=</span> <span class="st">""</span></span>
 <span>  <span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html">theme</a></span><span class="op">(</span>legend.position <span class="op">=</span> <span class="st">"none"</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output-display">
+</details><div class="cell-output-display">
 <div>
-<figure class="figure"><p><a href="report_files/figure-html/unnamed-chunk-9-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3"><img src="report_files/figure-html/unnamed-chunk-9-1.png" class="img-fluid figure-img" width="768"></a></p>
+<figure class="figure"><p><a href="report_files/figure-html/unnamed-chunk-8-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3"><img src="report_files/figure-html/unnamed-chunk-8-1.png" class="img-fluid figure-img" width="768"></a></p>
 </figure>
 </div>
 </div>
 </div>
+<p>The high immigrant group tends to have higher median income values and wider ranges. This suggests that immigrant-heavy metros are often economic hubs that include some of the richest metropolitan areas in the country.</p>
 <div class="cell">
-<div class="sourceCode" id="cb25"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">cleaned_df</span> <span class="op">&lt;-</span> <span class="va">pums_data</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span></span>
+<details class="code-fold"><summary>Show Code</summary><div class="sourceCode" id="cb20"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">cleaned_df</span> <span class="op">&lt;-</span> <span class="va">pums_data</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span></span>
 <span>    <span class="va">WAGP</span> <span class="op">&gt;</span> <span class="fl">0</span>,              </span>
 <span>    <span class="va">WKHP</span> <span class="op">&gt;=</span> <span class="fl">35</span>,            </span>
@@ -579,17 +581,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span>      <span class="fu"><a href="https://stringr.tidyverse.org/reference/str_detect.html">str_detect</a></span><span class="op">(</span><span class="va">OCCP_label</span>, <span class="st">"Agricultural|Farm"</span><span class="op">)</span> <span class="op">~</span> <span class="st">"Agriculture"</span>,</span>
 <span>      <span class="cn">TRUE</span> <span class="op">~</span> <span class="st">"Other"</span></span>
 <span>    <span class="op">)</span></span>
-<span>  <span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span></span>
+<span>  <span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="va">is_foundational</span> <span class="op">!=</span> <span class="st">"Other"</span><span class="op">)</span></span>
 <span></span>
 <span></span>
-<span><span class="va">wage_summary</span> <span class="op">&lt;-</span> <span class="va">cleaned_df</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html">group_by</a></span><span class="op">(</span><span class="va">is_foundational</span>, <span class="va">status</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span></span>
+<span><span class="va">wage_summary</span> <span class="op">&lt;-</span> <span class="va">cleaned_df</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html">group_by</a></span><span class="op">(</span><span class="va">is_foundational</span>, <span class="va">status</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html">summarize</a></span><span class="op">(</span></span>
 <span>    median_wage   <span class="op">=</span> <span class="fu">Hmisc</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/Hmisc/man/wtd.stats.html">wtd.quantile</a></span><span class="op">(</span><span class="va">WAGP</span>, weights <span class="op">=</span> <span class="va">PWGTP</span>, probs <span class="op">=</span> <span class="fl">0.5</span><span class="op">)</span>, </span>
 <span>    total_workers <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">PWGTP</span><span class="op">)</span>,</span>
 <span>    .groups       <span class="op">=</span> <span class="st">"drop"</span></span>
-<span>  <span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span></span>
+<span>  <span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/pivot_wider.html">pivot_wider</a></span><span class="op">(</span>id_cols <span class="op">=</span> <span class="va">is_foundational</span>,</span>
 <span>              names_from <span class="op">=</span> <span class="va">status</span>,</span>
 <span>              values_from <span class="op">=</span> <span class="va">median_wage</span><span class="op">)</span></span>
@@ -620,15 +622,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span>    x        <span class="op">=</span> <span class="st">"Median Annual Wage"</span>,</span>
 <span>    y        <span class="op">=</span> <span class="st">""</span></span>
 <span>  <span class="op">)</span> </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output-display">
+</details><div class="cell-output-display">
 <div>
-<figure class="figure"><p><a href="report_files/figure-html/unnamed-chunk-10-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4"><img src="report_files/figure-html/unnamed-chunk-10-1.png" class="img-fluid figure-img" width="768"></a></p>
+<figure class="figure"><p><a href="report_files/figure-html/unnamed-chunk-9-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4"><img src="report_files/figure-html/unnamed-chunk-9-1.png" class="img-fluid figure-img" width="768"></a></p>
 </figure>
 </div>
 </div>
 </div>
+<p>This graph shows that immigrants earn lower median wages than native born workers in the same broad sector, even when both groups are working full time.</p>
 <div class="cell">
-<div class="sourceCode" id="cb26"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">full_pums</span> <span class="op">&lt;-</span> <span class="va">pums_data</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span></span>
+<details class="code-fold"><summary>Show Code</summary><div class="sourceCode" id="cb21"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">full_pums</span> <span class="op">&lt;-</span> <span class="va">pums_data</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span></span>
 <span>    <span class="va">WAGP</span> <span class="op">&gt;</span> <span class="fl">0</span>,              </span>
 <span>    <span class="va">WKHP</span> <span class="op">&gt;=</span> <span class="fl">35</span>,            </span>
@@ -687,16 +690,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span>    y <span class="op">=</span> <span class="st">""</span>,</span>
 <span>    fill <span class="op">=</span> <span class="st">"Status"</span></span>
 <span>  <span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output-display">
+</details><div class="cell-output-display">
 <div>
-<figure class="figure"><p><a href="report_files/figure-html/unnamed-chunk-11-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5"><img src="report_files/figure-html/unnamed-chunk-11-1.png" class="img-fluid figure-img" width="768"></a></p>
+<figure class="figure"><p><a href="report_files/figure-html/unnamed-chunk-10-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5"><img src="report_files/figure-html/unnamed-chunk-10-1.png" class="img-fluid figure-img" width="768"></a></p>
 </figure>
 </div>
 </div>
 </div>
-<p>Social Capital Visualizations</p>
+<p>Foreign-born workers consistently have higher participation rates in essential sectors of society than native workers</p>
 <div class="cell">
-<div class="sourceCode" id="cb27"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">county_census_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://walker-data.com/tidycensus/reference/get_acs.html">get_acs</a></span><span class="op">(</span></span>
+<details class="code-fold"><summary>Show Code</summary><div class="sourceCode" id="cb22"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">county_census_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://walker-data.com/tidycensus/reference/get_acs.html">get_acs</a></span><span class="op">(</span></span>
 <span>  geography <span class="op">=</span> <span class="st">"county"</span>,</span>
 <span>  survey    <span class="op">=</span> <span class="st">"acs5"</span>,</span>
 <span>  year      <span class="op">=</span> <span class="fl">2023</span>,</span>
@@ -715,14 +718,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>county <span class="op">=</span> <span class="fu"><a href="https://stringr.tidyverse.org/reference/str_remove.html">str_remove</a></span><span class="op">(</span><span class="va">county</span>, <span class="st">"County"</span><span class="op">)</span>,</span>
 <span>         county <span class="op">=</span> <span class="fu"><a href="https://stringr.tidyverse.org/reference/str_trim.html">str_trim</a></span><span class="op">(</span><span class="va">county</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="va">state</span> <span class="op">!=</span> <span class="st">"Puerto Rico"</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-stderr">
+</details><div class="cell-output cell-output-stderr">
 <pre><code>Getting data from the 2019-2023 5-year ACS</code></pre>
 </div>
-<div class="sourceCode" id="cb29"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">df_social</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://readr.tidyverse.org/reference/read_delim.html">read_csv</a></span><span class="op">(</span><span class="st">"social_capital_county.csv"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<details class="code-fold"><summary>Show Code</summary><div class="sourceCode" id="cb24"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">df_social</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://readr.tidyverse.org/reference/read_delim.html">read_csv</a></span><span class="op">(</span><span class="st">"social_capital_county.csv"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/separate.html">separate</a></span><span class="op">(</span>col <span class="op">=</span> <span class="va">county_name</span>,</span>
 <span>           into <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"county"</span>, <span class="st">"state"</span><span class="op">)</span>,</span>
 <span>           sep <span class="op">=</span> <span class="st">", "</span><span class="op">)</span> </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-stderr">
+</details><div class="cell-output cell-output-stderr">
 <pre><code>Rows: 3089 Columns: 26</code></pre>
 </div>
 <div class="cell-output cell-output-stderr">
@@ -736,13 +739,14 @@ dbl (25): county, num_below_p50, pop2018, ec_county, ec_se_county, child_ec_...
 </div>
 </div>
 <div class="cell">
-<div class="sourceCode" id="cb32"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">final_social</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate-joins.html">left_join</a></span><span class="op">(</span></span>
+<details class="code-fold"><summary>Show Code</summary><div class="sourceCode" id="cb27"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">final_social</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate-joins.html">left_join</a></span><span class="op">(</span></span>
 <span>  <span class="va">county_census_data</span>,</span>
 <span>  <span class="va">df_social</span>,</span>
 <span>  by <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"county"</span> <span class="op">=</span> <span class="st">"county"</span>, <span class="st">"state"</span> <span class="op">=</span> <span class="st">"state"</span><span class="op">)</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 </div>
 <div class="cell">
-<div class="sourceCode" id="cb33"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/readRDS.html">saveRDS</a></span><span class="op">(</span><span class="va">final_social</span>, <span class="st">"data/final_social.rds"</span><span class="op">)</span></span>
+<details class="code-fold"><summary>Show Code</summary><div class="sourceCode" id="cb28"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/readRDS.html">saveRDS</a></span><span class="op">(</span><span class="va">final_social</span>, <span class="st">"data/final_social.rds"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">final_social</span>, </span>
 <span>       <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span></span>
 <span>         x <span class="op">=</span> <span class="va">foreign_share</span>,</span>
@@ -758,7 +762,7 @@ dbl (25): county, num_below_p50, pop2018, ec_county, ec_se_county, child_ec_...
 <span>    x     <span class="op">=</span> <span class="st">"Share of Population that is Foreign Born"</span>,</span>
 <span>    y     <span class="op">=</span> <span class="st">"Economic Connectedness"</span></span>
 <span>  <span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-stderr">
+</details><div class="cell-output cell-output-stderr">
 <pre><code>`geom_smooth()` using formula = 'y ~ x'</code></pre>
 </div>
 <div class="cell-output cell-output-stderr">
@@ -766,13 +770,14 @@ dbl (25): county, num_below_p50, pop2018, ec_county, ec_se_county, child_ec_...
 </div>
 <div class="cell-output-display">
 <div>
-<figure class="figure"><p><a href="report_files/figure-html/unnamed-chunk-14-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6"><img src="report_files/figure-html/unnamed-chunk-14-1.png" class="img-fluid figure-img" width="768"></a></p>
+<figure class="figure"><p><a href="report_files/figure-html/unnamed-chunk-13-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6"><img src="report_files/figure-html/unnamed-chunk-13-1.png" class="img-fluid figure-img" width="768"></a></p>
 </figure>
 </div>
 </div>
 </div>
+<p>There’s a weak relationship between immigrant share and this measure of social capital at the county level, meaning immigration does not affect economic connectedness</p>
 <div class="cell">
-<div class="sourceCode" id="cb36"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">final_social</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">ec_county</span>,</span>
+<details class="code-fold"><summary>Show Code</summary><div class="sourceCode" id="cb31"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">final_social</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">ec_county</span>,</span>
 <span>                         y <span class="op">=</span> <span class="va">median_incomeE</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>color     <span class="op">=</span> <span class="va">foreign_share</span><span class="op">)</span>, </span>
 <span>             alpha         <span class="op">=</span> <span class="fl">0.8</span><span class="op">)</span> <span class="op">+</span></span>
@@ -794,7 +799,7 @@ dbl (25): county, num_below_p50, pop2018, ec_county, ec_se_county, child_ec_...
 <span>    x <span class="op">=</span> <span class="st">"Social Capital (Economic Connectedness)"</span>,</span>
 <span>    y <span class="op">=</span> <span class="st">"Median Household Income"</span>,</span>
 <span>  <span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-stderr">
+</details><div class="cell-output cell-output-stderr">
 <pre><code>Warning: Unknown or uninitialised column: `median_income`.</code></pre>
 </div>
 <div class="cell-output cell-output-stderr">
@@ -802,14 +807,15 @@ dbl (25): county, num_below_p50, pop2018, ec_county, ec_se_county, child_ec_...
 </div>
 <div class="cell-output-display">
 <div>
-<figure class="figure"><p><a href="report_files/figure-html/unnamed-chunk-15-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7"><img src="report_files/figure-html/unnamed-chunk-15-1.png" class="img-fluid figure-img" width="768"></a></p>
+<figure class="figure"><p><a href="report_files/figure-html/unnamed-chunk-14-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7"><img src="report_files/figure-html/unnamed-chunk-14-1.png" class="img-fluid figure-img" width="768"></a></p>
 </figure>
 </div>
 </div>
 </div>
+<p>Immigrants often are part of higher income counties even when they have lower levels of economic connectedness, meaning they live in zones economically successful but not socially integrated due to possibly being segregated areas.</p>
 <p>Map Visualization showing that Immigrants tend to revolve around “hubs” instead of</p>
 <div class="cell">
-<div class="sourceCode" id="cb39"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">df_demographics_map</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://walker-data.com/tidycensus/reference/get_acs.html">get_acs</a></span><span class="op">(</span></span>
+<details class="code-fold"><summary>Show Code</summary><div class="sourceCode" id="cb34"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">df_demographics_map</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://walker-data.com/tidycensus/reference/get_acs.html">get_acs</a></span><span class="op">(</span></span>
 <span>  geography       <span class="op">=</span> <span class="st">"county"</span>,</span>
 <span>  variables <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span></span>
 <span>    total_pop     <span class="op">=</span> <span class="st">"B05002_001"</span>, </span>
@@ -827,7 +833,7 @@ dbl (25): county, num_below_p50, pop2018, ec_county, ec_se_county, child_ec_...
 <span>    foreign_born_pct  <span class="op">=</span> <span class="va">foreign_popE</span> <span class="op">/</span> <span class="va">total_popE</span>,</span>
 <span>    immigration_level <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html">ifelse</a></span><span class="op">(</span><span class="va">foreign_born_pct</span> <span class="op">&gt;</span> <span class="fl">0.15</span>, <span class="st">"High Immigrant Pop"</span>, <span class="st">"Low Immigrant Pop"</span><span class="op">)</span></span>
 <span>  <span class="op">)</span>  </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-stderr">
+</details><div class="cell-output cell-output-stderr">
 <pre><code>Getting data from the 2019-2023 5-year ACS</code></pre>
 </div>
 <div class="cell-output cell-output-stderr">
@@ -843,7 +849,7 @@ release. We recommend using `tigris::shift_geometry()` instead.</code></pre>
 <div class="cell-output cell-output-stderr">
 <pre><code>old-style crs object detected; please recreate object with a recent sf::st_crs()</code></pre>
 </div>
-<div class="sourceCode" id="cb45"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/readRDS.html">saveRDS</a></span><span class="op">(</span><span class="va">df_demographics_map</span>, <span class="st">"data/df_demographics_map.rds"</span><span class="op">)</span></span>
+<details class="code-fold"><summary>Show Code</summary><div class="sourceCode" id="cb40"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/readRDS.html">saveRDS</a></span><span class="op">(</span><span class="va">df_demographics_map</span>, <span class="st">"data/df_demographics_map.rds"</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://r-tmap.github.io/tmap/reference/tm_shape.html">tm_shape</a></span><span class="op">(</span><span class="va">df_demographics_map</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://r-tmap.github.io/tmap/reference/tm_polygons.html">tm_polygons</a></span><span class="op">(</span>col <span class="op">=</span> <span class="st">"foreign_born_pct"</span>,         </span>
@@ -862,22 +868,35 @@ release. We recommend using `tigris::shift_geometry()` instead.</code></pre>
 <span>    legend.outside.position <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"right"</span>, <span class="st">"bottom"</span><span class="op">)</span>,</span>
 <span>    main.title.fontfamily <span class="op">=</span> <span class="op">(</span><span class="st">"timesnewroman"</span><span class="op">)</span></span>
 <span>  <span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output-display">
+</details><div class="cell-output-display">
 <div>
-<figure class="figure"><p><a href="report_files/figure-html/unnamed-chunk-16-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8"><img src="report_files/figure-html/unnamed-chunk-16-1.png" class="img-fluid figure-img" width="768"></a></p>
+<figure class="figure"><p><a href="report_files/figure-html/unnamed-chunk-15-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8"><img src="report_files/figure-html/unnamed-chunk-15-1.png" class="img-fluid figure-img" width="768"></a></p>
 </figure>
 </div>
 </div>
 </div>
-<p>Talk about ethnic neighbourhood concentration and why this correlation could be occurring, why places with higher immigrant populations are more segregated than those who are not # Interpretation and Conclusions - JA</p>
-</section><section id="what-did-we-find" class="level3"><h3 class="anchored" data-anchor-id="what-did-we-find">WHAT DID WE FIND</h3>
+<p>This map shows that immigrant populations are not evenly distribute due to ethnic neighborhood concentration due to higher job opportunities.</p>
+</section><section id="interpretation-and-conclusions" class="level1"><h1>Interpretation and Conclusions</h1>
+<section id="what-did-we-find" class="level3"><h3 class="anchored" data-anchor-id="what-did-we-find">WHAT DID WE FIND</h3>
 </section><section id="confidence-levels" class="level3"><h3 class="anchored" data-anchor-id="confidence-levels">CONFIDENCE LEVELS</h3>
 </section><section id="results-in-the-context-of-real-llife-applications" class="level3"><h3 class="anchored" data-anchor-id="results-in-the-context-of-real-llife-applications">RESULTS IN THE CONTEXT OF REAL LLIFE APPLICATIONS</h3>
 </section></section><section id="limitations" class="level1"><h1>Limitations</h1>
 <section id="limitations-to-our-research" class="level3"><h3 class="anchored" data-anchor-id="limitations-to-our-research">LIMITATIONS TO OUR RESEARCH</h3>
-</section><section id="bias" class="level3"><h3 class="anchored" data-anchor-id="bias">BIAS</h3>
-</section></section><section id="acknowledgements" class="level1"><h1>Acknowledgements</h1>
+<ul>
+<li>We observe correlations from the ACS and social capital measures, but cannot prove that immigrant presence causes particular economic outcomes.</li>
+<li>Working at the metropolitan level can hide inequalities between neighborhoods, documented and undocumented immigrants.</li>
+<li>Social capital and economic connectedness are complex concepts summarized by a single index, not being able to capture all aspects of integration like language access or local institution data.</li>
+<li>There is not a complete use of all data, as some immigrant groups may be undercounted due to fear or exposure or language barriers, so some contributions may be underestimated</li>
+</ul></section><section id="bias" class="level3"><h3 class="anchored" data-anchor-id="bias">BIAS</h3>
+<ul>
+<li>We observed metropolitan areas, which are cities that have higher opportunities in employement, different industries, housing markets, and local policies than other areas of the U.S.</li>
+</ul></section></section><section id="acknowledgements" class="level1"><h1>Acknowledgements</h1>
 <section id="recognitions-of-people-and-sources-quoting" class="level3"><h3 class="anchored" data-anchor-id="recognitions-of-people-and-sources-quoting">RECOGNITIONS OF PEOPLE AND SOURCES, QUOTING</h3>
+<ul>
+<li>Professor Benbow for guiding us on in our final project by teaching us how to code, being such an understanding teacher and always willing to help!</li>
+<li>Thank you to The Social Capital Project, and U.S Census Bureau of Labor Statistics for providing our data and information.</li>
+<li>Data Cats students for helping us throughout the process.</li>
+</ul>
 
 
 </section></section></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
@@ -1301,7 +1320,18 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
 });
 </script>
 </div> <!-- /content -->
-<script>var lightboxQuarto = GLightbox({"descPosition":"bottom","loop":false,"selector":".lightbox","openEffect":"zoom","closeEffect":"zoom"});
+<footer class="footer"><div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2025 Jonathan Arenas &amp; Diana Lazaro</p>
+</div>   
+    <div class="nav-footer-center">
+<p>CSC-110 Final Project</p>
+</div>
+    <div class="nav-footer-right">
+<p>Built with <a href="https://quarto.org/">Quarto</a></p>
+</div>
+  </div>
+</footer><script>var lightboxQuarto = GLightbox({"descPosition":"bottom","openEffect":"zoom","closeEffect":"zoom","loop":false,"selector":".lightbox"});
 (function() {
   let previousOnload = window.onload;
   window.onload = () => {

@@ -1,0 +1,29 @@
+---
+title: "Contact Us"
+subtitle: "CSC-110 Final Project"
+format:
+  html:
+    toc: false
+---
+
+# Get in Touch
+
+*Thank you for your interest in our CSC-110 final project. This website presents our research, analysis, and findings for a course project at Davidson College. If you have questions about our research question, data sources, methods, or results, feel free to reach out.*
+
+# Contact Information
+
+## Project Authors
+
+### Jonathan Arenas
+
+-   Davidson College, Class of 2029
+
+    📧 Email: joarenas\@davidson.edu
+
+<br>
+
+## Diana Lazaro
+
+-   Davidson College, Class of 2029
+
+    📧 Email: dilazaro\@davidson.edu

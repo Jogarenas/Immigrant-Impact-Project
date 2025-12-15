@@ -1,5 +1,101 @@
 ---
 title: "Research Question Process"
-description: "About the project authors"
+description: "By: Jonathan Arenas and Diana Lazaro"
 format: html
 ---
+
+# Project Proposal
+
+### Jonathan’s Idea
+
+-   How have current policy changes regarding immigration affected job market participation / social capital in cities with a high immigrant population?
+
+### Diana’s idea
+
+-   How have immigrant hires affected California’s pay rate and economic state since 2020?
+
+### Compromise Question
+
+-   What is the effect of having high-immigrant populations in a city, and how have current immigration policy changes affected the social capital and employment participation in these areas?
+
+    -   Problems:
+
+    -   Very ambiguous
+
+    -   Not specific.
+
+    -   Asked 2 questions instead of one
+
+## Revised Question 1
+
+-   How has the implementation of recent U.S immigration policy changes under the new Trump administration affected social capital and employment participation in cities with the 20 highest immigrant populations?
+
+    -   Reasoning:
+
+    -   Specificity: Recent changes under the trump administration, in cities with high immigrant populations.
+
+    -   Target Population: Top 20 cities with the highest immigrant populations
+
+## Revised Question 2
+
+-   How have major immigration policy actions under Trump’s first and second terms influenced social capital and labor-market outcomes in U.S metropolitan areas with the largest immigrant populations?
+
+-   (Labor-market outcomes include: employment rates and labor-force participation)
+
+    -   Reasoning:
+
+    -   This question provides a bigger range of time from which we can collect data from as it would be difficult to have any meaningful data from Trump’s new term only.
+
+    -   Not limiting our research to cities only allows for a bigger scope of data to be analyzed, as there are high numbers of immigrants who live in suburbs around major cities who would otherwise not be included in our data.
+
+        -   Problem:
+
+        -   Although this question is more specific and covers a broader range, it still has some issues, like the fact that it is difficult to measure social capital as a variable. Social capital can mean many different things so we will have to establish a singular one that we can focus on for the research.
+
+## Final Question
+
+-   “How do U.S. Metropolitan areas with high immigrant populations differ from those with low immigrant populations in terms of social capital, labor-market participation and economic outcomes?”
+
+-   (Labor-market outcomes still include: employment rate and labor-force participation)
+
+    -   Reasoning: It was very hard to find data for changes that have been caused under Trump’s administration, as it has been under a year since he has been in office. This question allows us to focus on communities that have been building up data for decades, instead of simply focusing on a very small amount of data for changes that have not even seen their full dramatic change just yet.
+
+    -   Metropolitan areas
+
+        -   Problem:
+
+        -   We believe that this is our best and final question, although we may have problems with it in the future, as it stands, it is our best version of the question.
+
+## Data
+
+1.  Population and Employment Data
+
+    1.  <https://www.census.gov/library/visualizations/interactive/foreign-born-population-2018-2022.html> (This is the link to a map visualization which divides the U.S. by states and provides information on the foreign-born population)
+
+        1.  Can’t exactly find the database from which the information that is displayed on the website is being taken, need help finding where to find the raw data. 
+
+    2.  <https://www.migrationpolicy.org/programs/data-hub/charts/us-immigrant-population-metropolitan-area#:~:text=Source%3A> (Link to another map with information of immigrant populations divided by metropolitan areas)
+
+        1.  No access to the data from which the map is being made with.
+
+    3.  <https://www.migrationpolicy.org/programs/data-hub/state-immigration-data-profiles> (More in-depth information on each state’s different immigrant population’s and other information, including their age range, median income range, and race.)
+
+        1.  Is not divided by metropolitan area but instead by states.
+
+    4.  <https://www.bls.gov/news.release/pdf/forbrn.pdf#:~:text=the%20jobless%20rate%20for%20the,continued%20to%20account%20for%20nearly> (Data that focuses on foreign-born workers, divided on different factors like age, and race)
+
+        1.  Data is provided in a pdf, not an excel sheet from which we could easily extract the observation using R’s readxl.
+
+2.  Social Capital Data
+
+    1.  <https://www.jec.senate.gov/public/index.cfm/republicans/2018/4/the-geography-of-social-capital-in-america#:~:text=The%20Social%20Capital%20Project%20is,to%20address%20the%20country%E2%80%99s%20needs> (Data from congress with different “social capital” measures.) This website does provide an excel file from which we can extract the data from!!
+
+    2.  <https://opportunityinsights.org/data/#:~:text=Opportunity%20Atlas%20Explore%20Neighborhood,Solutions%20to%20Your%20Community%E2%80%99s%20Challenges> (Data with lots of different measures, does include two different datasets which are for social capital which are divided on different levels, lille counties, states, highschools, and colleges)
+
+        1.  Not sure about the about this websites authoritative’s quality.
+
+    3.   <https://www.jec.senate.gov/public/index.cfm/republicans/sci/> (Map that has a social capital index for every state and county in the US. Published by the U.S. Senate.)
+
+        1.  Great information, but no raw data to use from what I saw on the website.
+
+-   We still need more sources for our project but we believe that what we have so far is a good starting point for our proposal. Excited to hear your thoughts Professor Benbow!

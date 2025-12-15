@@ -1,8 +1,0 @@
----
-title: "presentation"
-author: 
-  - "jfidsonf" 
-  - "djflsk"
-format: revealjs
----
-

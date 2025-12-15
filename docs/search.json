@@ -1,212 +1,205 @@
 [
   {
-    "objectID": "presentation.html#how-immigrant-populations-shape-u.s.-metropolitan-outcomes",
-    "href": "presentation.html#how-immigrant-populations-shape-u.s.-metropolitan-outcomes",
-    "title": "Immigrant Impact on the US",
-    "section": "How Immigrant Populations Shape U.S. Metropolitan Outcomes",
-    "text": "How Immigrant Populations Shape U.S. Metropolitan Outcomes\nDiana Lazaro & Jonathan Arenas CSC 110- Davidson College w image\nRQ- How do U.S Metropolitan areas with high immigrant populations differ from those with low immigrant populations in terms of labor market participation, economic outcomes, and urban quality of life?\nRQ - How do U.S. Metropolitan areas with high immigrant areas"
+    "objectID": "Final_Project_Eda.html",
+    "href": "Final_Project_Eda.html",
+    "title": "Final Project EDA",
+    "section": "",
+    "text": "Show Codelibrary(readxl)\nlibrary(tidyverse)\nlibrary(tidycensus)\nlibrary(ggplot2)\nlibrary(skimr)\n\n\n\nShow Codesocial_capital &lt;- read_excel(\"data/Social Capital Project Social Capital Index Data.xlsx\", sheet = \"County Index\", skip = 2)\n\ncounty_benchmarks &lt;- read_excel(\"data/Social Capital Project Social Capital Index Data.xlsx\", sheet = \"County Benchmarks\", skip = 2)\n\nextra_vars &lt;- get_acs(\n  geography = \"metropolitan statistical area/micropolitan statistical area\",\n  variables = c(\n    \"median_income\"      = \"B19013_001\",\n    \"bachelor_plus\"      = \"B15003_022\",\n    \"poverty_pop\"        = \"B17001_002\",\n    \"total_poverty_base\" = \"B17001_001\"\n  ),\n  year = 2022,\n  survey = \"acs1\"\n)\nextra_data &lt;- extra_vars |&gt;\n  pivot_wider(id_cols = c(\"NAME\", \"GEOID\"),\n              names_from  = \"variable\",\n              values_from = \"estimate\") |&gt;\n  mutate(poverty_rate = (poverty_pop / total_poverty_base) * 100)\n\n\n\nShow Codeacs_data &lt;- get_acs(\n  geography = \"metropolitan statistical area/micropolitan statistical area\",\n  variables = c(\"foreign_born\" = \"B05002_013E\",\n                \"total_pop\"    = \"B01003_001E\",\n                \"employed\"     = \"B23025_004E\",\n                \"labor_force\"  =  \"B23025_002E\"\n                ), \n  year      = 2022, \n  survey    = \"acs1\"\n) \n\n\nacs_data_final &lt;- acs_data |&gt; \n  pivot_wider(  \n    id_cols = c(NAME, GEOID), \n    names_from = variable,\n    values_from = estimate\n  ) |&gt;\n  distinct(NAME, .keep_all = TRUE)  |&gt;\n  rename(c(\"foreign_born\"      = \"B05002_013\",\n                \"total_pop\"    = \"B01003_001\",\n                \"employed\"     = \"B23025_004\",\n                \"labor_force\"  =  \"B23025_002\"\n                ))\n\nacs_data_final &lt;- acs_data_final |&gt;\n  mutate(\n    immigrant_share = (foreign_born / total_pop) * 100,\n    employment_rate = (employed / labor_force) * 100\n  )\nacs_final &lt;- acs_data_final |&gt;\n  left_join(extra_data, by = \"GEOID\")\n\n\n\nShow Codesocial_capital_join &lt;- social_capital |&gt;\nleft_join(county_benchmarks, by = \"FIPS Code\") |&gt;\n  \nrename_with(~ gsub(\"\\\\.y$\", \"\", .), ends_with(c(\".x\",\".y\")))\n\n\n\n\n\nShow Codeggplot(data  = acs_final,\n       aes(x = poverty_rate)) +\n       geom_histogram(bins = 25, ifll = \"skyblue\", color = \"white\")\n\n\n\n\n\n\n\n\nShow Codeggplot(data  = acs_final,\n       aes(x = immigrant_share)) +\n       geom_histogram(bins = 25, ifll = \"skyblue\", color = \"white\") \n\n\n\n\n\n\n\n\nShow Codeggplot(data = acs_final,\n      aes(x = employment_rate)) +\n      geom_histogram(bins = 25, fill = \"seagreen\", color = \"white\")\n\n\n\n\n\n\n\n\nShow Codeggplot(data = social_capital,\n       aes(x = `County-Level Index`)) +\n  geom_histogram(bins = 25, fill = \"lightcoral\") \n\n\n\n\n\n\n\n\nShow Codeggplot(data = social_capital,\n    aes(x = `Community Health`)) + \n    geom_histogram(bins = 25, fill = \"seagreen\")\n\n\n\n\n\n\n\n\n\nShow Codeggplot(data = social_capital_join, aes(x = `County-Level Index`, y = `Median household income`)) +\ngeom_point(alpha = 0.4) +\ngeom_density2d()\n\n\n\n\n\n\nShow Codelabs(title = \"Relationship Between Social Capital and Income\",\nx = \"Social Capital Index\", y = \"Median Income\")\n\n$x\n[1] \"Social Capital Index\"\n\n$y\n[1] \"Median Income\"\n\n$title\n[1] \"Relationship Between Social Capital and Income\"\n\nattr(,\"class\")\n[1] \"labels\"\n\n\n\n\nShow Codeggplot(data = social_capital_join,\n aes(x = `Poverty rate`,\n     y = `% foreign born`)) +\n  geom_point(color = \"dodgerblue\") \n\n\n\n\n\n\n\ntop 10 MAs with highest foreign born populations\n\nShow Codetop10 &lt;- social_capital_join |&gt;\n  arrange(desc(`% foreign born`)) |&gt;\n  slice(1:10)\n\nggplot(top10,\n aes(x = reorder(`County, State.x`, `% foreign born`),\n  y = `% foreign born`)) +\n  geom_segment(aes(\n    xend = `County, State.x`,\n    y = 0,\n    yend = `% foreign born`),\n    color = \"gray\") +\n  geom_point(size = 4, color = \"dodgerblue\") +\n  coord_flip() +\n  labs(title = \"Top 10 Metros by Immigrant Share\", x = \"Metro Area\", y = \"Immigrant Share (%)\") +\n  theme_minimal()\n\n\n\n\n\n\n\n\n\nShow Codeggplot(data = county_benchmarks, aes(x = `Net migration`, y = `% foreign born`)) +\n  geom_point(alpha = 0.7) +\n  geom_smooth(method = \"lm\", se = FALSE, color = \"purple\") +\n  labs(title = \"Relationship Between Net Migration and % Foreign Born\",\n    x = \"Net Migration\", y = \"% Foreign Born\")\n\n\n\n\n\n\n\n\nShow Codetop10 &lt;- acs_final %&gt;%\n  mutate(immigrant_share = (foreign_born / total_pop) * 100) %&gt;%\n  arrange(desc(immigrant_share)) %&gt;%\n  slice(1:10)\n\n\n\nShow Codeggplot(top10, aes\n       (x = reorder(substr(NAME.x,1,10), foreign_born),\n        y = foreign_born)) +\n  geom_col(fill = \"steelblue\") +\n  coord_flip() +\n  labs(title = \"Top 10 U.S. MAs by Immigrants\",\n       x = \"MA\", y = \"Foreign-Born Population\")\n\n\n\n\n\n\n\n\nShow Codetop10_long &lt;- top10 |&gt;\n  select(NAME.x, total_pop, foreign_born) |&gt;\n  pivot_longer(\n    cols      = c(total_pop, foreign_born),\n    names_to  = \"type\",\n    values_to = \"population\")\n\nggplot(data = top10_long, aes(\n  x = reorder(substr(NAME.x,1,10), population),\n  y = population, fill = type)) +\n  geom_col(position = \"dodge\") +\n  coord_flip() +\n  labs(title = \"Total vs. Foreign-Born Population\",\n       x = \"MA\", y = \"Population\") +\n  scale_fill_manual(values = c(\"steelblue\", \"gray70\"), labels = c(\"Foreign-Born\", \"Total\"))\n\n\n\n\n\n\n\n\nShow Codeggplot(data = top10, aes(\n  x = reorder(substr(NAME.x,1,10), immigrant_share),\n  y = immigrant_share)) +\n  geom_col(fill = \"lightseagreen\") +\n  coord_flip() +\n  labs(title = \"Immigrant Share of Population\",\n       x = \"County\", y = \"Immigrant Share (%)\")\n\n\n\n\n\n\n\n\nShow Codeggplot(data = top10, aes(\n  x = foreign_born,\n  y = employment_rate,\n  size = total_pop)) +\n  geom_point(alpha = 0.7, color = \"darkred\") +\n  geom_smooth(se = FALSE) +\n  scale_size(range = c(3, 10)) +\n  labs(title = \"Foreign-Born Population vs. Employment Rate\",\n       x = \"Foreign-Born Population\",\n       y = \"Employment Rate (%)\")\n\n\n\n\n\n\n\n\nShow Codelibrary(reshape2)\n\nheat_data &lt;- top10 |&gt;\n  select(NAME.x, immigrant_share, employment_rate, median_income, poverty_rate) |&gt;\n  melt(id.vars = \"NAME.x\") |&gt;\n  group_by(variable) |&gt;\n  mutate(scaled_value = scale(value))\n\nggplot(heat_data,\n       aes(\n         x = variable,\n         y = reorder(substr(NAME.x,1,10), scaled_value),\n         fill = scaled_value)) +\n  geom_tile(color = \"white\") +\n  scale_fill_gradient(low = \"white\",\n                      high = \"darkblue\") +\n  labs(title = \"Socioeconomic Characteristics of Top 10 MAs\",\n       x = \"Variable\",\n       y = \"MA\")"
   },
   {
-    "objectID": "presentation.html#why-research-immigration-right-now-slide-1-intro-to-topic-and-information",
-    "href": "presentation.html#why-research-immigration-right-now-slide-1-intro-to-topic-and-information",
-    "title": "Immigrant Impact on the US",
-    "section": "Why Research Immigration Right Now? (SLIDE 1, INTRO TO TOPIC AND INFORMATION)",
-    "text": "Why Research Immigration Right Now? (SLIDE 1, INTRO TO TOPIC AND INFORMATION)\n\nCurrent Primary Driver of U.S. population change\nGeographic Concentration\nForeign-born residents now account for 1 in 7 people in the U.S.\nThe societal impact of immigration as a whole\n\nOur Motivation\n-We wanted to evaluate: Do places with more immigrants actually struggle more, or do they perform just as well—or better?\n-Instead of focusing on recent Trump-era policy changes (too little data), we study long-term patterns using decades of ACS and economic data.\nGoal: Use data to challenge misconceptions and show immigrants can strengthen communities.\nSource: Visual Capitalist, “What Share of Each State’s Population Is Foreign Born,” 2024. https://www.visualcapitalist.com/cp/share-of-state-populations-foreign-born/"
+    "objectID": "Final_Project_Eda.html#what-type-of-variation-occurs-within-my-variables",
+    "href": "Final_Project_Eda.html#what-type-of-variation-occurs-within-my-variables",
+    "title": "Final Project EDA",
+    "section": "",
+    "text": "Show Codeggplot(data  = acs_final,\n       aes(x = poverty_rate)) +\n       geom_histogram(bins = 25, ifll = \"skyblue\", color = \"white\")\n\n\n\n\n\n\n\n\nShow Codeggplot(data  = acs_final,\n       aes(x = immigrant_share)) +\n       geom_histogram(bins = 25, ifll = \"skyblue\", color = \"white\") \n\n\n\n\n\n\n\n\nShow Codeggplot(data = acs_final,\n      aes(x = employment_rate)) +\n      geom_histogram(bins = 25, fill = \"seagreen\", color = \"white\")\n\n\n\n\n\n\n\n\nShow Codeggplot(data = social_capital,\n       aes(x = `County-Level Index`)) +\n  geom_histogram(bins = 25, fill = \"lightcoral\") \n\n\n\n\n\n\n\n\nShow Codeggplot(data = social_capital,\n    aes(x = `Community Health`)) + \n    geom_histogram(bins = 25, fill = \"seagreen\")"
   },
   {
-    "objectID": "presentation.html#data-sourcesslide-2-focuses-on-the-data-that-we-have",
-    "href": "presentation.html#data-sourcesslide-2-focuses-on-the-data-that-we-have",
-    "title": "Immigrant Impact on the US",
-    "section": "Data Sources(SLIDE 2, FOCUSES ON THE DATA THAT WE HAVe)",
-    "text": "Data Sources(SLIDE 2, FOCUSES ON THE DATA THAT WE HAVe)\n\nACS 2023 and ACS 2024: immigrant share, employment, income, poverty BLS labor-force trends\nSocial Capital Project Long-term metro trends (10–20 years)\nSocial Capital Atlas: Grouping method: High immigrant metros: top 25% Low immigrant metros: bottom 25%"
+    "objectID": "Final_Project_Eda.html#what-type-of-covariation-occurs-between-my-variables",
+    "href": "Final_Project_Eda.html#what-type-of-covariation-occurs-between-my-variables",
+    "title": "Final Project EDA",
+    "section": "",
+    "text": "Show Codeggplot(data = social_capital_join, aes(x = `County-Level Index`, y = `Median household income`)) +\ngeom_point(alpha = 0.4) +\ngeom_density2d()\n\n\n\n\n\n\nShow Codelabs(title = \"Relationship Between Social Capital and Income\",\nx = \"Social Capital Index\", y = \"Median Income\")\n\n$x\n[1] \"Social Capital Index\"\n\n$y\n[1] \"Median Income\"\n\n$title\n[1] \"Relationship Between Social Capital and Income\"\n\nattr(,\"class\")\n[1] \"labels\""
   },
   {
-    "objectID": "presentation.html#eda",
-    "href": "presentation.html#eda",
-    "title": "Immigrant Impact on the US",
-    "section": "EDA",
-    "text": "EDA\n\nImmigrant Share and Employment Rate\n\n\n\n\n\n\n\n\n\n\n\nImmigrant Share vs Median Income\n\n\n\n\n\n\n\n\n\n\nInterpretation: -This visualization shows a clear positive relationship between the share of immigrants in a metropolitan area and the area’s median household income. Rather than reducing wages, a common political claim, the data suggests that metros with larger immigrant populations actually experience higher overall income levels.\nImmigrant Share and Median Wages\n\n\n\n\n\n\n\n\n\nThis visualization reveals that metropolitan areas with higher immigrant populations have, on average, higher median household incomes, but with a greater variance.\nWage Gaps Visualization"
+    "objectID": "Final_Project_Eda.html#visualization-with-top-10-metros",
+    "href": "Final_Project_Eda.html#visualization-with-top-10-metros",
+    "title": "Final Project EDA",
+    "section": "",
+    "text": "Show Codeggplot(data = social_capital_join,\n aes(x = `Poverty rate`,\n     y = `% foreign born`)) +\n  geom_point(color = \"dodgerblue\") \n\n\n\n\n\n\n\ntop 10 MAs with highest foreign born populations\n\nShow Codetop10 &lt;- social_capital_join |&gt;\n  arrange(desc(`% foreign born`)) |&gt;\n  slice(1:10)\n\nggplot(top10,\n aes(x = reorder(`County, State.x`, `% foreign born`),\n  y = `% foreign born`)) +\n  geom_segment(aes(\n    xend = `County, State.x`,\n    y = 0,\n    yend = `% foreign born`),\n    color = \"gray\") +\n  geom_point(size = 4, color = \"dodgerblue\") +\n  coord_flip() +\n  labs(title = \"Top 10 Metros by Immigrant Share\", x = \"Metro Area\", y = \"Immigrant Share (%)\") +\n  theme_minimal()"
   },
   {
-    "objectID": "presentation.html#analysis-interpretation",
-    "href": "presentation.html#analysis-interpretation",
-    "title": "Immigrant Impact on the US",
-    "section": "Analysis + Interpretation",
-    "text": "Analysis + Interpretation\nInterpretation: Social capital remains stable across immigrant levels, not providing any evidence that immigrants weaken community cohesion rather through the mostly flat line, it shows that it stabilizes it. When thinking about society we can see that immigrants rather build community through participation in schools, churches, and community organizations creating and supporting businesses."
+    "objectID": "Final_Project_Eda.html#covariation-between-net-migration-and-foreign-born-employement-rate.-to-show-the-rate-migrants-are-reproducing-at",
+    "href": "Final_Project_Eda.html#covariation-between-net-migration-and-foreign-born-employement-rate.-to-show-the-rate-migrants-are-reproducing-at",
+    "title": "Final Project EDA",
+    "section": "",
+    "text": "Show Codeggplot(data = county_benchmarks, aes(x = `Net migration`, y = `% foreign born`)) +\n  geom_point(alpha = 0.7) +\n  geom_smooth(method = \"lm\", se = FALSE, color = \"purple\") +\n  labs(title = \"Relationship Between Net Migration and % Foreign Born\",\n    x = \"Net Migration\", y = \"% Foreign Born\")\n\n\n\n\n\n\n\n\nShow Codetop10 &lt;- acs_final %&gt;%\n  mutate(immigrant_share = (foreign_born / total_pop) * 100) %&gt;%\n  arrange(desc(immigrant_share)) %&gt;%\n  slice(1:10)\n\n\n\nShow Codeggplot(top10, aes\n       (x = reorder(substr(NAME.x,1,10), foreign_born),\n        y = foreign_born)) +\n  geom_col(fill = \"steelblue\") +\n  coord_flip() +\n  labs(title = \"Top 10 U.S. MAs by Immigrants\",\n       x = \"MA\", y = \"Foreign-Born Population\")\n\n\n\n\n\n\n\n\nShow Codetop10_long &lt;- top10 |&gt;\n  select(NAME.x, total_pop, foreign_born) |&gt;\n  pivot_longer(\n    cols      = c(total_pop, foreign_born),\n    names_to  = \"type\",\n    values_to = \"population\")\n\nggplot(data = top10_long, aes(\n  x = reorder(substr(NAME.x,1,10), population),\n  y = population, fill = type)) +\n  geom_col(position = \"dodge\") +\n  coord_flip() +\n  labs(title = \"Total vs. Foreign-Born Population\",\n       x = \"MA\", y = \"Population\") +\n  scale_fill_manual(values = c(\"steelblue\", \"gray70\"), labels = c(\"Foreign-Born\", \"Total\"))\n\n\n\n\n\n\n\n\nShow Codeggplot(data = top10, aes(\n  x = reorder(substr(NAME.x,1,10), immigrant_share),\n  y = immigrant_share)) +\n  geom_col(fill = \"lightseagreen\") +\n  coord_flip() +\n  labs(title = \"Immigrant Share of Population\",\n       x = \"County\", y = \"Immigrant Share (%)\")\n\n\n\n\n\n\n\n\nShow Codeggplot(data = top10, aes(\n  x = foreign_born,\n  y = employment_rate,\n  size = total_pop)) +\n  geom_point(alpha = 0.7, color = \"darkred\") +\n  geom_smooth(se = FALSE) +\n  scale_size(range = c(3, 10)) +\n  labs(title = \"Foreign-Born Population vs. Employment Rate\",\n       x = \"Foreign-Born Population\",\n       y = \"Employment Rate (%)\")\n\n\n\n\n\n\n\n\nShow Codelibrary(reshape2)\n\nheat_data &lt;- top10 |&gt;\n  select(NAME.x, immigrant_share, employment_rate, median_income, poverty_rate) |&gt;\n  melt(id.vars = \"NAME.x\") |&gt;\n  group_by(variable) |&gt;\n  mutate(scaled_value = scale(value))\n\nggplot(heat_data,\n       aes(\n         x = variable,\n         y = reorder(substr(NAME.x,1,10), scaled_value),\n         fill = scaled_value)) +\n  geom_tile(color = \"white\") +\n  scale_fill_gradient(low = \"white\",\n                      high = \"darkblue\") +\n  labs(title = \"Socioeconomic Characteristics of Top 10 MAs\",\n       x = \"Variable\",\n       y = \"MA\")"
   },
   {
-    "objectID": "presentation.html#conclusion",
-    "href": "presentation.html#conclusion",
-    "title": "Immigrant Impact on the US",
-    "section": "Conclusion",
-    "text": "Conclusion\n\nHigh-immigrant metropolitan populations correlate to higher median incomes and a strong labor market\nSocial capital stability\nGeographic concentration of Immigrant populations"
-  },
-  {
-    "objectID": "presentation.html#why-research-immigration-now",
-    "href": "presentation.html#why-research-immigration-now",
-    "title": "Immigrant Impact on the US",
-    "section": "Why Research Immigration Now?",
-    "text": "Why Research Immigration Now?\n\n\n\nPrimary Driver: Immigration is the leading factor of U.S. population change.\nThe Scale: Foreign-born residents are 1 in 7 people in the U.S.\nThe Goal: To analyze whether foreign-born populations take away from native opportunities or wages\n\n\n\n\n\nKey Stat\n\n\nImmigrants make up 14% of the US population"
-  },
-  {
-    "objectID": "presentation.html#how-do-u.s.-metropolitan-areas-with-high-immigrant-populations-differ-from-those-with-low-immigrant-populations",
-    "href": "presentation.html#how-do-u.s.-metropolitan-areas-with-high-immigrant-populations-differ-from-those-with-low-immigrant-populations",
-    "title": "Immigrant Impact on the US",
-    "section": "How do U.S. Metropolitan areas with high immigrant populations differ from those with low immigrant populations",
-    "text": "How do U.S. Metropolitan areas with high immigrant populations differ from those with low immigrant populations\nWe Analyze:\n\nLabor Market Participation\nEconomic Outcomes\nUrban Quality of Life"
-  },
-  {
-    "objectID": "presentation.html#immigrant-share-vs-median-income",
-    "href": "presentation.html#immigrant-share-vs-median-income",
-    "title": "Immigrant Impact on the US",
-    "section": "Immigrant Share vs Median Income",
-    "text": "Immigrant Share vs Median Income\n\n\n\n\n\n\n\n\n\nInterpretation: -This visualization shows a clear positive relationship between the share of immigrants in a metropolitan area and the area’s median household income. Rather than reducing wages, a common political claim, the data suggests that metros with larger immigrant populations actually experience higher overall income levels.\nImmigrant Share and Median Wages\n\n\n\n\n\n\n\n\n\nThis visualization reveals that metropolitan areas with higher immigrant populations have, on average, higher median household incomes, but with a greater variance.\nWage Gaps Visualization"
-  },
-  {
-    "objectID": "presentation.html#foreign-born-vs-native-born-lfp",
-    "href": "presentation.html#foreign-born-vs-native-born-lfp",
-    "title": "Immigrant Impact on the US",
-    "section": "Foreign Born vs Native Born LFP",
-    "text": "Foreign Born vs Native Born LFP\n\n\nForeign Born LFP is higher in most Interpretation: - This visualization shows a positive relationship between the share of immigrants in a metropolitan area and the area’s median household income. Rather than reducing wages, a common political claim, the data suggests that metros with larger immigrant populations actually experience higher overall income levels."
-  },
-  {
-    "objectID": "presentation.html#data-sources",
-    "href": "presentation.html#data-sources",
-    "title": "Immigrant Impact on the US",
-    "section": "Data Sources",
-    "text": "Data Sources\n\n\n\nACS 2023: immigrant share, employment, income, total population.\nPUMS data: Micro data; the individual survey responses to the ACS\nSocial Capital Atlas: Social capital (economic connectedness)\n\n\n\n\n\nLibraries Used\n\n\ntidyverse, tidycensus, tmap, gt"
-  },
-  {
-    "objectID": "presentation.html#immigrant-share-and-median-wages",
-    "href": "presentation.html#immigrant-share-and-median-wages",
-    "title": "Immigrant Impact on the US",
-    "section": "Immigrant Share and Median Wages",
-    "text": "Immigrant Share and Median Wages\n\n\n\n\n\n\n\n\n\n\n\n\n\nPositive Correlation\nGreater Variance\nHigher Median Household Income"
-  },
-  {
-    "objectID": "presentation.html#wage-gaps-visualization",
-    "href": "presentation.html#wage-gaps-visualization",
-    "title": "Immigrant Impact on the US",
-    "section": "Wage Gaps Visualization",
-    "text": "Wage Gaps Visualization\n\n\nWe see a persistent wage gap, even though immigrants work at a higher % in these sectors when compared to native-born workers."
-  },
-  {
-    "objectID": "presentation.html#sector-concentration-foreign-born-vs-native-born",
-    "href": "presentation.html#sector-concentration-foreign-born-vs-native-born",
-    "title": "Immigrant Impact on the US",
-    "section": "Sector concentration, foreign-born vs native-born",
-    "text": "Sector concentration, foreign-born vs native-born\n\n\n\n\n\n\n\n\n\n\n\n\n\nFilling the Gap: Immigrants fill labor shortages in fundamental manual labor jobs.\nSpecialization: Native-born workers concentrate in higher-wage, professional industries.\nBalance: This creates a complementary economy rather than a competitive one."
-  },
-  {
-    "objectID": "presentation.html#economic-connectedness-and-median-household-income",
-    "href": "presentation.html#economic-connectedness-and-median-household-income",
-    "title": "Immigrant Impact on the US",
-    "section": "Economic Connectedness and Median Household Income",
-    "text": "Economic Connectedness and Median Household Income\n\n\n\n\n\n\n\n\n\n\n\n\n\nHigher immigrant share linked to higher household incomes\nForeign-born communities concentrated in high-income but low-connected areas\nSocial capital does not decline as immigrant share rises"
-  },
-  {
-    "objectID": "presentation.html#immigrant-hubs",
-    "href": "presentation.html#immigrant-hubs",
-    "title": "Immigrant Impact on the US",
-    "section": "Immigrant “Hubs”",
-    "text": "Immigrant “Hubs”"
-  },
-  {
-    "objectID": "presentation.html#rq-how-do-u.s.-metropolitan-areas-with-high-immigrant-populations-differ-from-those-with-low-immigrant-populations",
-    "href": "presentation.html#rq-how-do-u.s.-metropolitan-areas-with-high-immigrant-populations-differ-from-those-with-low-immigrant-populations",
+    "objectID": "slides.html#rq-how-do-u.s.-metropolitan-areas-with-high-immigrant-populations-differ-from-those-with-low-immigrant-populations",
+    "href": "slides.html#rq-how-do-u.s.-metropolitan-areas-with-high-immigrant-populations-differ-from-those-with-low-immigrant-populations",
     "title": "Immigrant Impact on the US",
     "section": "RQ: How do U.S. Metropolitan areas with high immigrant populations differ from those with low immigrant populations?",
     "text": "RQ: How do U.S. Metropolitan areas with high immigrant populations differ from those with low immigrant populations?\nWe Analyzed:\n\nLabor Market Participation\nEconomic Outcomes\nUrban Quality of Life"
   },
   {
-    "objectID": "presentation.html#future-work",
-    "href": "presentation.html#future-work",
+    "objectID": "slides.html#why-research-immigration-now",
+    "href": "slides.html#why-research-immigration-now",
     "title": "Immigrant Impact on the US",
-    "section": "Future Work",
-    "text": "Future Work\n\nExamine full ACS 2024–2025\nExplore how immigration may affect educational systems\nAnalyze how recent policy changes may affect high immigrant population metro areas\n\n\n\n\n\n\nData Science & Society"
+    "section": "Why Research Immigration Now?",
+    "text": "Why Research Immigration Now?\n\n\n\nPrimary Driver: Immigration is the leading factor of U.S. population change.\nThe Scale: Foreign-born residents are 1 in 7 people in the U.S.\nThe Goal: To analyze whether foreign-born populations take away from native opportunities or wages\n\n\n\n\n\nKey Stat\n\n\nImmigrants make up 14% of the US population"
   },
   {
-    "objectID": "presentation.html#the-concept-of-complementarity",
-    "href": "presentation.html#the-concept-of-complementarity",
+    "objectID": "slides.html#data-sources",
+    "href": "slides.html#data-sources",
     "title": "Immigrant Impact on the US",
-    "section": "The Concept of Complementarity",
-    "text": "The Concept of Complementarity\n\n\n\n\n\nflowchart LR\n  A[Immigrants] --&gt;|Fill Foundational Roles| B(Construction / Service)\n  C[Native Born] --&gt;|Specialize| D(Management / Tech)\n  B --&gt; E{Economic Growth}\n  D --&gt; E\n  style A fill:#FF6B6B,stroke:#333,stroke-width:2px,color:black\n  style C fill:#4ECDC4,stroke:#333,stroke-width:2px,color:black\n  style E fill:#ffffff,stroke:#333,stroke-width:4px,color:black\n\n\n\n\n\n\n\nEconomic Strength\nNon-competing Skills\nDiversified Specializations that complement each other\nSimilar wages at higher education levels"
+    "section": "Data Sources",
+    "text": "Data Sources\n\n\n\nACS 2023: immigrant share, employment, income, total population.\nPUMS data: Micro data; the individual survey responses to the ACS\nSocial Capital Atlas: Social capital (economic connectedness)\n\n\n\n\n\nLibraries Used\n\n\ntidyverse, tidycensus, tmap, gt"
   },
   {
-    "objectID": "presentation.html#immigrant-share-and-median-wages-1",
-    "href": "presentation.html#immigrant-share-and-median-wages-1",
+    "objectID": "slides.html#immigrant-share-and-median-wages",
+    "href": "slides.html#immigrant-share-and-median-wages",
     "title": "Immigrant Impact on the US",
     "section": "Immigrant Share and Median Wages",
     "text": "Immigrant Share and Median Wages\n\n\n\n\n\n\n\n\n\n\n\n\n\nPositive Correlation\nGreater Variance\nHigher Median Household Income"
   },
   {
+    "objectID": "slides.html#wage-gaps-visualization",
+    "href": "slides.html#wage-gaps-visualization",
+    "title": "Immigrant Impact on the US",
+    "section": "Wage Gaps Visualization",
+    "text": "Wage Gaps Visualization\n\n\nWe see a persistent wage gap, even though immigrants work at a higher % in these sectors when compared to native-born workers."
+  },
+  {
+    "objectID": "slides.html#sector-concentration-foreign-born-vs-native-born",
+    "href": "slides.html#sector-concentration-foreign-born-vs-native-born",
+    "title": "Immigrant Impact on the US",
+    "section": "Sector concentration, foreign-born vs native-born",
+    "text": "Sector concentration, foreign-born vs native-born\n\n\n\n\n\n\n\n\n\n\n\n\n\nFilling the Gap: Immigrants fill labor shortages in fundamental manual labor jobs.\nSpecialization: Native-born workers concentrate in higher-wage, professional industries.\nBalance: This creates a complementary economy rather than a competitive one."
+  },
+  {
+    "objectID": "slides.html#economic-connectedness-and-median-household-income",
+    "href": "slides.html#economic-connectedness-and-median-household-income",
+    "title": "Immigrant Impact on the US",
+    "section": "Economic Connectedness and Median Household Income",
+    "text": "Economic Connectedness and Median Household Income\n\n\n\n\n\n\n\n\n\n\n\n\n\nHigher immigrant share linked to higher household incomes\nForeign-born communities concentrated in high-income but low-connected areas\nSocial capital does not decline as immigrant share rises"
+  },
+  {
+    "objectID": "slides.html#the-concept-of-complementarity",
+    "href": "slides.html#the-concept-of-complementarity",
+    "title": "Immigrant Impact on the US",
+    "section": "The Concept of Complementarity",
+    "text": "The Concept of Complementarity\n\n\n\n\n\nflowchart LR\n  A[Immigrants] --&gt;|Fill Foundational Roles| B(Construction / Service)\n  C[Native Born] --&gt;|Specialize| D(Management / Tech)\n  B --&gt; E{Economic Growth}\n  D --&gt; E\n  style A fill:#FF6B6B,stroke:#333,stroke-width:2px,color:black\n  style C fill:#4ECDC4,stroke:#333,stroke-width:2px,color:black\n  style E fill:#ffffff,stroke:#333,stroke-width:4px,color:black\n\n\n\n\n\n\n\nEconomic Strength\nNon-competing Skills\nDiversified Specializations that complement each other\nSimilar wages at higher education levels"
+  },
+  {
+    "objectID": "slides.html#conclusion",
+    "href": "slides.html#conclusion",
+    "title": "Immigrant Impact on the US",
+    "section": "Conclusion",
+    "text": "Conclusion\n\nHigh-immigrant metropolitan populations correlate to higher median incomes and a strong labor market\nSocial capital stability\nGeographic concentration of Immigrant populations"
+  },
+  {
+    "objectID": "slides.html#future-work",
+    "href": "slides.html#future-work",
+    "title": "Immigrant Impact on the US",
+    "section": "Future Work",
+    "text": "Future Work\n\nExamine full ACS 2024–2025\nExplore how immigration may affect educational systems\nAnalyze how recent policy changes may affect high immigrant population metro areas\n\n\n\n\n\n\nData Science & Society"
+  },
+  {
+    "objectID": "contact.html",
+    "href": "contact.html",
+    "title": "Contact Us",
+    "section": "",
+    "text": "Thank you for your interest in our CSC-110 final project. This website presents our research, analysis, and findings for a course project at Davidson College. If you have questions about our research question, data sources, methods, or results, feel free to reach out."
+  },
+  {
+    "objectID": "contact.html#project-authors",
+    "href": "contact.html#project-authors",
+    "title": "Contact Us",
+    "section": "Project Authors",
+    "text": "Project Authors\n\nJonathan Arenas\n\nDavidson College, Class of 2029\n📧 Email: joarenas@davidson.edu"
+  },
+  {
+    "objectID": "contact.html#diana-lazaro",
+    "href": "contact.html#diana-lazaro",
+    "title": "Contact Us",
+    "section": "Diana Lazaro",
+    "text": "Diana Lazaro\n\nDavidson College, Class of 2029\n📧 Email: dilazaro@davidson.edu"
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "Overview of the project and its processes",
+    "section": "",
+    "text": "Diana Lazaro is a freshman at Davidson College expecting to major in Economics. Diana is from Outer Banks, North Carolina. When not\nJonathan Arwnas is a freshman at Davidson Collee expeccting to major in Computer Science. Jonathan is from Sparta, North Carolina."
+  },
+  {
     "objectID": "index.html",
     "href": "index.html",
-    "title": "Index",
+    "title": "The Immigrant Impact on the U.S.",
     "section": "",
-    "text": "Final Project EDA\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nImmigrant Impact on the US\n\n\n\n\n\n\nJonathan Arenas, Diana Lazaro\n\n\nDec 9, 2025\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nOverview of the project and its processes\n\n\nAbout the project authors\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nResearch Question Process\n\n\nAbout the project authors\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nThe Immigrant Impact\n\n\nBy: Jonathan Arenas and Diana Lazaro\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\npresentation\n\n\n\n\n\n\njfidsonf , djflsk\n\n\n\n\n\n\n\n\nNo matching items"
+    "text": "A data-driven investigation conducted for\nCSC-110: Data Science & Society\nThis website serves as the central hub for our final project in\nCSC-110: Data Science and Society.\nUsing metropolitan-level data, we explore how high immigrant populations relate to:\nAll data, analysis, and conclusions are accessible below."
+  },
+  {
+    "objectID": "index.html#project-components",
+    "href": "index.html#project-components",
+    "title": "The Immigrant Impact on the U.S.",
+    "section": "Project Components",
+    "text": "Project Components\n\nResearch Question\nOverview of our primary research question and hypotheses.\n→ Research Question\nExploratory Data Analysis\nData cleaning, visualizations, and descriptive statistics.\n→ EDA\nFinal Report\nFull analysis, results, and conclusions.\n→ Final Report\nPresentation\nSlides used for the final presentation.\n→ Presentation\nAbout\nInformation about the authors.\n→ About"
+  },
+  {
+    "objectID": "rq.html",
+    "href": "rq.html",
+    "title": "Research Question Process",
+    "section": "",
+    "text": "How have current policy changes regarding immigration affected job market participation / social capital in cities with a high immigrant population?\n\n\n\n\n\nHow have immigrant hires affected California’s pay rate and economic state since 2020?\n\n\n\n\n\nWhat is the effect of having high-immigrant populations in a city, and how have current immigration policy changes affected the social capital and employment participation in these areas?\n\nProblems:\nVery ambiguous\nNot specific.\nAsked 2 questions instead of one\n\n\n\n\n\n\nHow has the implementation of recent U.S immigration policy changes under the new Trump administration affected social capital and employment participation in cities with the 20 highest immigrant populations?\n\nReasoning:\nSpecificity: Recent changes under the trump administration, in cities with high immigrant populations.\nTarget Population: Top 20 cities with the highest immigrant populations\n\n\n\n\n\n\nHow have major immigration policy actions under Trump’s first and second terms influenced social capital and labor-market outcomes in U.S metropolitan areas with the largest immigrant populations?\n(Labor-market outcomes include: employment rates and labor-force participation)\n\nReasoning:\nThis question provides a bigger range of time from which we can collect data from as it would be difficult to have any meaningful data from Trump’s new term only.\nNot limiting our research to cities only allows for a bigger scope of data to be analyzed, as there are high numbers of immigrants who live in suburbs around major cities who would otherwise not be included in our data.\n\nProblem:\nAlthough this question is more specific and covers a broader range, it still has some issues, like the fact that it is difficult to measure social capital as a variable. Social capital can mean many different things so we will have to establish a singular one that we can focus on for the research.\n\n\n\n\n\n\n\n“How do U.S. Metropolitan areas with high immigrant populations differ from those with low immigrant populations in terms of social capital, labor-market participation and economic outcomes?”\n(Labor-market outcomes still include: employment rate and labor-force participation)\n\nReasoning: It was very hard to find data for changes that have been caused under Trump’s administration, as it has been under a year since he has been in office. This question allows us to focus on communities that have been building up data for decades, instead of simply focusing on a very small amount of data for changes that have not even seen their full dramatic change just yet.\nMetropolitan areas\n\nProblem:\nWe believe that this is our best and final question, although we may have problems with it in the future, as it stands, it is our best version of the question.\n\n\n\n\n\n\n\nPopulation and Employment Data\n\nhttps://www.census.gov/library/visualizations/interactive/foreign-born-population-2018-2022.html (This is the link to a map visualization which divides the U.S. by states and provides information on the foreign-born population)\n\nCan’t exactly find the database from which the information that is displayed on the website is being taken, need help finding where to find the raw data. \n\nhttps://www.migrationpolicy.org/programs/data-hub/charts/us-immigrant-population-metropolitan-area#:~:text=Source%3A (Link to another map with information of immigrant populations divided by metropolitan areas)\n\nNo access to the data from which the map is being made with.\n\nhttps://www.migrationpolicy.org/programs/data-hub/state-immigration-data-profiles (More in-depth information on each state’s different immigrant population’s and other information, including their age range, median income range, and race.)\n\nIs not divided by metropolitan area but instead by states.\n\nhttps://www.bls.gov/news.release/pdf/forbrn.pdf#:~:text=the%20jobless%20rate%20for%20the,continued%20to%20account%20for%20nearly (Data that focuses on foreign-born workers, divided on different factors like age, and race)\n\nData is provided in a pdf, not an excel sheet from which we could easily extract the observation using R’s readxl.\n\n\nSocial Capital Data\n\nhttps://www.jec.senate.gov/public/index.cfm/republicans/2018/4/the-geography-of-social-capital-in-america#:~:text=The%20Social%20Capital%20Project%20is,to%20address%20the%20country%E2%80%99s%20needs (Data from congress with different “social capital” measures.) This website does provide an excel file from which we can extract the data from!!\nhttps://opportunityinsights.org/data/#:~:text=Opportunity%20Atlas%20Explore%20Neighborhood,Solutions%20to%20Your%20Community%E2%80%99s%20Challenges (Data with lots of different measures, does include two different datasets which are for social capital which are divided on different levels, lille counties, states, highschools, and colleges)\n\nNot sure about the about this websites authoritative’s quality.\n\n https://www.jec.senate.gov/public/index.cfm/republicans/sci/ (Map that has a social capital index for every state and county in the US. Published by the U.S. Senate.)\n\nGreat information, but no raw data to use from what I saw on the website.\n\n\n\n\nWe still need more sources for our project but we believe that what we have so far is a good starting point for our proposal. Excited to hear your thoughts Professor Benbow!"
+  },
+  {
+    "objectID": "rq.html#revised-question-1",
+    "href": "rq.html#revised-question-1",
+    "title": "Research Question Process",
+    "section": "",
+    "text": "How has the implementation of recent U.S immigration policy changes under the new Trump administration affected social capital and employment participation in cities with the 20 highest immigrant populations?\n\nReasoning:\nSpecificity: Recent changes under the trump administration, in cities with high immigrant populations.\nTarget Population: Top 20 cities with the highest immigrant populations"
+  },
+  {
+    "objectID": "rq.html#revised-question-2",
+    "href": "rq.html#revised-question-2",
+    "title": "Research Question Process",
+    "section": "",
+    "text": "How have major immigration policy actions under Trump’s first and second terms influenced social capital and labor-market outcomes in U.S metropolitan areas with the largest immigrant populations?\n(Labor-market outcomes include: employment rates and labor-force participation)\n\nReasoning:\nThis question provides a bigger range of time from which we can collect data from as it would be difficult to have any meaningful data from Trump’s new term only.\nNot limiting our research to cities only allows for a bigger scope of data to be analyzed, as there are high numbers of immigrants who live in suburbs around major cities who would otherwise not be included in our data.\n\nProblem:\nAlthough this question is more specific and covers a broader range, it still has some issues, like the fact that it is difficult to measure social capital as a variable. Social capital can mean many different things so we will have to establish a singular one that we can focus on for the research."
+  },
+  {
+    "objectID": "rq.html#final-question",
+    "href": "rq.html#final-question",
+    "title": "Research Question Process",
+    "section": "",
+    "text": "“How do U.S. Metropolitan areas with high immigrant populations differ from those with low immigrant populations in terms of social capital, labor-market participation and economic outcomes?”\n(Labor-market outcomes still include: employment rate and labor-force participation)\n\nReasoning: It was very hard to find data for changes that have been caused under Trump’s administration, as it has been under a year since he has been in office. This question allows us to focus on communities that have been building up data for decades, instead of simply focusing on a very small amount of data for changes that have not even seen their full dramatic change just yet.\nMetropolitan areas\n\nProblem:\nWe believe that this is our best and final question, although we may have problems with it in the future, as it stands, it is our best version of the question."
+  },
+  {
+    "objectID": "rq.html#data",
+    "href": "rq.html#data",
+    "title": "Research Question Process",
+    "section": "",
+    "text": "Population and Employment Data\n\nhttps://www.census.gov/library/visualizations/interactive/foreign-born-population-2018-2022.html (This is the link to a map visualization which divides the U.S. by states and provides information on the foreign-born population)\n\nCan’t exactly find the database from which the information that is displayed on the website is being taken, need help finding where to find the raw data. \n\nhttps://www.migrationpolicy.org/programs/data-hub/charts/us-immigrant-population-metropolitan-area#:~:text=Source%3A (Link to another map with information of immigrant populations divided by metropolitan areas)\n\nNo access to the data from which the map is being made with.\n\nhttps://www.migrationpolicy.org/programs/data-hub/state-immigration-data-profiles (More in-depth information on each state’s different immigrant population’s and other information, including their age range, median income range, and race.)\n\nIs not divided by metropolitan area but instead by states.\n\nhttps://www.bls.gov/news.release/pdf/forbrn.pdf#:~:text=the%20jobless%20rate%20for%20the,continued%20to%20account%20for%20nearly (Data that focuses on foreign-born workers, divided on different factors like age, and race)\n\nData is provided in a pdf, not an excel sheet from which we could easily extract the observation using R’s readxl.\n\n\nSocial Capital Data\n\nhttps://www.jec.senate.gov/public/index.cfm/republicans/2018/4/the-geography-of-social-capital-in-america#:~:text=The%20Social%20Capital%20Project%20is,to%20address%20the%20country%E2%80%99s%20needs (Data from congress with different “social capital” measures.) This website does provide an excel file from which we can extract the data from!!\nhttps://opportunityinsights.org/data/#:~:text=Opportunity%20Atlas%20Explore%20Neighborhood,Solutions%20to%20Your%20Community%E2%80%99s%20Challenges (Data with lots of different measures, does include two different datasets which are for social capital which are divided on different levels, lille counties, states, highschools, and colleges)\n\nNot sure about the about this websites authoritative’s quality.\n\n https://www.jec.senate.gov/public/index.cfm/republicans/sci/ (Map that has a social capital index for every state and county in the US. Published by the U.S. Senate.)\n\nGreat information, but no raw data to use from what I saw on the website.\n\n\n\n\nWe still need more sources for our project but we believe that what we have so far is a good starting point for our proposal. Excited to hear your thoughts Professor Benbow!"
   },
   {
     "objectID": "report.html",
     "href": "report.html",
     "title": "The Immigrant Impact",
     "section": "",
-    "text": "library(tidyverse)\nlibrary(Hmisc)\nlibrary(labelled)\nlibrary(tidycensus)\nlibrary(tmap)\n\npums_data &lt;- readRDS(\"data/pums_data.rds\")\n\n\n\nHow do U.S. metropolitan areas with high immigrant populations differ from those with low immigrant populations in terms of labor-market participation, economic outcomes, and urban quality-of-life.\n\n\n\nImmigration has become one of the defining demographic forces shaping the social and economic landscape of the United States. Over the past several decades, many major metropolitan areas have recieveed the vast majority of new immigrant arrivals, leading to a significant change in the composition of the local community. Nowadays, foreign-born residents account for nearly one in seven people in the United States, and in certain metro areas, they make up more than a third of the total population. These shifts in demographics have raised questions on the effects that high immigrantion levels may have in these areas, affecting factors such as local labor markets, neighborhood characteristics, and other measures of urban well-being ### WHY?\nLabor-force participation is one of the most important indicators of a region’s economic well-being, specially when it comes to jobs that support the foundations of society. Immigrants often settle in large metropolitan areas, yet these are the same areas that face challenges such as labor shortages, uneven wage growth, and demografic aging. Understanding whether areas with high immigrant populations differ in labor-market outcomes can help policymakers determine wheter immigration contributes to economic growth, or if the differences are instead driven by factors completely unassociated to immigration. ### CONTEXT?"
+    "text": "Show Codelibrary(tidyverse)\nlibrary(Hmisc)\nlibrary(labelled)\nlibrary(tidycensus)\nlibrary(tmap)\n\npums_data &lt;- readRDS(\"data/pums_data.rds\")\n\n\n\n\nHow do U.S. metropolitan areas with high immigrant populations differ from those with low immigrant populations in terms of labor-market participation, economic outcomes, and urban quality-of-life.\n\n\n\nImmigration has become one of the defining demographic forces shaping the social and economic landscape of the United States. Over the past several decades, many major metropolitan areas have recieveed the vast majority of new immigrant arrivals, leading to a significant change in the composition of the local community. Nowadays, foreign-born residents account for nearly one in seven people in the United States, and in certain metro areas, they make up more than a third of the total population. These shifts in demographics have raised questions on the effects that high immigrantion levels may have in these areas, affecting factors such as local labor markets, neighborhood characteristics, and other measures of urban well-being ## WHY?\nLabor-force participation is one of the most important indicators of a region’s economic well-being, specially when it comes to jobs that support the foundations of society. Immigrants often settle in large metropolitan areas, yet these are the same areas that face challenges such as labor shortages, uneven wage growth, and demografic aging. Understanding whether areas with high immigrant populations differ in labor-market outcomes can help policymakers determine whether immigration contributes to economic growth, or if the differences are instead driven by factors completely unassociated to immigration. ### CONTEXT?"
   },
   {
     "objectID": "report.html#setup",
     "href": "report.html#setup",
     "title": "The Immigrant Impact",
     "section": "",
-    "text": "library(tidyverse)\nlibrary(Hmisc)\nlibrary(labelled)\nlibrary(tidycensus)\nlibrary(tmap)\n\npums_data &lt;- readRDS(\"data/pums_data.rds\")"
+    "text": "Show Codelibrary(tidyverse)\nlibrary(Hmisc)\nlibrary(labelled)\nlibrary(tidycensus)\nlibrary(tmap)\n\npums_data &lt;- readRDS(\"data/pums_data.rds\")"
   },
   {
     "objectID": "report.html#research-question",
     "href": "report.html#research-question",
     "title": "The Immigrant Impact",
     "section": "",
-    "text": "How do U.S. metropolitan areas with high immigrant populations differ from those with low immigrant populations in terms of labor-market participation, economic outcomes, and urban quality-of-life.\n\n\n\nImmigration has become one of the defining demographic forces shaping the social and economic landscape of the United States. Over the past several decades, many major metropolitan areas have recieveed the vast majority of new immigrant arrivals, leading to a significant change in the composition of the local community. Nowadays, foreign-born residents account for nearly one in seven people in the United States, and in certain metro areas, they make up more than a third of the total population. These shifts in demographics have raised questions on the effects that high immigrantion levels may have in these areas, affecting factors such as local labor markets, neighborhood characteristics, and other measures of urban well-being ### WHY?\nLabor-force participation is one of the most important indicators of a region’s economic well-being, specially when it comes to jobs that support the foundations of society. Immigrants often settle in large metropolitan areas, yet these are the same areas that face challenges such as labor shortages, uneven wage growth, and demografic aging. Understanding whether areas with high immigrant populations differ in labor-market outcomes can help policymakers determine wheter immigration contributes to economic growth, or if the differences are instead driven by factors completely unassociated to immigration. ### CONTEXT?"
-  },
-  {
-    "objectID": "Final_Project_Eda.html",
-    "href": "Final_Project_Eda.html",
-    "title": "Final Project EDA",
-    "section": "",
-    "text": "labs(title = “Socioeconomic Characteristics (Top 10 Immigrant Counties)”, scale_fill_gradient(low = “white”, high = “darkblue”) +"
-  },
-  {
-    "objectID": "Final_Project_Eda.html#how-do-u.s.-metropolitan-areas-with-high-immigrant-populations-differ-from-those-with-low-immigrant-populations-in-terms-of-social-capital-and-labor-market-participation",
-    "href": "Final_Project_Eda.html#how-do-u.s.-metropolitan-areas-with-high-immigrant-populations-differ-from-those-with-low-immigrant-populations-in-terms-of-social-capital-and-labor-market-participation",
-    "title": "Final Project EDA",
-    "section": "How do U.S. Metropolitan areas with high immigrant populations differ from those with low immigrant populations in terms of social capital and labor-market participation?",
-    "text": "How do U.S. Metropolitan areas with high immigrant populations differ from those with low immigrant populations in terms of social capital and labor-market participation?"
-  },
-  {
-    "objectID": "Final_Project_Eda.html#what-type-of-variation-occurs-within-my-variables",
-    "href": "Final_Project_Eda.html#what-type-of-variation-occurs-within-my-variables",
-    "title": "Final Project EDA",
-    "section": "What type of variation occurs within my variables?",
-    "text": "What type of variation occurs within my variables?\n\nggplot(data  = acs_final,\n       aes(x = poverty_rate)) +\n       geom_histogram(bins = 25, ifll = \"skyblue\", color = \"white\")\n\nWarning in geom_histogram(bins = 25, ifll = \"skyblue\", color = \"white\"):\nIgnoring unknown parameters: `ifll`\n\n\n\n\n\n\n\n\n\nggplot(data  = acs_final,\n       aes(x = immigrant_share)) +\n       geom_histogram(bins = 25, ifll = \"skyblue\", color = \"white\") \n\nWarning in geom_histogram(bins = 25, ifll = \"skyblue\", color = \"white\"):\nIgnoring unknown parameters: `ifll`\n\n\nWarning: Removed 2 rows containing non-finite values (`stat_bin()`).\n\n\n\n\n\n\n\n\n\nggplot(data = acs_final,\n      aes(x = employment_rate)) +\n      geom_histogram(bins = 25, fill = \"seagreen\", color = \"white\")\n\n\n\n\n\n\n\n\nggplot(data = social_capital,\n       aes(x = `County-Level Index`)) +\n  geom_histogram(bins = 25, fill = \"lightcoral\") \n\nWarning: Removed 150 rows containing non-finite values (`stat_bin()`).\n\n\n\n\n\n\n\n\n\nggplot(data = social_capital,\n    aes(x = `Community Health`)) + \n    geom_histogram(bins = 25, fill = \"seagreen\")\n\nWarning: Removed 3 rows containing non-finite values (`stat_bin()`)."
-  },
-  {
-    "objectID": "Final_Project_Eda.html#what-type-of-covariation-occurs-between-my-variables",
-    "href": "Final_Project_Eda.html#what-type-of-covariation-occurs-between-my-variables",
-    "title": "Final Project EDA",
-    "section": "What type of covariation occurs between my variables?",
-    "text": "What type of covariation occurs between my variables?\n\nggplot(data = social_capital_join, aes(x = `County-Level Index`, y = `Median household income`)) +\ngeom_point(alpha = 0.4) +\ngeom_density2d()\n\nWarning: Removed 150 rows containing non-finite values (`stat_density2d()`).\n\n\nWarning: Removed 150 rows containing missing values (`geom_point()`).\n\n\n\n\n\n\n\nlabs(title = \"Relationship Between Social Capital and Income\",\nx = \"Social Capital Index\", y = \"Median Income\")\n\n$x\n[1] \"Social Capital Index\"\n\n$y\n[1] \"Median Income\"\n\n$title\n[1] \"Relationship Between Social Capital and Income\"\n\nattr(,\"class\")\n[1] \"labels\""
-  },
-  {
-    "objectID": "Final_Project_Eda.html#visualization-with-top-10-metros",
-    "href": "Final_Project_Eda.html#visualization-with-top-10-metros",
-    "title": "Final Project EDA",
-    "section": "Visualization with top 10 Metros",
-    "text": "Visualization with top 10 Metros\n\nggplot(data = social_capital_join,\n aes(x = `Poverty rate`,\n     y = `% foreign born`)) +\n  geom_point(color = \"dodgerblue\") \n\n\n\n\n\n\n\ntop 10 MAs with highest foreign born populations\n\ntop10 &lt;- social_capital_join |&gt;\n  arrange(desc(`% foreign born`)) |&gt;\n  slice(1:10)\n\nggplot(top10,\n aes(x = reorder(`County, State.x`, `% foreign born`),\n  y = `% foreign born`)) +\n  geom_segment(aes(\n    xend = `County, State.x`,\n    y = 0,\n    yend = `% foreign born`),\n    color = \"gray\") +\n  geom_point(size = 4, color = \"dodgerblue\") +\n  coord_flip() +\n  labs(title = \"Top 10 Metros by Immigrant Share\", x = \"Metro Area\", y = \"Immigrant Share (%)\") +\n  theme_minimal()"
-  },
-  {
-    "objectID": "Final_Project_Eda.html#covariation-between-net-migration-and-foreign-born-employement-rate.-to-show-the-rate-migrants-are-reproducing-at",
-    "href": "Final_Project_Eda.html#covariation-between-net-migration-and-foreign-born-employement-rate.-to-show-the-rate-migrants-are-reproducing-at",
-    "title": "Final Project EDA",
-    "section": "Covariation between net migration and % foreign born employement rate. to show the rate migrants are reproducing at?",
-    "text": "Covariation between net migration and % foreign born employement rate. to show the rate migrants are reproducing at?\n\nggplot(data = county_benchmarks, aes(x = `Net migration`, y = `% foreign born`)) +\n  geom_point(alpha = 0.7) +\n  geom_smooth(method = \"lm\", se = FALSE, color = \"purple\") +\n  labs(title = \"Relationship Between Net Migration and % Foreign Born\",\n    x = \"Net Migration\", y = \"% Foreign Born\")\n\n`geom_smooth()` using formula = 'y ~ x'\n\n\nWarning: Removed 1 rows containing non-finite values (`stat_smooth()`).\n\n\nWarning: Removed 1 rows containing missing values (`geom_point()`).\n\n\n\n\n\n\n\n\n\ntop10 &lt;- acs_final %&gt;%\n  mutate(immigrant_share = (foreign_born / total_pop) * 100) %&gt;%\n  arrange(desc(immigrant_share)) %&gt;%\n  slice(1:10)\n\n\nggplot(top10, aes\n       (x = reorder(substr(NAME.x,1,10), foreign_born),\n        y = foreign_born)) +\n  geom_col(fill = \"steelblue\") +\n  coord_flip() +\n  labs(title = \"Top 10 U.S. MAs by Immigrants\",\n       x = \"MA\", y = \"Foreign-Born Population\")\n\n\n\n\n\n\n\n\ntop10_long &lt;- top10 |&gt;\n  select(NAME.x, total_pop, foreign_born) |&gt;\n  pivot_longer(\n    cols      = c(total_pop, foreign_born),\n    names_to  = \"type\",\n    values_to = \"population\")\n\nggplot(data = top10_long, aes(\n  x = reorder(substr(NAME.x,1,10), population),\n  y = population, fill = type)) +\n  geom_col(position = \"dodge\") +\n  coord_flip() +\n  labs(title = \"Total vs. Foreign-Born Population\",\n       x = \"MA\", y = \"Population\") +\n  scale_fill_manual(values = c(\"steelblue\", \"gray70\"), labels = c(\"Foreign-Born\", \"Total\"))\n\n\n\n\n\n\n\n\nggplot(data = top10, aes(\n  x = reorder(substr(NAME.x,1,10), immigrant_share),\n  y = immigrant_share)) +\n  geom_col(fill = \"lightseagreen\") +\n  coord_flip() +\n  labs(title = \"Immigrant Share of Population\",\n       x = \"County\", y = \"Immigrant Share (%)\")\n\n\n\n\n\n\n\n\nggplot(data = top10, aes(\n  x = foreign_born,\n  y = employment_rate,\n  size = total_pop)) +\n  geom_point(alpha = 0.7, color = \"darkred\") +\n  geom_smooth(se = FALSE) +\n  scale_size(range = c(3, 10)) +\n  labs(title = \"Foreign-Born Population vs. Employment Rate\",\n       x = \"Foreign-Born Population\",\n       y = \"Employment Rate (%)\")\n\nWarning: Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.\nℹ Please use `linewidth` instead.\n\n\n`geom_smooth()` using method = 'loess' and formula = 'y ~ x'\n\n\nWarning: The following aesthetics were dropped during statistical transformation: size\nℹ This can happen when ggplot fails to infer the correct grouping structure in\n  the data.\nℹ Did you forget to specify a `group` aesthetic or to convert a numerical\n  variable into a factor?\n\n\n\n\n\n\n\n\n\nlibrary(reshape2)\n\n\nAttaching package: 'reshape2'\n\n\nThe following object is masked from 'package:tidyr':\n\n    smiths\n\nheat_data &lt;- top10 |&gt;\n  select(NAME.x, immigrant_share, employment_rate, median_income, poverty_rate) |&gt;\n  melt(id.vars = \"NAME.x\") |&gt;\n  group_by(variable) |&gt;\n  mutate(scaled_value = scale(value))\n\nggplot(heat_data,\n       aes(\n         x = variable,\n         y = reorder(substr(NAME.x,1,10), scaled_value),\n         fill = scaled_value)) +\n  geom_tile(color = \"white\") +\n  scale_fill_gradient(low = \"white\",\n                      high = \"darkblue\") +\n  labs(title = \"Socioeconomic Characteristics of Top 10 MAs\",\n       x = \"Variable\",\n       y = \"MA\")"
+    "text": "How do U.S. metropolitan areas with high immigrant populations differ from those with low immigrant populations in terms of labor-market participation, economic outcomes, and urban quality-of-life.\n\n\n\nImmigration has become one of the defining demographic forces shaping the social and economic landscape of the United States. Over the past several decades, many major metropolitan areas have recieveed the vast majority of new immigrant arrivals, leading to a significant change in the composition of the local community. Nowadays, foreign-born residents account for nearly one in seven people in the United States, and in certain metro areas, they make up more than a third of the total population. These shifts in demographics have raised questions on the effects that high immigrantion levels may have in these areas, affecting factors such as local labor markets, neighborhood characteristics, and other measures of urban well-being ## WHY?\nLabor-force participation is one of the most important indicators of a region’s economic well-being, specially when it comes to jobs that support the foundations of society. Immigrants often settle in large metropolitan areas, yet these are the same areas that face challenges such as labor shortages, uneven wage growth, and demografic aging. Understanding whether areas with high immigrant populations differ in labor-market outcomes can help policymakers determine whether immigration contributes to economic growth, or if the differences are instead driven by factors completely unassociated to immigration. ### CONTEXT?"
   }
 ]

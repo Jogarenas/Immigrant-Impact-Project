@@ -1,11 +1,48 @@
 ---
-title: "Index"
-description: "Contents"
 format: html
-listing: 
-  contents: .
-  type: grid
-  sort: "title"
-  categories: false
-
 ---
+
+::: hero
+# The Immigrant Impact on the U.S.
+
+### How Immigration Shapes Labor Markets, Economic Outcomes, and Urban Life
+
+A data-driven investigation conducted for\
+**CSC-110: Data Science & Society**
+:::
+
+This website serves as the central hub for our final project in\
+**CSC-110: Data Science and Society**.
+
+Using metropolitan-level data, we explore how **high immigrant populations** relate to:
+
+-   Labor market participation
+
+-   Economic outcomes
+
+-   Urban quality of life
+
+All data, analysis, and conclusions are accessible below.
+
+## Project Components
+
+-   **Research Question**\
+    Overview of our primary research question and hypotheses.\
+    → [Research Question](rq.qmd)
+
+-   **Exploratory Data Analysis**\
+    Data cleaning, visualizations, and descriptive statistics.\
+    → [EDA](Final_Project_Eda.qmd)
+
+-   **Final Report**\
+    Full analysis, results, and conclusions.\
+    → [Final Report](report.qmd)
+
+-   **Presentation**\
+    Slides used for the final presentation.\
+    → [Presentation](presentation.qmd)
+
+-   **About**\
+    Information about the authors.\
+    → [About](about.qmd)
+    
