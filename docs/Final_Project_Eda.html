@@ -160,16 +160,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
    
   <ul>
 <li><a href="#exploratory-data-analysis" id="toc-exploratory-data-analysis" class="nav-link active" data-scroll-target="#exploratory-data-analysis">Exploratory Data Analysis</a></li>
-  <li>
-<a href="#setup" id="toc-setup" class="nav-link" data-scroll-target="#setup">Setup</a>
-  <ul class="collapse">
-<li><a href="#how-do-u.s.-metropolitan-areas-with-high-immigrant-populations-differ-from-those-with-low-immigrant-populations-in-terms-of-social-capital-and-labor-market-participation" id="toc-how-do-u.s.-metropolitan-areas-with-high-immigrant-populations-differ-from-those-with-low-immigrant-populations-in-terms-of-social-capital-and-labor-market-participation" class="nav-link" data-scroll-target="#how-do-u.s.-metropolitan-areas-with-high-immigrant-populations-differ-from-those-with-low-immigrant-populations-in-terms-of-social-capital-and-labor-market-participation">How do U.S. Metropolitan areas with high immigrant populations differ from those with low immigrant populations in terms of social capital and labor-market participation?</a></li>
-  <li><a href="#what-type-of-variation-occurs-within-my-variables" id="toc-what-type-of-variation-occurs-within-my-variables" class="nav-link" data-scroll-target="#what-type-of-variation-occurs-within-my-variables">What type of variation occurs within my variables?</a></li>
-  <li><a href="#what-type-of-covariation-occurs-between-my-variables" id="toc-what-type-of-covariation-occurs-between-my-variables" class="nav-link" data-scroll-target="#what-type-of-covariation-occurs-between-my-variables">What type of covariation occurs between my variables?</a></li>
-  <li><a href="#visualization-with-top-10-metros" id="toc-visualization-with-top-10-metros" class="nav-link" data-scroll-target="#visualization-with-top-10-metros">Visualization with top 10 Metros</a></li>
-  <li><a href="#covariation-between-net-migration-and-foreign-born-employement-rate.-to-show-the-rate-migrants-are-reproducing-at" id="toc-covariation-between-net-migration-and-foreign-born-employement-rate.-to-show-the-rate-migrants-are-reproducing-at" class="nav-link" data-scroll-target="#covariation-between-net-migration-and-foreign-born-employement-rate.-to-show-the-rate-migrants-are-reproducing-at">Covariation between net migration and % foreign born employement rate. to show the rate migrants are reproducing at?</a></li>
-  </ul>
-</li>
+  <li><a href="#setup" id="toc-setup" class="nav-link" data-scroll-target="#setup">Setup</a></li>
+  <li><a href="#how-do-high-immigrant-populations-affect-social-capital-economic-and-labor-market-outcomes" id="toc-how-do-high-immigrant-populations-affect-social-capital-economic-and-labor-market-outcomes" class="nav-link" data-scroll-target="#how-do-high-immigrant-populations-affect-social-capital-economic-and-labor-market-outcomes">How do high immigrant populations affect social capital, economic, and labor-market outcomes</a></li>
+  <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion">Conclusion</a></li>
   </ul></nav>
     </div>
 <!-- main -->
@@ -196,7 +189,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span>    <span class="st">"poverty_pop"</span>        <span class="op">=</span> <span class="st">"B17001_002"</span>,</span>
 <span>    <span class="st">"total_poverty_base"</span> <span class="op">=</span> <span class="st">"B17001_001"</span></span>
 <span>  <span class="op">)</span>,</span>
-<span>  year <span class="op">=</span> <span class="fl">2022</span>,</span>
+<span>  year <span class="op">=</span> <span class="fl">2023</span>,</span>
 <span>  survey <span class="op">=</span> <span class="st">"acs1"</span></span>
 <span><span class="op">)</span></span>
 <span><span class="va">extra_data</span> <span class="op">&lt;-</span> <span class="va">extra_vars</span> <span class="op">|&gt;</span></span>
@@ -214,7 +207,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span>                <span class="st">"employed"</span>     <span class="op">=</span> <span class="st">"B23025_004E"</span>,</span>
 <span>                <span class="st">"labor_force"</span>  <span class="op">=</span>  <span class="st">"B23025_002E"</span></span>
 <span>                <span class="op">)</span>, </span>
-<span>  year      <span class="op">=</span> <span class="fl">2022</span>, </span>
+<span>  year      <span class="op">=</span> <span class="fl">2023</span>, </span>
 <span>  survey    <span class="op">=</span> <span class="st">"acs1"</span></span>
 <span><span class="op">)</span> </span>
 <span></span>
@@ -248,8 +241,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/rename.html">rename_with</a></span><span class="op">(</span><span class="op">~</span> <span class="fu"><a href="https://rdrr.io/r/base/grep.html">gsub</a></span><span class="op">(</span><span class="st">"\\.y$"</span>, <span class="st">""</span>, <span class="va">.</span><span class="op">)</span>, <span class="fu"><a href="https://tidyselect.r-lib.org/reference/starts_with.html">ends_with</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">".x"</span>,<span class="st">".y"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 </div>
-<section id="how-do-u.s.-metropolitan-areas-with-high-immigrant-populations-differ-from-those-with-low-immigrant-populations-in-terms-of-social-capital-and-labor-market-participation" class="level2"><h2 class="anchored" data-anchor-id="how-do-u.s.-metropolitan-areas-with-high-immigrant-populations-differ-from-those-with-low-immigrant-populations-in-terms-of-social-capital-and-labor-market-participation">How do U.S. Metropolitan areas with high immigrant populations differ from those with low immigrant populations in terms of social capital and labor-market participation?</h2>
-</section><section id="what-type-of-variation-occurs-within-my-variables" class="level2"><h2 class="anchored" data-anchor-id="what-type-of-variation-occurs-within-my-variables">What type of variation occurs within my variables?</h2>
+<p>The purpose of this exploratory data analysis is to examine how immigration relates to social capital, economic, and labor-market outcomes across U.S. metropolitan areas, and use our findings to shape the rest of our research. The setup secion loads the data sets that are used throughout the analysis.</p>
+</section><section id="how-do-high-immigrant-populations-affect-social-capital-economic-and-labor-market-outcomes" class="level1"><h1>How do high immigrant populations affect social capital, economic, and labor-market outcomes</h1>
+<p>The first step towards addressing this question is to examine the distribution of key variables related to our question. ## What type of variation occurs within my variables? The first variable that is analyzed is the poverty-rate variable.</p>
 <div class="cell">
 <details class="code-fold"><summary>Show Code</summary><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span>data  <span class="op">=</span> <span class="va">acs_final</span>,</span>
 <span>       <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">poverty_rate</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
@@ -261,6 +255,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
+<p>The visualization indicates that there is a right skew in the poverty rate variable, suggesting that most metropolitan areas have a relatively lower poverty rate. However, the tail of the distribution extends all the way up to around 50%, the out liars show that a small number of metropolitan areas exhibit substantially higher levels of poverty.</p>
+<p>The second variable being analyzed is the immigrant_share variable.</p>
 <div class="cell">
 <details class="code-fold"><summary>Show Code</summary><div class="sourceCode" id="cb6"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span>data  <span class="op">=</span> <span class="va">acs_final</span>,</span>
 <span>       <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">immigrant_share</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
@@ -272,6 +268,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
+<p>The visualization shows a right skew, suggesting that most metropolitan areas have a lower share of immigrants. Similarly to the poverty-rate visualization, there are also some outliers that show that a small number of metropolitan areas have a significantly higher immigrant share. The distribution from this visualization is similar to the one of the poverty-rate variable.</p>
+<p>The following visualization shows the distribution for the employment rate variable</p>
 <div class="cell">
 <details class="code-fold"><summary>Show Code</summary><div class="sourceCode" id="cb7"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">acs_final</span>,</span>
 <span>      <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">employment_rate</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
@@ -283,10 +281,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
+<p>The visualization indicates a left-skewed distribution, meaning that most metropolitan zones have an employment rate of close to 100. This visualization has a clear outliar, as one metropolitan area has an employment rate of around 60% a number that is around 10% lower than the next lowest observation. After looking at the table used for this visualization, we found that the outliar is Jacksonville NC, with an employment rate of 62%, and a very low immigrant share of 4%.</p>
+<p>The next variable being analyzed is the community health variable, which consists of measuring indicators like family unity, community involvement (e.g., volunteering, voting), institutional trust, and social support.</p>
 <div class="cell">
 <details class="code-fold"><summary>Show Code</summary><div class="sourceCode" id="cb8"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">social_capital</span>,</span>
-<span>       <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">`County-Level Index`</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_histogram.html">geom_histogram</a></span><span class="op">(</span>bins <span class="op">=</span> <span class="fl">25</span>, fill <span class="op">=</span> <span class="st">"lightcoral"</span>, color <span class="op">=</span> <span class="st">"white"</span><span class="op">)</span> </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span>    <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">`Community Health`</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span> </span>
+<span>    <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_histogram.html">geom_histogram</a></span><span class="op">(</span>bins <span class="op">=</span> <span class="fl">25</span>, fill <span class="op">=</span> <span class="st">"seagreen"</span>, color <span class="op">=</span> <span class="st">"white"</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details><div class="cell-output-display">
 <div>
 <figure class="figure"><p><a href="Final_Project_Eda_files/figure-html/unnamed-chunk-8-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4"><img src="Final_Project_Eda_files/figure-html/unnamed-chunk-8-1.png" class="img-fluid figure-img" width="768"></a></p>
@@ -294,10 +294,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
+<p>The distribution for this graph is slightly right skewed, with no unexpected outliers. # What type of covariation occurs within my variables? The following section analyzes the correlation between two or more distinct variables, to find if there is a relationship between having high immigrant populations and positive outcomes for communities.</p>
+<p>Visualizing the relationship between the Social Capital Index and Median Income</p>
 <div class="cell">
-<details class="code-fold"><summary>Show Code</summary><div class="sourceCode" id="cb9"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">social_capital</span>,</span>
-<span>    <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">`Community Health`</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span> </span>
-<span>    <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_histogram.html">geom_histogram</a></span><span class="op">(</span>bins <span class="op">=</span> <span class="fl">25</span>, fill <span class="op">=</span> <span class="st">"seagreen"</span>, color <span class="op">=</span> <span class="st">"white"</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<details class="code-fold"><summary>Show Code</summary><div class="sourceCode" id="cb9"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">social_capital_join</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">`County-Level Index`</span>, y <span class="op">=</span> <span class="va">`Median household income`</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point</a></span><span class="op">(</span>alpha <span class="op">=</span> <span class="fl">0.4</span>, color <span class="op">=</span> <span class="st">"purple"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_continuous.html">scale_y_continuous</a></span><span class="op">(</span>labels <span class="op">=</span> <span class="fu">scales</span><span class="fu">::</span><span class="fu"><a href="https://scales.r-lib.org/reference/dollar_format.html">dollar_format</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_density_2d.html">geom_density2d</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>title <span class="op">=</span> <span class="st">"Relationship Between Social Capital and Income"</span>,</span>
+<span>x <span class="op">=</span> <span class="st">"Social Capital Index"</span>, y <span class="op">=</span> <span class="st">"Median Income"</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details><div class="cell-output-display">
 <div>
 <figure class="figure"><p><a href="Final_Project_Eda_files/figure-html/unnamed-chunk-9-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5"><img src="Final_Project_Eda_files/figure-html/unnamed-chunk-9-1.png" class="img-fluid figure-img" width="768"></a></p>
@@ -305,49 +310,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-</section><section id="what-type-of-covariation-occurs-between-my-variables" class="level2"><h2 class="anchored" data-anchor-id="what-type-of-covariation-occurs-between-my-variables">What type of covariation occurs between my variables?</h2>
+<p>The scatterplot above shows a positive association between the Social Capital Index and median household income. Metro areas with higher levels of social capital tend to have higher median incomes as well. The concentration seen within the graph suggest that the relationship is strongest in the middle range of the index.</p>
+<p>The following visualization is used to find what the top 10 metropolitan areas with the highest immigrant shares are, so we can look at the trends that occur within these areas and see analyze of they compare and contrast to metropolitan areas with a much lower immigrant share,</p>
 <div class="cell">
-<details class="code-fold"><summary>Show Code</summary><div class="sourceCode" id="cb10"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">social_capital_join</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">`County-Level Index`</span>, y <span class="op">=</span> <span class="va">`Median household income`</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
-<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point</a></span><span class="op">(</span>alpha <span class="op">=</span> <span class="fl">0.4</span>, color <span class="op">=</span> <span class="st">"purple"</span><span class="op">)</span> <span class="op">+</span></span>
-<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_density_2d.html">geom_density2d</a></span><span class="op">(</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</details><div class="cell-output-display">
-<div>
-<figure class="figure"><p><a href="Final_Project_Eda_files/figure-html/unnamed-chunk-10-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6"><img src="Final_Project_Eda_files/figure-html/unnamed-chunk-10-1.png" class="img-fluid figure-img" width="768"></a></p>
-</figure>
-</div>
-</div>
-<details class="code-fold"><summary>Show Code</summary><div class="sourceCode" id="cb11"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>title <span class="op">=</span> <span class="st">"Relationship Between Social Capital and Income"</span>,</span>
-<span>x <span class="op">=</span> <span class="st">"Social Capital Index"</span>, y <span class="op">=</span> <span class="st">"Median Income"</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</details><div class="cell-output cell-output-stdout">
-<pre><code>$x
-[1] "Social Capital Index"
-
-$y
-[1] "Median Income"
-
-$title
-[1] "Relationship Between Social Capital and Income"
-
-attr(,"class")
-[1] "labels"</code></pre>
-</div>
-</div>
-</section><section id="visualization-with-top-10-metros" class="level2"><h2 class="anchored" data-anchor-id="visualization-with-top-10-metros">Visualization with top 10 Metros</h2>
-<div class="cell">
-<details class="code-fold"><summary>Show Code</summary><div class="sourceCode" id="cb13"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">social_capital_join</span>,</span>
-<span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">`Poverty rate`</span>,</span>
-<span>     y <span class="op">=</span> <span class="va">`% foreign born`</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point</a></span><span class="op">(</span>color <span class="op">=</span> <span class="st">"dodgerblue"</span><span class="op">)</span> </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</details><div class="cell-output-display">
-<div>
-<figure class="figure"><p><a href="Final_Project_Eda_files/figure-html/unnamed-chunk-11-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7"><img src="Final_Project_Eda_files/figure-html/unnamed-chunk-11-1.png" class="img-fluid figure-img" width="768"></a></p>
-</figure>
-</div>
-</div>
-</div>
-<p>top 10 MAs with highest foreign born populations</p>
-<div class="cell">
-<details class="code-fold"><summary>Show Code</summary><div class="sourceCode" id="cb14"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">top10</span> <span class="op">&lt;-</span> <span class="va">social_capital_join</span> <span class="op">|&gt;</span></span>
+<details class="code-fold"><summary>Show Code</summary><div class="sourceCode" id="cb10"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">top10</span> <span class="op">&lt;-</span> <span class="va">social_capital_join</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/arrange.html">arrange</a></span><span class="op">(</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/desc.html">desc</a></span><span class="op">(</span><span class="va">`% foreign born`</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/slice.html">slice</a></span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">10</span><span class="op">)</span></span>
 <span></span>
@@ -364,18 +330,62 @@ attr(,"class")
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>title <span class="op">=</span> <span class="st">"Top 10 Metros by Immigrant Share"</span>, x <span class="op">=</span> <span class="st">"Metro Area"</span>, y <span class="op">=</span> <span class="st">"Immigrant Share (%)"</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details><div class="cell-output-display">
 <div>
+<figure class="figure"><p><a href="Final_Project_Eda_files/figure-html/unnamed-chunk-10-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6"><img src="Final_Project_Eda_files/figure-html/unnamed-chunk-10-1.png" class="img-fluid figure-img" width="768"></a></p>
+</figure>
+</div>
+</div>
+</div>
+<p>The visualization shows that, even in the top ten metropolitan areas with the highest immigrant rates, there are considerable differences in the immigrant share percentage, suggesting that the immigrant concentration in the United States is highly uneven</p>
+<p>The following visualization is created to find whether there is a relationship between median household income and immigrant share.</p>
+<div class="cell">
+<details class="code-fold"><summary>Show Code</summary><div class="sourceCode" id="cb11"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">acs_final</span>,</span>
+<span>       <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">immigrant_share</span>, y <span class="op">=</span> <span class="va">median_income</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point</a></span><span class="op">(</span>alpha <span class="op">=</span> <span class="fl">0.4</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_smooth.html">geom_smooth</a></span><span class="op">(</span>se <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_continuous.html">scale_y_continuous</a></span><span class="op">(</span>labels <span class="op">=</span> <span class="fu">scales</span><span class="fu">::</span><span class="fu"><a href="https://scales.r-lib.org/reference/dollar_format.html">dollar_format</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span></span>
+<span>    title <span class="op">=</span> <span class="st">"Immigrant Share and Median Household Income"</span>,</span>
+<span>    x <span class="op">=</span> <span class="st">"Immigrant Share (%)"</span>,</span>
+<span>    y <span class="op">=</span> <span class="st">"Median Household Income"</span></span>
+<span>  <span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details><div class="cell-output-display">
+<div>
+<figure class="figure"><p><a href="Final_Project_Eda_files/figure-html/unnamed-chunk-11-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7"><img src="Final_Project_Eda_files/figure-html/unnamed-chunk-11-1.png" class="img-fluid figure-img" width="768"></a></p>
+</figure>
+</div>
+</div>
+</div>
+<p>This visualization shows that there is a positive correlation between immigrant share % and median household income, although there are some outliers, and as immigrant share increases, the distribution becomes significantly more spread.</p>
+<p>The following visualization analyzes the relationship between poverty rate and immigrant share, as the last visualization showed that a higher immigrant population led to better economic outcomes, but this following graph will show us if it also leads to a higher percentage of the residents of said metropolitan area to fall under poverty.</p>
+<div class="cell">
+<details class="code-fold"><summary>Show Code</summary><div class="sourceCode" id="cb12"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">acs_final</span>,</span>
+<span>       <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">immigrant_share</span>, y <span class="op">=</span> <span class="va">poverty_rate</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point</a></span><span class="op">(</span>alpha <span class="op">=</span> <span class="fl">0.4</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_smooth.html">geom_smooth</a></span><span class="op">(</span>se <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span></span>
+<span>    title <span class="op">=</span> <span class="st">"Immigrant Share and Poverty Rate"</span>,</span>
+<span>    x <span class="op">=</span> <span class="st">"Immigrant Share (%)"</span>,</span>
+<span>    y <span class="op">=</span> <span class="st">"Poverty Rate (%)"</span></span>
+<span>  <span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details><div class="cell-output-display">
+<div>
 <figure class="figure"><p><a href="Final_Project_Eda_files/figure-html/unnamed-chunk-12-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8"><img src="Final_Project_Eda_files/figure-html/unnamed-chunk-12-1.png" class="img-fluid figure-img" width="768"></a></p>
 </figure>
 </div>
 </div>
 </div>
-</section><section id="covariation-between-net-migration-and-foreign-born-employement-rate.-to-show-the-rate-migrants-are-reproducing-at" class="level2"><h2 class="anchored" data-anchor-id="covariation-between-net-migration-and-foreign-born-employement-rate.-to-show-the-rate-migrants-are-reproducing-at">Covariation between net migration and % foreign born employement rate. to show the rate migrants are reproducing at?</h2>
+<p>The graph does not show a significant relationship between poverty rate and immigrant share, although the observations with the highest poverty rate values do sit in the lowest-end of the immigrant share % variable. suggesting that metropolitan areas with little to now immigration have a higher ceiling for poverty rate.</p>
+<p>The next visualization aims to analyze the relationship between educational attainment and immigration share within a metropolitan area, if the correlation is positive it could indicate that metropolitan areas with higher immigrant shares also tend to have higher educational attainment, though casuality cannot be inferred from this analysis alone.</p>
 <div class="cell">
-<details class="code-fold"><summary>Show Code</summary><div class="sourceCode" id="cb15"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">county_benchmarks</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">`Net migration`</span>, y <span class="op">=</span> <span class="va">`% foreign born`</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point</a></span><span class="op">(</span>alpha <span class="op">=</span> <span class="fl">0.7</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_smooth.html">geom_smooth</a></span><span class="op">(</span>method <span class="op">=</span> <span class="st">"lm"</span>, se <span class="op">=</span> <span class="cn">FALSE</span>, color <span class="op">=</span> <span class="st">"purple"</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>title <span class="op">=</span> <span class="st">"Relationship Between Net Migration and % Foreign Born"</span>,</span>
-<span>    x <span class="op">=</span> <span class="st">"Net Migration"</span>, y <span class="op">=</span> <span class="st">"% Foreign Born"</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<details class="code-fold"><summary>Show Code</summary><div class="sourceCode" id="cb13"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">acs_final</span>,</span>
+<span>       <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">immigrant_share</span>, y <span class="op">=</span> <span class="va">bachelor_plus</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point</a></span><span class="op">(</span>alpha <span class="op">=</span> <span class="fl">0.4</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_smooth.html">geom_smooth</a></span><span class="op">(</span>se <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span></span>
+<span>    title <span class="op">=</span> <span class="st">"Immigrant Share and Educational Attainment"</span>,</span>
+<span>    x <span class="op">=</span> <span class="st">"Immigrant Share (%)"</span>,</span>
+<span>    y <span class="op">=</span> <span class="st">"Bachelor’s Degree or Higher (%)"</span></span>
+<span>  <span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details><div class="cell-output-display">
 <div>
 <figure class="figure"><p><a href="Final_Project_Eda_files/figure-html/unnamed-chunk-13-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-9"><img src="Final_Project_Eda_files/figure-html/unnamed-chunk-13-1.png" class="img-fluid figure-img" width="768"></a></p>
@@ -383,92 +393,66 @@ attr(,"class")
 </div>
 </div>
 </div>
+<p>There is no clear visual correlation between Immigrant Share and a higher level of education, as the immigrant share variable gets higher the distribution becomes more varied and some outliers are present. However, we are not confident of making any claims based on this visualization alone.</p>
+<p>Next, we created a visualization to display the correlation between immigrant share and median household income using a box plot and dividing the immigrant share variable into quartiles.</p>
 <div class="cell">
-<details class="code-fold"><summary>Show Code</summary><div class="sourceCode" id="cb16"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">top10</span> <span class="op">&lt;-</span> <span class="va">acs_final</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>immigrant_share <span class="op">=</span> <span class="op">(</span><span class="va">foreign_born</span> <span class="op">/</span> <span class="va">total_pop</span><span class="op">)</span> <span class="op">*</span> <span class="fl">100</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/arrange.html">arrange</a></span><span class="op">(</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/desc.html">desc</a></span><span class="op">(</span><span class="va">immigrant_share</span><span class="op">)</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/slice.html">slice</a></span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">10</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</details>
-</div>
-<div class="cell">
-<details class="code-fold"><summary>Show Code</summary><div class="sourceCode" id="cb17"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">top10</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span></span>
-<span>       <span class="op">(</span>x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/reorder.factor.html">reorder</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/substr.html">substr</a></span><span class="op">(</span><span class="va">NAME.x</span>,<span class="fl">1</span>,<span class="fl">10</span><span class="op">)</span>, <span class="va">foreign_born</span><span class="op">)</span>,</span>
-<span>        y <span class="op">=</span> <span class="va">foreign_born</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_bar.html">geom_col</a></span><span class="op">(</span>fill <span class="op">=</span> <span class="st">"steelblue"</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/coord_flip.html">coord_flip</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>title <span class="op">=</span> <span class="st">"Top 10 U.S. MAs by Immigrants"</span>,</span>
-<span>       x <span class="op">=</span> <span class="st">"MA"</span>, y <span class="op">=</span> <span class="st">"Foreign-Born Population"</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</details><div class="cell-output-display">
-<div>
-<figure class="figure"><p><a href="Final_Project_Eda_files/figure-html/unnamed-chunk-15-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-10"><img src="Final_Project_Eda_files/figure-html/unnamed-chunk-15-1.png" class="img-fluid figure-img" width="768"></a></p>
-</figure>
-</div>
-</div>
-</div>
-<div class="cell">
-<details class="code-fold"><summary>Show Code</summary><div class="sourceCode" id="cb18"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">top10_long</span> <span class="op">&lt;-</span> <span class="va">top10</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html">select</a></span><span class="op">(</span><span class="va">NAME.x</span>, <span class="va">total_pop</span>, <span class="va">foreign_born</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/pivot_longer.html">pivot_longer</a></span><span class="op">(</span></span>
-<span>    cols      <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">total_pop</span>, <span class="va">foreign_born</span><span class="op">)</span>,</span>
-<span>    names_to  <span class="op">=</span> <span class="st">"type"</span>,</span>
-<span>    values_to <span class="op">=</span> <span class="st">"population"</span><span class="op">)</span></span>
+<details class="code-fold"><summary>Show Code</summary><div class="sourceCode" id="cb14"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">acs_final</span> <span class="op">&lt;-</span> <span class="va">acs_final</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>immigrant_group <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/ntile.html">ntile</a></span><span class="op">(</span><span class="va">immigrant_share</span>, <span class="fl">4</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">top10_long</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span></span>
-<span>  x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/reorder.factor.html">reorder</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/substr.html">substr</a></span><span class="op">(</span><span class="va">NAME.x</span>,<span class="fl">1</span>,<span class="fl">10</span><span class="op">)</span>, <span class="va">population</span><span class="op">)</span>,</span>
-<span>  y <span class="op">=</span> <span class="va">population</span>, fill <span class="op">=</span> <span class="va">type</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_bar.html">geom_col</a></span><span class="op">(</span>position <span class="op">=</span> <span class="st">"dodge"</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/coord_flip.html">coord_flip</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>title <span class="op">=</span> <span class="st">"Total vs. Foreign-Born Population"</span>,</span>
-<span>       x <span class="op">=</span> <span class="st">"MA"</span>, y <span class="op">=</span> <span class="st">"Population"</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_manual.html">scale_fill_manual</a></span><span class="op">(</span>values <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"steelblue"</span>, <span class="st">"gray70"</span><span class="op">)</span>, labels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Foreign-Born"</span>, <span class="st">"Total"</span><span class="op">)</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">acs_final</span>,</span>
+<span>       <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x     <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="va">immigrant_group</span><span class="op">)</span>,</span>
+<span>           y     <span class="op">=</span> <span class="va">median_income</span>,</span>
+<span>           color <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="va">immigrant_group</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_boxplot.html">geom_boxplot</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_continuous.html">scale_y_continuous</a></span><span class="op">(</span>labels <span class="op">=</span> <span class="fu">scales</span><span class="fu">::</span><span class="fu"><a href="https://scales.r-lib.org/reference/dollar_format.html">dollar_format</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span></span>
+<span>    title <span class="op">=</span> <span class="st">"Median Income by Immigrant Share Quartile"</span>,</span>
+<span>    x <span class="op">=</span> <span class="st">"Immigrant Share Quartile"</span>,</span>
+<span>    y <span class="op">=</span> <span class="st">"Median Household Income"</span>,</span>
+<span>    color <span class="op">=</span> <span class="st">"Immigrant Share Quartile"</span></span>
+<span>  <span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details><div class="cell-output-display">
 <div>
-<figure class="figure"><p><a href="Final_Project_Eda_files/figure-html/unnamed-chunk-16-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-11"><img src="Final_Project_Eda_files/figure-html/unnamed-chunk-16-1.png" class="img-fluid figure-img" width="768"></a></p>
+<figure class="figure"><p><a href="Final_Project_Eda_files/figure-html/unnamed-chunk-14-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-10"><img src="Final_Project_Eda_files/figure-html/unnamed-chunk-14-1.png" class="img-fluid figure-img" width="768"></a></p>
 </figure>
 </div>
 </div>
 </div>
+<p>From this visualization we can see a significant correlation between a higher immigrant share quartile and a higher median household income, although it follows a similar pattern to other visualizations, where as we get higher in the immigrant share values, the distribution becomes increasingly varied.</p>
+<p>For our final visualizations we aim to analyze how more than two variables interact with each other, for the first visualization we created a scatterplot analyzing the relationship between immigrant share, median household income, and the size of the metropolitan area.</p>
 <div class="cell">
-<details class="code-fold"><summary>Show Code</summary><div class="sourceCode" id="cb19"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">top10</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span></span>
-<span>  x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/reorder.factor.html">reorder</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/substr.html">substr</a></span><span class="op">(</span><span class="va">NAME.x</span>,<span class="fl">1</span>,<span class="fl">10</span><span class="op">)</span>, <span class="va">immigrant_share</span><span class="op">)</span>,</span>
-<span>  y <span class="op">=</span> <span class="va">immigrant_share</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_bar.html">geom_col</a></span><span class="op">(</span>fill <span class="op">=</span> <span class="st">"lightseagreen"</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/coord_flip.html">coord_flip</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>title <span class="op">=</span> <span class="st">"Immigrant Share of Population"</span>,</span>
-<span>       x <span class="op">=</span> <span class="st">"County"</span>, y <span class="op">=</span> <span class="st">"Immigrant Share (%)"</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<details class="code-fold"><summary>Show Code</summary><div class="sourceCode" id="cb15"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">acs_final</span>,</span>
+<span>       <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x    <span class="op">=</span> <span class="va">immigrant_share</span>,</span>
+<span>           y    <span class="op">=</span> <span class="va">median_income</span>,</span>
+<span>           size <span class="op">=</span> <span class="va">total_pop</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point</a></span><span class="op">(</span>alpha <span class="op">=</span> <span class="fl">0.5</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_continuous.html">scale_y_continuous</a></span><span class="op">(</span>labels <span class="op">=</span> <span class="fu">scales</span><span class="fu">::</span><span class="fu"><a href="https://scales.r-lib.org/reference/dollar_format.html">dollar_format</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span></span>
+<span>    title  <span class="op">=</span> <span class="st">"Immigrant Share, Income, and Metro Size"</span>,</span>
+<span>    x      <span class="op">=</span> <span class="st">"Immigrant Share (%)"</span>,</span>
+<span>    y      <span class="op">=</span> <span class="st">"Median Household Income"</span>,</span>
+<span>    size   <span class="op">=</span> <span class="st">"Total Population"</span></span>
+<span>  <span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details><div class="cell-output-display">
 <div>
-<figure class="figure"><p><a href="Final_Project_Eda_files/figure-html/unnamed-chunk-17-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-12"><img src="Final_Project_Eda_files/figure-html/unnamed-chunk-17-1.png" class="img-fluid figure-img" width="768"></a></p>
+<figure class="figure"><p><a href="Final_Project_Eda_files/figure-html/unnamed-chunk-15-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-11"><img src="Final_Project_Eda_files/figure-html/unnamed-chunk-15-1.png" class="img-fluid figure-img" width="768"></a></p>
 </figure>
 </div>
 </div>
 </div>
+<p>Similarly to the prior visualization, we can see a positive correlation between immigrant share and median household income, an unexpected find from this visualization is that, as both of these variables go up, the size of the metropolitan area also increases, represented by the size of the bubbles, this correlation could be due to areas with higher economic opportunities seeing higher numbers of immigrants. We do not believe the size of these areas is caused by any factor that the high immigrant populations may contribute.</p>
+<p>For the last visualization we created a tile map showing different variable values for the top 10 metropolitan areas with the highest immigrant shares in the US, the aim behind this visualization is to find whether metropolitan areas with high immigrant populations share any clear similarities.</p>
 <div class="cell">
-<details class="code-fold"><summary>Show Code</summary><div class="sourceCode" id="cb20"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">top10</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span></span>
-<span>  x <span class="op">=</span> <span class="va">foreign_born</span>,</span>
-<span>  y <span class="op">=</span> <span class="va">employment_rate</span>,</span>
-<span>  size <span class="op">=</span> <span class="va">total_pop</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point</a></span><span class="op">(</span>alpha <span class="op">=</span> <span class="fl">0.7</span>, color <span class="op">=</span> <span class="st">"black"</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_smooth.html">geom_smooth</a></span><span class="op">(</span>se <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_size.html">scale_size</a></span><span class="op">(</span>range <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">3</span>, <span class="fl">10</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>title <span class="op">=</span> <span class="st">"Foreign-Born Population vs. Employment Rate"</span>,</span>
-<span>       x <span class="op">=</span> <span class="st">"Foreign-Born Population"</span>,</span>
-<span>       y <span class="op">=</span> <span class="st">"Employment Rate (%)"</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</details><div class="cell-output-display">
-<div>
-<figure class="figure"><p><a href="Final_Project_Eda_files/figure-html/unnamed-chunk-18-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-13"><img src="Final_Project_Eda_files/figure-html/unnamed-chunk-18-1.png" class="img-fluid figure-img" width="768"></a></p>
-</figure>
-</div>
-</div>
-</div>
-<div class="cell">
-<details class="code-fold"><summary>Show Code</summary><div class="sourceCode" id="cb21"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/hadley/reshape">reshape2</a></span><span class="op">)</span></span>
+<details class="code-fold"><summary>Show Code</summary><div class="sourceCode" id="cb16"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/hadley/reshape">reshape2</a></span><span class="op">)</span></span>
 <span></span>
-<span><span class="va">heat_data</span> <span class="op">&lt;-</span> <span class="va">top10</span> <span class="op">|&gt;</span></span>
+<span><span class="va">heat_data</span> <span class="op">&lt;-</span> <span class="va">acs_final</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/arrange.html">arrange</a></span><span class="op">(</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/desc.html">desc</a></span><span class="op">(</span><span class="va">immigrant_share</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/slice.html">slice</a></span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">10</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html">select</a></span><span class="op">(</span><span class="va">NAME.x</span>, <span class="va">immigrant_share</span>, <span class="va">employment_rate</span>, <span class="va">median_income</span>, <span class="va">poverty_rate</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/pkg/reshape2/man/melt.html">melt</a></span><span class="op">(</span>id.vars <span class="op">=</span> <span class="st">"NAME.x"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html">group_by</a></span><span class="op">(</span><span class="va">variable</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>scaled_value <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/scale.html">scale</a></span><span class="op">(</span><span class="va">value</span><span class="op">)</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>scaled_value <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/scale.html">scale</a></span><span class="op">(</span><span class="va">value</span><span class="op">)</span><span class="op">)</span> </span>
+<span></span>
 <span></span>
 <span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">heat_data</span>,</span>
 <span>       <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span></span>
@@ -483,14 +467,17 @@ attr(,"class")
 <span>       y <span class="op">=</span> <span class="st">"MA"</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details><div class="cell-output-display">
 <div>
-<figure class="figure"><p><a href="Final_Project_Eda_files/figure-html/unnamed-chunk-19-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-14"><img src="Final_Project_Eda_files/figure-html/unnamed-chunk-19-1.png" class="img-fluid figure-img" width="768"></a></p>
+<figure class="figure"><p><a href="Final_Project_Eda_files/figure-html/unnamed-chunk-16-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-12"><img src="Final_Project_Eda_files/figure-html/unnamed-chunk-16-1.png" class="img-fluid figure-img" width="768"></a></p>
 </figure>
 </div>
 </div>
 </div>
+<p>After analyzing the visualization we found that the top 10 metropolitan areas with the highest immigrant shares do not all have similar characteristics, while some of them have very low poverty rates, others stand out like Rio Grande, with a very high poverty rate, there does not seem to be any common characteristics besides the employment rate of all these metropolitan areas being considerably high. This suggests that while high-immigrant metros consistently exhibit strong labor-force participation, they vary widely in economic and poverty outcomes, indicating that there is no single “high-immigrant” metro profile.</p>
+</section><section id="conclusion" class="level1"><h1>Conclusion</h1>
+<p>We were able to find a consistent positive association between immigrant share and median household income, as well as high employment rates across metros with large immigrant populations. However, we found the relationship between immigration and poverty to be weak and inconsistent. Our findings motivate a further analysis controlling for education, metro size, regional factors, and different visualization methods, as other types of plots may reveal unexpected relationships between our variables.</p>
 
 
-</section></section></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
+</section></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
 window.document.addEventListener("DOMContentLoaded", function (event) {
   const toggleBodyColorMode = (bsSheetEl) => {
     const mode = bsSheetEl.getAttribute("data-mode");
@@ -922,7 +909,7 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
 <p>Built with <a href="https://quarto.org/">Quarto</a></p>
 </div>
   </div>
-</footer><script>var lightboxQuarto = GLightbox({"selector":".lightbox","descPosition":"bottom","loop":false,"openEffect":"zoom","closeEffect":"zoom"});
+</footer><script>var lightboxQuarto = GLightbox({"selector":".lightbox","descPosition":"bottom","closeEffect":"zoom","openEffect":"zoom","loop":false});
 (function() {
   let previousOnload = window.onload;
   window.onload = () => {

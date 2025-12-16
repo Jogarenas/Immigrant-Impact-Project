@@ -71,13 +71,13 @@ pums_data <- readRDS("data/pums_data.rds")
 
 -   We utilized Census data for most of our research, as it has extensive information on wages, labor-force participation, birth place, profession, job sectors, and etc. Some of our research used social capital atlas to analyze whether high immigrant populations also had an effect on a city's quality of life.
 
-### DATA SOURCES
+### Data Sources
 
 -   Census Data
 -   Pums Data
 -   Social Capital Index
 
-### PROCESSING OF DATA
+### Processing of Data
 
 -   The process of understanding and finding the correct data for our research was most definitely the hardest part about the project, as information on immigrants is not as readily available as we had hoped, and the only reliable data source that we could find was census data, which we found somewhat confusing and hard to work with.
 
@@ -581,13 +581,13 @@ The map shows that immigrant populations are clustered in specific regions rathe
 
 # Interpretation and Conclusions
 
-### WHAT DID WE FIND
+### What we found
 We are highly confident about the results of our research, as most of the data used came directly from the U.S. Census Bureau Data.
 -   Labor force participation is greater from immigrants than native born workers, especially in the essential sectors where immigrants earn lower median wages when working the same amount of hours as natives.
 -   Metros with high immigration have higher median households incomes and variation.
 -   High immigration metropolitan areas are wealthier but have less socially integrated communities. Immigrants appear to strengthen local labor markets and economic outcomes but do not receive equal returns or social inclusion due to their differences in culture, language barriers, racism, lack of connections or other factors that put them at a disadvantage.
 
-### LIMITATIONS TO OUR RESEARCH
+### Limitations
 
 -   We observe correlations from the ACS and social capital measures, but cannot prove that immigrant presence causes particular economic outcomes.
 
@@ -601,15 +601,15 @@ We are highly confident about the results of our research, as most of the data u
 
 -   Social capital and economic connectedness are complex concepts summarized by a single index, not being able to capture all aspects of integration like language access or local institution data.
 
--   There is not a complete use of all data, as some immigrant groups may be undercounted due to fear or exposure or language barriers, so some contributions may be underestimated
+-   There is not a complete use of all data, as some immigrant groups may be under counted due to fear or exposure or language barriers, so some contributions may be underestimated
 
-### BIAS
+### Bias
 
--   We observed metropolitan areas, which are cities that have higher opportunities in employement, different industries, housing markets, and local policies than other areas of the U.S.
+-   We observed metropolitan areas, which are cities that have higher opportunities in employment, different industries, housing markets, and local policies than other areas of the U.S.
 
 # Acknowledgements
 
-### RECOGNITIONS OF PEOPLE AND SOURCES, QUOTING
+### Recognitions
 
 -   Professor Benbow for guiding us on in our final project by teaching us how to code, being such an understanding teacher and always willing to help!
 -   Thank you to The Social Capital Project, and U.S Census Bureau of Labor Statistics for providing our data and information.

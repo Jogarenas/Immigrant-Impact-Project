@@ -35,7 +35,7 @@ extra_vars <- get_acs(
     "poverty_pop"        = "B17001_002",
     "total_poverty_base" = "B17001_001"
   ),
-  year = 2022,
+  year = 2023,
   survey = "acs1"
 )
 extra_data <- extra_vars |>
@@ -56,7 +56,7 @@ acs_data <- get_acs(
                 "employed"     = "B23025_004E",
                 "labor_force"  =  "B23025_002E"
                 ), 
-  year      = 2022, 
+  year      = 2023, 
   survey    = "acs1"
 ) 
 
@@ -110,7 +110,7 @@ ggplot(data  = acs_final,
        geom_histogram(bins = 25, fill = "skyblue", color = "white") 
 
 ```
-The visualization shows a right skew, suggesting that most metropolitan areas have a lower share of immigrants. Similarly to the poverty-rate visualization, there are also some outliars that show that a small number of metropolitan areas have a significantly higher immigrant share. The distribution from this visualization is similar to the one of the poverty-rate variable.
+The visualization shows a right skew, suggesting that most metropolitan areas have a lower share of immigrants. Similarly to the poverty-rate visualization, there are also some outliers that show that a small number of metropolitan areas have a significantly higher immigrant share. The distribution from this visualization is similar to the one of the poverty-rate variable.
 
 The following visualization shows the distribution for the employment rate variable
 ```{r}
@@ -126,29 +126,22 @@ ggplot(data = social_capital,
     aes(x = `Community Health`)) + 
     geom_histogram(bins = 25, fill = "seagreen", color = "white")
 ```
-The distribution for this graph is slightly right skewed, with no unexpected outliars.
+The distribution for this graph is slightly right skewed, with no unexpected outliers.
 # What type of covariation occurs within my variables?
 The following section analyzes the correlation between two or more distinct variables, to find if there is a relationship between having high immigrant populations and positive outcomes for communities.
-## Visualizing the relationship between the Social Capital Index and Median Income
+
+Visualizing the relationship between the Social Capital Index and Median Income
 ```{r}
 ggplot(data = social_capital_join, aes(x = `County-Level Index`, y = `Median household income`)) +
 geom_point(alpha = 0.4, color = "purple") +
   scale_y_continuous(labels = scales::dollar_format()) +
-geom_density2d()
+geom_density2d() +
 labs(title = "Relationship Between Social Capital and Income",
 x = "Social Capital Index", y = "Median Income")
 ```
+The scatterplot above shows a positive association between the Social Capital Index and median household income. Metro areas with higher levels of social capital tend to have higher median incomes as well. The concentration seen within the graph suggest that the relationship is strongest in the middle range of the index.
 
-
-## Visualization with top 10 Metros
-
-```{r}
-ggplot(data = social_capital_join,
- aes(x = `Poverty rate`,
-     y = `% foreign born`)) +
-  geom_point(color = "dodgerblue") 
-```
-top 10 MAs with highest foreign born populations
+The following visualization is used to find what the top 10 metropolitan areas with the highest immigrant shares are, so we can look at the trends that occur within these areas and see analyze of they compare and contrast to metropolitan areas with a much lower immigrant share,
 
 ```{r}
 top10 <- social_capital_join |>
@@ -167,84 +160,104 @@ ggplot(top10,
   coord_flip() +
   labs(title = "Top 10 Metros by Immigrant Share", x = "Metro Area", y = "Immigrant Share (%)")
 ```
+The visualization shows that, even in the top ten metropolitan areas with the highest immigrant rates, there are considerable differences in the immigrant share percentage, suggesting that the immigrant concentration in the United States is highly uneven
 
-## Covariation between net migration and % foreign born employement rate.  to show the rate migrants are reproducing at?
+The following visualization is created to find whether there is a relationship between median household income and immigrant share.
 ```{r}
-ggplot(data = county_benchmarks, aes(x = `Net migration`, y = `% foreign born`)) +
-  geom_point(alpha = 0.7) +
-  geom_smooth(method = "lm", se = FALSE, color = "purple") +
-  labs(title = "Relationship Between Net Migration and % Foreign Born",
-    x = "Net Migration", y = "% Foreign Born")
-
-```
-```{r}
-top10 <- acs_final %>%
-  mutate(immigrant_share = (foreign_born / total_pop) * 100) %>%
-  arrange(desc(immigrant_share)) %>%
-  slice(1:10)
-```
-
-```{r}
-ggplot(top10, aes
-       (x = reorder(substr(NAME.x,1,10), foreign_born),
-        y = foreign_born)) +
-  geom_col(fill = "steelblue") +
-  coord_flip() +
-  labs(title = "Top 10 U.S. MAs by Immigrants",
-       x = "MA", y = "Foreign-Born Population")
-       
-```
-
-```{r}
-top10_long <- top10 |>
-  select(NAME.x, total_pop, foreign_born) |>
-  pivot_longer(
-    cols      = c(total_pop, foreign_born),
-    names_to  = "type",
-    values_to = "population")
-
-ggplot(data = top10_long, aes(
-  x = reorder(substr(NAME.x,1,10), population),
-  y = population, fill = type)) +
-  geom_col(position = "dodge") +
-  coord_flip() +
-  labs(title = "Total vs. Foreign-Born Population",
-       x = "MA", y = "Population") +
-  scale_fill_manual(values = c("steelblue", "gray70"), labels = c("Foreign-Born", "Total"))
-```
-
-```{r}
-ggplot(data = top10, aes(
-  x = reorder(substr(NAME.x,1,10), immigrant_share),
-  y = immigrant_share)) +
-  geom_col(fill = "lightseagreen") +
-  coord_flip() +
-  labs(title = "Immigrant Share of Population",
-       x = "County", y = "Immigrant Share (%)")
-
-```
-
-```{r}
-ggplot(data = top10, aes(
-  x = foreign_born,
-  y = employment_rate,
-  size = total_pop)) +
-  geom_point(alpha = 0.7, color = "black") +
+ggplot(acs_final,
+       aes(x = immigrant_share, y = median_income)) +
+  geom_point(alpha = 0.4) +
   geom_smooth(se = FALSE) +
-  scale_size(range = c(3, 10)) +
-  labs(title = "Foreign-Born Population vs. Employment Rate",
-       x = "Foreign-Born Population",
-       y = "Employment Rate (%)")
-```
+  scale_y_continuous(labels = scales::dollar_format()) +
+  labs(
+    title = "Immigrant Share and Median Household Income",
+    x = "Immigrant Share (%)",
+    y = "Median Household Income"
+  )
 
+```
+This visualization shows that there is a positive correlation between immigrant share % and median household income, although there are some outliers, and as immigrant share increases, the distribution becomes significantly more spread.
+
+The following visualization analyzes the relationship between poverty rate and immigrant share, as the last visualization showed that a higher immigrant population led to better economic outcomes, but this following graph will show us if it also leads to a higher percentage of the residents of said metropolitan area to fall under poverty.
+```{r}
+ggplot(acs_final,
+       aes(x = immigrant_share, y = poverty_rate)) +
+  geom_point(alpha = 0.4) +
+  geom_smooth(se = FALSE) +
+  labs(
+    title = "Immigrant Share and Poverty Rate",
+    x = "Immigrant Share (%)",
+    y = "Poverty Rate (%)"
+  )
+```
+The graph does not show a significant relationship between poverty rate and immigrant share, although the observations with the highest poverty rate values do sit in the lowest-end of the immigrant share % variable. suggesting that metropolitan areas with little to now immigration have a higher ceiling for poverty rate.
+
+
+The next visualization aims to analyze the relationship between educational attainment and immigration share within a metropolitan area, if the correlation is positive it could indicate that metropolitan areas with higher immigrant shares also tend to have higher educational attainment, though casuality cannot be inferred from this analysis alone.
+```{r}
+ggplot(acs_final,
+       aes(x = immigrant_share, y = bachelor_plus)) +
+  geom_point(alpha = 0.4) +
+  geom_smooth(se = FALSE) +
+  labs(
+    title = "Immigrant Share and Educational Attainment",
+    x = "Immigrant Share (%)",
+    y = "Bachelor’s Degree or Higher (%)"
+  )
+
+```
+There is no clear visual correlation between Immigrant Share and a higher level of education, as the immigrant share variable gets higher the distribution becomes more varied and some outliers are present. However, we are not confident of making any claims based on this visualization alone.
+
+Next, we created a visualization to display the correlation between immigrant share and median household income using a box plot and dividing the immigrant share variable into quartiles.
+```{r}
+acs_final <- acs_final |>
+  mutate(immigrant_group = ntile(immigrant_share, 4))
+
+ggplot(acs_final,
+       aes(x     = factor(immigrant_group),
+           y     = median_income,
+           color = factor(immigrant_group))) +
+  geom_boxplot() +
+  scale_y_continuous(labels = scales::dollar_format()) +
+  labs(
+    title = "Median Income by Immigrant Share Quartile",
+    x = "Immigrant Share Quartile",
+    y = "Median Household Income",
+    color = "Immigrant Share Quartile"
+  )
+
+```
+From this visualization we can see a significant correlation between a higher immigrant share quartile and a higher median household income, although it follows a similar pattern to other visualizations, where as we get higher in the immigrant share values, the distribution becomes increasingly varied.
+
+For our final visualizations we aim to analyze how more than two variables interact with each other, for the first visualization we created a scatterplot analyzing the relationship between immigrant share, median household income, and the size of the metropolitan area.
+```{r}
+ggplot(acs_final,
+       aes(x    = immigrant_share,
+           y    = median_income,
+           size = total_pop)) +
+  geom_point(alpha = 0.5) +
+  scale_y_continuous(labels = scales::dollar_format()) +
+  labs(
+    title  = "Immigrant Share, Income, and Metro Size",
+    x      = "Immigrant Share (%)",
+    y      = "Median Household Income",
+    size   = "Total Population"
+  )
+```
+Similarly to the prior visualization, we can see a positive correlation between immigrant share and median household income, an unexpected find from this visualization is that, as both of these variables go up, the size of the metropolitan area also increases, represented by the size of the bubbles, this correlation could be due to areas with higher economic opportunities seeing higher numbers of immigrants. We do not believe the size of these areas is caused by any factor that the high immigrant populations may contribute.
+
+For the last visualization we created a tile map showing different variable values for the top 10 metropolitan areas with the highest immigrant shares in the US, the aim behind this visualization is to find whether metropolitan areas with high immigrant populations share any clear similarities.
 ```{r}
 library(reshape2)
 
-heat_data <- top10 |>
+heat_data <- acs_final |>
+  arrange(desc(immigrant_share)) |>
+  slice(1:10) |>
   select(NAME.x, immigrant_share, employment_rate, median_income, poverty_rate) |>
   melt(id.vars = "NAME.x") |>
   group_by(variable) |>
-  mutate(scaled_value = scale(value))
+  mutate(scaled_value = scale(value)) 
+
 
 ggplot(heat_data,
        aes(
@@ -259,5 +272,8 @@ ggplot(heat_data,
        y = "MA")
 
 ```
+After analyzing the visualization we found that the top 10 metropolitan areas with the highest immigrant shares do not all have similar characteristics, while some of them have very low poverty rates, others stand out like Rio Grande, with a very high poverty rate, there does not seem to be any common characteristics besides the employment rate of all these metropolitan areas being considerably high. This suggests that while high-immigrant metros consistently exhibit strong labor-force participation, they vary widely in economic and poverty outcomes, indicating that there is no single "high-immigrant" metro profile.
 
+# Conclusion
 
+We were able to find a consistent positive association between immigrant share and median household income, as well as high employment rates across metros with large immigrant populations. However, we found the relationship between immigration and poverty to be weak and inconsistent. Our findings motivate a further analysis controlling for education, metro size, regional factors, and different visualization methods, as other types of plots may reveal unexpected relationships between our variables.

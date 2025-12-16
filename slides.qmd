@@ -56,7 +56,7 @@ We Analyzed:
 
 Immigrants make up **14%** of the US population
 
-![](thumbnail-US-ImmNumberShare.webp)
+![](images/thumbnail-US-ImmNumberShare.webp)
 :::
 :::
 :::
@@ -279,7 +279,7 @@ flowchart LR
 -   Social capital stability
 -   Geographic concentration of Immigrant populations
 
-![](shutterstock_234370600-600x392.jpg)
+![](images/shutterstock_234370600-600x392.jpg)
 
 ## Future Work
 
