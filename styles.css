@@ -29,3 +29,39 @@
   transform: translateY(-6px);
   box-shadow: 0 10px 22px rgba(0, 0, 0, 0.12);
 }
+
+html {
+  scroll-behavior: smooth;
+}
+
+
+.card {
+  background-color: #1e1e1e;
+  color: #eaeaea;
+  border: 1px solid #333;
+  border-radius: 12px;
+  padding: 1.25rem;
+}
+
+.card h3 {
+  color: #ffffff;
+}
+
+
+.card a {
+  color: #d42121;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+
+
+.cell-output,
+.cell-output-display {
+  background-color: #222222 !important;
+}
+
+
+figure {
+  background-color: #222222;
+}

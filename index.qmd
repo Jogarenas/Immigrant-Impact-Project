@@ -7,8 +7,7 @@ format: html
 
 ### How Immigration Shapes Labor Markets, Economic Outcomes, and Urban Life
 
-A data-driven investigation conducted for\
-**CSC-110: Data Science & Society**
+**A data-driven investigation**
 :::
 
 This website serves as the central hub for our final project in\
@@ -28,21 +27,27 @@ All data, analysis, and conclusions are accessible below.
 
 -   **Research Question**\
     Overview of our primary research question and hypotheses.\
-    → [Research Question](rq.qmd)
+    [Research Question](rq.qmd)
 
 -   **Exploratory Data Analysis**\
     Data cleaning, visualizations, and descriptive statistics.\
-    → [EDA](Final_Project_Eda.qmd)
+    [EDA](Final_Project_Eda.qmd)
 
 -   **Final Report**\
     Full analysis, results, and conclusions.\
-    → [Final Report](report.qmd)
+    [Final Report](report.qmd)
 
 -   **Presentation**\
     Slides used for the final presentation.\
-    → [Presentation](presentation.qmd)
+    [Presentation](presentation.qmd)
 
 -   **About**\
     Information about the authors.\
-    → [About](about.qmd)
+    [About](about.qmd)
+    
+---
+
+**Course:** CSC-110 — Data Science and Society  
+**Institution:** Davidson College  
+**Year:** 2025
     

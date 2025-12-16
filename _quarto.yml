@@ -15,15 +15,15 @@ website:
   navbar:
     logo: images/davidson-wordmark-horizontal-lockup-black.png
     left:
-      - text: "Research Question"
-        icon: question-circle
-        href: rq.qmd
       - text: "Report"
         icon: file-text
         href: report.qmd
       - text: "Presentation"
         icon: projector
         href: presentation.qmd
+      - text: "Research Question"
+        icon: question-circle
+        href: rq.qmd
       - text: "EDA"
         icon: bar-chart
         href: Final_Project_Eda.qmd

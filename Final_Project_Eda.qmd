@@ -1,7 +1,4 @@
 ---
-title: Final Project EDA
-subtitle: CSC 110 - Data Science & Society
-author: Jonathan Arenas, Diana Lazaro
 execute:
   warning: false
   error: false
@@ -11,6 +8,9 @@ format:
     code-fold: true
     code-summary: "Show Code"
 ---
+::: hero
+# Exploratory Data Analysis 
+:::
 
 # Setup
 
@@ -90,47 +90,50 @@ left_join(county_benchmarks, by = "FIPS Code") |>
 rename_with(~ gsub("\\.y$", "", .), ends_with(c(".x",".y")))
 ```
 
+The purpose of this exploratory data analysis is to examine how immigration relates to social capital, economic, and labor-market outcomes across U.S. metropolitan areas, and use our findings to shape the rest of our research. The setup secion loads the data sets that are used throughout the analysis.
 
-## How do U.S. Metropolitan areas with high immigrant populations differ from those with low immigrant populations in terms of social capital and labor-market participation?
-
+# How do high immigrant populations affect social capital, economic, and labor-market outcomes
+  The first step towards addressing this question is to examine the distribution of key variables related to our question. 
 ## What type of variation occurs within my variables?
+  The first variable that is analyzed is the poverty-rate variable.
 ```{r}
 ggplot(data  = acs_final,
        aes(x = poverty_rate)) +
-       geom_histogram(bins = 25, ifll = "skyblue", color = "white")
+       geom_histogram(bins = 25, fill = "skyblue", color = "white")
 ```
+The visualization indicates that there is a right skew in the poverty rate variable, suggesting that most metropolitan areas have a relatively lower poverty rate. However, the tail of the distribution extends all the way up to around 50%, the out liars show that a small number of metropolitan areas exhibit substantially higher levels of poverty.
 
-
+The second variable being analyzed is the immigrant_share variable.
 ```{r}
 ggplot(data  = acs_final,
        aes(x = immigrant_share)) +
-       geom_histogram(bins = 25, ifll = "skyblue", color = "white") 
+       geom_histogram(bins = 25, fill = "skyblue", color = "white") 
 
 ```
+The visualization shows a right skew, suggesting that most metropolitan areas have a lower share of immigrants. Similarly to the poverty-rate visualization, there are also some outliars that show that a small number of metropolitan areas have a significantly higher immigrant share. The distribution from this visualization is similar to the one of the poverty-rate variable.
 
+The following visualization shows the distribution for the employment rate variable
 ```{r}
 ggplot(data = acs_final,
       aes(x = employment_rate)) +
       geom_histogram(bins = 25, fill = "seagreen", color = "white")
 ```
+The visualization indicates a left-skewed distribution, meaning that most metropolitan zones have an employment rate of close to 100. This visualization has a clear outliar, as one metropolitan area has an employment rate of around 60% a number that is around 10% lower than the next lowest observation. After looking at the table used for this visualization, we found that the outliar is Jacksonville NC, with an employment rate of 62%, and a very low immigrant share of 4%.
 
-```{r}
-ggplot(data = social_capital,
-       aes(x = `County-Level Index`)) +
-  geom_histogram(bins = 25, fill = "lightcoral") 
-```
-
+The next variable being analyzed is the community health variable, which consists of measuring indicators like family unity, community involvement (e.g., volunteering, voting), institutional trust, and social support.
 ```{r}
 ggplot(data = social_capital,
     aes(x = `Community Health`)) + 
-    geom_histogram(bins = 25, fill = "seagreen")
+    geom_histogram(bins = 25, fill = "seagreen", color = "white")
 ```
-
-## What type of covariation occurs between my variables?
-
+The distribution for this graph is slightly right skewed, with no unexpected outliars.
+# What type of covariation occurs within my variables?
+The following section analyzes the correlation between two or more distinct variables, to find if there is a relationship between having high immigrant populations and positive outcomes for communities.
+## Visualizing the relationship between the Social Capital Index and Median Income
 ```{r}
 ggplot(data = social_capital_join, aes(x = `County-Level Index`, y = `Median household income`)) +
-geom_point(alpha = 0.4) +
+geom_point(alpha = 0.4, color = "purple") +
+  scale_y_continuous(labels = scales::dollar_format()) +
 geom_density2d()
 labs(title = "Relationship Between Social Capital and Income",
 x = "Social Capital Index", y = "Median Income")
@@ -162,8 +165,7 @@ ggplot(top10,
     color = "gray") +
   geom_point(size = 4, color = "dodgerblue") +
   coord_flip() +
-  labs(title = "Top 10 Metros by Immigrant Share", x = "Metro Area", y = "Immigrant Share (%)") +
-  theme_minimal()
+  labs(title = "Top 10 Metros by Immigrant Share", x = "Metro Area", y = "Immigrant Share (%)")
 ```
 
 ## Covariation between net migration and % foreign born employement rate.  to show the rate migrants are reproducing at?
@@ -227,7 +229,7 @@ ggplot(data = top10, aes(
   x = foreign_born,
   y = employment_rate,
   size = total_pop)) +
-  geom_point(alpha = 0.7, color = "darkred") +
+  geom_point(alpha = 0.7, color = "black") +
   geom_smooth(se = FALSE) +
   scale_size(range = c(3, 10)) +
   labs(title = "Foreign-Born Population vs. Employment Rate",

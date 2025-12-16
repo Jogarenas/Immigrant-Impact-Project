@@ -1,6 +1,4 @@
 ---
-title: "Contact Us"
-subtitle: "CSC-110 Final Project"
 format:
   html:
     toc: false

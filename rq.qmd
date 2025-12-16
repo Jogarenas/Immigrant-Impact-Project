@@ -1,10 +1,10 @@
 ---
-title: "Research Question Process"
-description: "By: Jonathan Arenas and Diana Lazaro"
 format: html
 ---
 
-# Project Proposal
+::: hero
+# The Research Question Process
+:::
 
 ### Jonathan’s Idea
 
@@ -64,38 +64,26 @@ format: html
 
         -   Problem:
 
-        -   We believe that this is our best and final question, although we may have problems with it in the future, as it stands, it is our best version of the question.
+        -   We believe that this is our best and final question.
 
 ## Data
 
 1.  Population and Employment Data
 
-    1.  <https://www.census.gov/library/visualizations/interactive/foreign-born-population-2018-2022.html> (This is the link to a map visualization which divides the U.S. by states and provides information on the foreign-born population)
+    1.  <https://www.census.gov/library/visualizations/interactive/foreign-born-population-2018-2022.html>
 
-        1.  Can’t exactly find the database from which the information that is displayed on the website is being taken, need help finding where to find the raw data. 
+        1.  US Census Data which we can access within RStudio using TidyCensus, will be useful for our research. 
 
     2.  <https://www.migrationpolicy.org/programs/data-hub/charts/us-immigrant-population-metropolitan-area#:~:text=Source%3A> (Link to another map with information of immigrant populations divided by metropolitan areas)
 
         1.  No access to the data from which the map is being made with.
 
-    3.  <https://www.migrationpolicy.org/programs/data-hub/state-immigration-data-profiles> (More in-depth information on each state’s different immigrant population’s and other information, including their age range, median income range, and race.)
-
-        1.  Is not divided by metropolitan area but instead by states.
-
-    4.  <https://www.bls.gov/news.release/pdf/forbrn.pdf#:~:text=the%20jobless%20rate%20for%20the,continued%20to%20account%20for%20nearly> (Data that focuses on foreign-born workers, divided on different factors like age, and race)
+    3.  <https://www.bls.gov/news.release/pdf/forbrn.pdf#:~:text=the%20jobless%20rate%20for%20the,continued%20to%20account%20for%20nearly> (Data that focuses on foreign-born workers, divided on different factors like age, and race)
 
         1.  Data is provided in a pdf, not an excel sheet from which we could easily extract the observation using R’s readxl.
 
 2.  Social Capital Data
 
-    1.  <https://www.jec.senate.gov/public/index.cfm/republicans/2018/4/the-geography-of-social-capital-in-america#:~:text=The%20Social%20Capital%20Project%20is,to%20address%20the%20country%E2%80%99s%20needs> (Data from congress with different “social capital” measures.) This website does provide an excel file from which we can extract the data from!!
+    1.  <https://socialcapital.org/?dimension=EconomicConnectednessIndividual&geoLevel=county&selectedId=&dim1=EconomicConnectednessIndividual&dim2=CohesivenessClustering&dim3=CivicEngagementVolunteeringRates&bigModalSection=&bigModalChart=scatterplot&showOutliers=false&colorBy=>
 
-    2.  <https://opportunityinsights.org/data/#:~:text=Opportunity%20Atlas%20Explore%20Neighborhood,Solutions%20to%20Your%20Community%E2%80%99s%20Challenges> (Data with lots of different measures, does include two different datasets which are for social capital which are divided on different levels, lille counties, states, highschools, and colleges)
-
-        1.  Not sure about the about this websites authoritative’s quality.
-
-    3.   <https://www.jec.senate.gov/public/index.cfm/republicans/sci/> (Map that has a social capital index for every state and county in the US. Published by the U.S. Senate.)
-
-        1.  Great information, but no raw data to use from what I saw on the website.
-
--   We still need more sources for our project but we believe that what we have so far is a good starting point for our proposal. Excited to hear your thoughts Professor Benbow!
+        1.  The Social Capital Atlas, a data resource with observations at the County level, has a significant amount of relevant variables and has CSV tables free for public use.
